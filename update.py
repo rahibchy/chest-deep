@@ -234,6 +234,12 @@ def facts(d):
         b = mix(w)
         return sum(max(0, 8000 * b[i] / b[a] - 8000) for i in range(a, z + 1))
 
+    def stayed(rent):
+        # 2018 rules: basic Tk 4,100, 5% yearly increment on it; house rent is half of basic
+        b = mix((5, 1, 1))
+        pay = lambda i: 8000 + 4100 * (1.05 ** ((i - a) // 12) - 1) * rent
+        return round(sum(max(0, 8000 * b[i] / b[a] - pay(i)) for i in range(a, z + 1)) / 8000)
+
     b = mix((5, 1, 1))
     others = [(5, 1, 1), (1, 0, 0), (3, 1, 1), (5, 1, 2), (5, 2, 1), (9.87, .51, .9)]
     sh, need = [short(w) for w in others], [8000 * mix(w)[z] / mix(w)[a] for w in others]
@@ -241,7 +247,7 @@ def facts(d):
     year = lambda y: sum(b[idx(f'{y}-01'):idx(f'{y}-12') + 1])
     full = [int(y) for y in d['cpi'] if idx(f'{y}-12') < len(b)]
     cy = max(full)
-    return {'MONTHS_LOST': round(sh[0] / 8000), 'LOST_LO': k(min(sh)), 'LOST_HI': k(max(sh)),
+    return {'MONTHS_LOST': round(sh[0] / 8000), 'INC_LO': stayed(1.5), 'INC_HI': stayed(1), 'LOST_LO': k(min(sh)), 'LOST_HI': k(max(sh)),
             'ML_LO': round(min(sh) / 8000), 'ML_HI': round(max(sh) / 8000),
             'NEED_LO': f'{round(min(need), -2):,.0f}', 'NEED_HI': f'{round(max(need), -2):,.0f}',
             'NOT_RICE': round(100 * (1 - 5 * (s['rice'][z] - s['rice'][a]) / (b[z] - b[a]))),

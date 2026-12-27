@@ -1,0 +1,34 @@
+# Chest-deep / বুকপানি
+
+A page about what prices do to pay in Bangladesh. A garment worker stands on a bed raised on bricks. The bricks are her pay, the water is prices.
+
+It also has three things to use:
+
+- **My pay**: see how much your pay has shrunk since your last raise, and get a short message for your employer in English or Bangla.
+- **Bazaar list**: what your shopping costs this month, in your town if it was recorded, against last month and last year.
+- **Fair price check**: type a price and see it against every market that reported.
+
+**Live page:** https://rahibchy.github.io/chest-deep/
+
+## How it stays up to date
+
+`update.py` runs every morning on GitHub Actions. It fetches the World Food Programme's price file, checks it, and rebuilds `site/index.html`. The source adds a month at a time, usually in the middle of the next month.
+
+It keeps the last good page if the new file has missing columns, goes back in time, rewrites past months, loses records, or jumps more than 40% in a month.
+
+One thing is done by hand: when a new minimum wage becomes final, edit `data/wages.json`.
+
+## Run it
+
+Python 3.9 or later, nothing to install.
+
+```
+python update.py
+python -m unittest discover tests
+```
+
+Then open `site/index.html`.
+
+## Sources
+
+Food prices: [World Food Programme on HDX](https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh), CC BY-IGO. Overall prices: [World Bank](https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD). The limits are explained at the bottom of the page.

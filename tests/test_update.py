@@ -1,0 +1,84 @@
+import csv, json, random, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import update as u
+
+WAGES = json.loads((ROOT / 'data/wages.json').read_text(encoding='utf8'))
+CPI = {str(y): 70 + 10 * (y - 2006) for y in range(2006, 2026)}
+
+
+def rows(last, seed=1, mult=lambda key, i: 1, markets=30):
+    """Made-up prices from October 2006 to the month with index `last`."""
+    rnd, out = random.Random(seed), []
+    base = {i[1]: 10 + 9 * n for n, i in enumerate(u.ITEMS)}
+    for i in range(last + 1):
+        many = i > last - 16
+        for key, name, unit, *_ in u.ITEMS:
+            if not many and key not in u.BAG:
+                continue
+            for m in range(markets if many else 4):
+                p = base[name] * (1 + i / 300) * (1 + .1 * rnd.random()) * mult(key, i)
+                out.append((u.month_at(i), name, unit, f'M{m}', 'Dhaka', round(p, 2)))
+    return out
+
+
+def made(r, wages=WAGES):
+    return u.assemble(r, wages, CPI, '2026-12-13')
+
+
+class Update(unittest.TestCase):
+    def test_month_index(self):
+        self.assertEqual(u.idx('2006-10'), 0)
+        for i in (0, 2, 3, 146, 241):
+            self.assertEqual(u.idx(u.month_at(i)), i)
+
+    def test_new_month_is_accepted_and_built(self):
+        a, b = made(rows(241)), made(rows(242))
+        self.assertEqual(u.check(b, a), [])
+        self.assertEqual(b['bazaar']['month'], '2026-12')
+        self.assertIn('"month":"2026-12"', u.build(b))
+
+    def test_older_file_is_refused(self):
+        self.assertTrue(any('backwards' in x for x in u.check(made(rows(240)), made(rows(241)))))
+
+    def test_rewritten_history_is_refused(self):
+        bad = made(rows(241, mult=lambda k, i: 1.2 if i < 100 else 1))
+        self.assertTrue(any('past months' in x for x in u.check(bad, made(rows(241)))))
+
+    def test_wild_jump_is_refused(self):
+        self.assertTrue(any('40%' in x for x in u.check(made(rows(241, mult=lambda k, i: 3 if i == 241 else 1)), None)))
+
+    def test_thin_month_is_not_used(self):
+        r = rows(241) + [('2026-12', n, un, 'M1', 'Dhaka', 50.0) for n, un, _ in u.BAG.values()]
+        self.assertEqual(made(r)['bazaar']['month'], '2026-11')
+
+    def test_changes_compare_the_same_markets(self):
+        r = [x for x in rows(241) if not (x[0] == '2026-11' and x[1] == 'Sugar')]
+        old = {m: p for d, c, _, m, _, p in r if d == '2026-10' and c == 'Sugar'}
+        r += [('2026-11', 'Sugar', 'KG', m, 'Dhaka', round(p * 1.1, 4)) for m, p in old.items()]
+        r += [('2026-11', 'Sugar', 'KG', f'New{n}', 'Dhaka', 999.0) for n in range(40)]
+        s = next(i for i in made(r)['bazaar']['items'] if i['id'] == 'sugar')
+        self.assertAlmostEqual(s['month'][0], .1, places=3)
+        self.assertEqual(s['month'][2], 30)
+
+    def test_new_wage_joins_the_story_when_final(self):
+        w = {'rates': WAGES['rates'] + [['2026-12', 17000]], 'next': None}
+        self.assertEqual(made(rows(241), w)['wages'][-1], [206, 12500])
+        self.assertEqual(made(rows(242), w)['wages'][-1], [242, 17000])
+
+    def test_missing_column_is_refused_and_page_kept(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / 'meta.json').write_text('{"updated": "2026-12-13"}')
+            (t / 'page.html').write_text('last good page')
+            with open(t / 'prices.csv', 'w', newline='') as f:
+                csv.writer(f).writerows([['date', 'cost'], ['2026-11-15', '5']])
+            with self.assertRaises(u.BadData):
+                u.main(['--offline'], t, t / 'state.json', t / 'page.html')
+            self.assertEqual((t / 'page.html').read_text(), 'last good page')
+
+
+if __name__ == '__main__':
+    unittest.main()

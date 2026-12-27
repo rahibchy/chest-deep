@@ -18,8 +18,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m unittest discover tests
@@ -36,9 +36,9 @@ jobs:
           git push
           echo "changed=yes" >> "$GITHUB_OUTPUT"
       - if: steps.save.outputs.changed == 'yes' || github.event_name != 'schedule'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - if: steps.save.outputs.changed == 'yes' || github.event_name != 'schedule'
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

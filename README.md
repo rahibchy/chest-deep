@@ -14,6 +14,8 @@ It also has three things to use:
 
 `update.py` runs every morning on GitHub Actions. It fetches the World Food Programme's price file, checks it, and rebuilds `site/index.html`. The source adds a month at a time, usually in the middle of the next month.
 
+The Bangla page, `site/bn/index.html`, is built from the same template. Its sentences are in `src/bangla.txt` and its place names in `src/places.txt`. If an English sentence changes and its Bangla does not, the build stops.
+
 It keeps the last good page if the new file has missing columns, goes back in time, rewrites past months, loses records, or jumps more than 40% in a month.
 
 One thing is done by hand: when a new minimum wage becomes final, edit `data/wages.json`.

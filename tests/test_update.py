@@ -1,4 +1,4 @@
-import csv, json, random, sys, tempfile, unittest
+import csv, json, random, re, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,6 +39,16 @@ class Update(unittest.TestCase):
         self.assertEqual(u.check(b, a), [])
         self.assertEqual(b['bazaar']['month'], '2026-12')
         self.assertIn('"month":"2026-12"', u.build(b))
+
+    def test_bangla_page_is_complete(self):
+        page = u.build(made(rows(241)), 'bn')          # stops if any sentence no longer matches the English page
+        text = re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>', ' ', page, flags=re.S)
+        left = set(re.findall(r'[A-Za-z]{2,}', text)) - {'Chest', 'deep', 'English'}
+        self.assertEqual(left, set())
+        self.assertFalse(re.search(r'[0-9]', text))
+        self.assertEqual(u.bangla_number('177,000'), '১,৭৭,০০০')
+        self.assertEqual(u.bangla_number('13,039'), '১৩,০৩৯')
+        self.assertEqual(u.bangla_number('2,41,17,000'.replace(',', '')), '২৪১১৭০০০')
 
     def test_older_file_is_refused(self):
         self.assertTrue(any('backwards' in x for x in u.check(made(rows(240)), made(rows(241)))))

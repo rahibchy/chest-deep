@@ -28,7 +28,7 @@ jobs:
       - name: Save new prices
         id: save
         run: |
-          git add data/latest.json site/index.html
+          git add data/latest.json site/index.html site/bn/index.html
           if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "Rahib Mabsur Chowdhury"
           git config user.email "rahibbhz@gmail.com"

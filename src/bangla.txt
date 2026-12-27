@@ -1,0 +1,320 @@
+# The Bangla page. Each "=" line is a piece of src/template.html, the ">" line under it is what the Bangla page says instead.
+# Change only the ">" lines. Leave ${...}, {{...}} and tags such as <b> as they are.
+
+## Top of the page
+= <html lang="en">
+> <html lang="bn">
+= <title>Chest-deep</title>
+> <title>বুকপানি</title>
+= content="See what prices did to pay in Bangladesh, check your own, and look up this month's bazaar prices."
+> content="দাম বেড়ে বেতনের কী হলো দেখুন, নিজের বেতন মিলিয়ে নিন, আর এ মাসের বাজারদর জানুন।"
+= <a href="#top" class="nm">Chest-deep</a><nav aria-label="Main"><a href="#top">Story</a><a href="#pay-check">My pay</a><a href="#bazaar">Bazaar prices</a></nav><a class="lang" href="bn/" lang="bn" hreflang="bn">বাংলা</a>
+> <a href="#top" class="nm">বুকপানি</a><nav aria-label="মূল মেনু"><a href="#top">গল্প</a><a href="#pay-check">আমার বেতন</a><a href="#bazaar">বাজারদর</a></nav><a class="lang" href="../" lang="en" hreflang="en">English</a>
+= aria-label="A woman stands on a bed raised on bricks in floodwater. The bricks are pay, the water is prices."
+> aria-label="বন্যার পানিতে ইট দিয়ে উঁচু করা খাটে একজন নারী দাঁড়িয়ে। ইট হলো বেতন, পানি হলো দাম।"
+= <h1><span lang="bn">বুকপানি</span>Chest-deep</h1>
+> <h1><span lang="en">Chest-deep</span>বুকপানি</h1>
+= <button id="play">Play</button>
+> <button id="play">চালান</button>
+= step="0.01" aria-label="Month"
+> step="0.01" aria-label="মাস"
+= >Highest water</button><button data-j="206">A raise</button>
+> >সবচেয়ে বেশি পানি</button><button data-j="206">বেতন বাড়ল</button>
+= aria-pressed="true">2018 to now</button>
+> aria-pressed="true">২০১৮ থেকে এখন</button>
+= aria-pressed="false">2013 to 2018</button><button class="q" id="snd" aria-pressed="false">Sound off</button>
+> aria-pressed="false">২০১৩ থেকে ২০১৮</button><button class="q" id="snd" aria-pressed="false">শব্দ বন্ধ</button>
+
+## The missing bricks
+= <h2>The bricks that went missing</h2>
+> <h2>যে ইটগুলো কম পড়ল</h2>
+= The minimum pay stayed at Tk 8,000 for five years. Each brick is Tk 500 it fell short that month of buying what it bought in December 2018.
+> ন্যূনতম মজুরি পাঁচ বছর ধরে ৮,০০০ টাকাই ছিল। ডিসেম্বর ২০১৮-তে ওই টাকায় যা কেনা যেত, তা কিনতে কোনো মাসে যত টাকা কম পড়েছে, তার প্রতি ৫০০ টাকায় একটি ইট।
+= <b id="lost">Tk 0</b>
+> <b id="lost">০ টাকা</b>
+= aria-label="Sixty columns of bricks, one per month from December 2018 to November 2023, showing how far the minimum pay fell short. The shortfall starts in 2020 and peaks in June 2022."
+> aria-label="ডিসেম্বর ২০১৮ থেকে নভেম্বর ২০২৩ পর্যন্ত প্রতি মাসে ন্যূনতম মজুরি কত কম পড়েছে, ইটের ৬০টি সারিতে। ঘাটতি শুরু ২০২০ সালে, সবচেয়ে বেশি জুন ২০২২-এ।"
+= Added up, that is about {{MONTHS_LOST}} months of the minimum pay.
+> সব মিলিয়ে প্রায় {{MONTHS_LOST}} মাসের ন্যূনতম মজুরির সমান।
+= A worker who stayed in the job was due a 5% yearly increment on basic pay. With it, the gap is still about {{INC_LO}} to {{INC_HI}} months.
+> যে শ্রমিক একই চাকরিতে ছিলেন, নিয়ম অনুযায়ী তাঁর মূল মজুরি বছরে ৫% বাড়ার কথা। সেটা ধরলেও ঘাটতি প্রায় {{INC_LO}} থেকে {{INC_HI}} মাসের মজুরির সমান।
+
+## What pushed the water
+= <h2>It wasn't mostly the rice</h2>
+> <h2>চালই মূল কারণ নয়</h2>
+= Lentils and oil are less than half the bag, but they brought {{NOT_RICE}}% of the water. Hold a price at its 2018 level and see how far the water drops.
+> ব্যাগের খরচের অর্ধেকেরও কম ডাল আর তেল, অথচ {{NOT_RICE}}% পানি এসেছে এ দুটি থেকে। কোনো একটির দাম ২০১৮ সালের জায়গায় আটকে দিন, দেখুন পানি কতটা নামে।
+= aria-label="The same woman in November 2023. The water falls when a price is held at its 2018 level."
+> aria-label="একই নারী, নভেম্বর ২০২৩। কোনো দাম ২০১৮ সালের জায়গায় আটকালে পানি নামে।"
+
+## Five raises
+= The minimum pay has been raised five times. Every raise starts with dry feet. Move time forward and see which ones are still dry when the next raise comes.
+> প্রতিবার মজুরি বাড়ার দিন পা শুকনো থাকে। সময় এগিয়ে দিন, দেখুন পরের বার বাড়ার আগ পর্যন্ত কোনটি শুকনো থাকে।
+= <button id="fplay">Play</button>
+> <button id="fplay">চালান</button>
+= aria-label="Months since each raise"
+> aria-label="মজুরি বাড়ার পর কত মাস"
+
+## Towns
+= <h2>Same bricks, different water</h2>
+> <h2>ইট একই, পানি আলাদা</h2>
+= The minimum pay is the same all over the country. The bazaar isn't. Move her through {{NTOWNS}} towns.
+> ন্যূনতম মজুরি সারা দেশে এক। বাজারদর এক নয়। তাঁকে {{NTOWNS}}টি এলাকায় নিয়ে যান।
+= aria-label="Towns from cheapest to most expensive, with the water level in each."
+> aria-label="সবচেয়ে সস্তা থেকে সবচেয়ে দামি এলাকা, প্রতিটিতে পানির উচ্চতাসহ।"
+= aria-label="Town, cheapest to most expensive"
+> aria-label="এলাকা, সস্তা থেকে দামি"
+
+## The new minimum
+= Nobody knows. But we can replay the past: take every five-year stretch of prices since 2006, start it from today's water, and see if it reaches her new bricks.
+> কেউ জানে না। তবে অতীতটা আবার চালিয়ে দেখা যায়। ২০০৬ সাল থেকে প্রতিটি পাঁচ বছরের দামের ওঠানামা আজকের পানি থেকে শুরু করে দেখুন, নতুন ইট ছোঁয় কি না।
+= aria-label="Lines showing how prices would move if each past five-year stretch repeated, against her pay."
+> aria-label="অতীতের প্রতিটি পাঁচ বছর আবার ঘটলে দাম কোথায় যেত, ন্যূনতম মজুরির পাশে।"
+= aria-label="The woman on her bricks while the chosen past repeats."
+> aria-label="বেছে নেওয়া অতীত আবার ঘটলে ইটের ওপর দাঁড়ানো নারীর অবস্থা।"
+= <button id="uplay">Play</button>
+> <button id="uplay">চালান</button>
+= aria-label="Months from now"
+> aria-label="এখন থেকে কত মাস"
+= >Like 2007</button>
+> >২০০৭-এর মতো</button>
+= >Like 2013</button>
+> >২০১৩-এর মতো</button>
+= >Like 2020</button>
+> >২০২০-এর মতো</button>
+
+## My pay
+= <h2>Now come up, and check your own water</h2><p class="lead">Did you get a pay cut nobody told you about?</p>
+> <h2>এবার নিজের পানি মেপে দেখুন</h2><p class="lead">কেউ না জানিয়েই কি আপনার বেতন কমে গেছে?</p>
+= Your monthly pay, Tk</label>
+> আপনার মাসিক বেতন, টাকা</label>
+= Last raise: month</label>
+> শেষ কবে বেড়েছে: মাস</label>
+= <label for="yr">Year</label>
+> <label for="yr">সাল</label>
+= <button>Let the water in</button>
+> <button>পানি আসতে দিন</button>
+= aria-label="You, standing in the water."
+> aria-label="আপনি, পানিতে দাঁড়িয়ে।"
+= <h3>Take it to your boss</h3><p>A short message with your numbers and where they come from. Change anything you like.</p>
+> <h3>বসকে জানান</h3><p>আপনার হিসাব আর তথ্যের উৎসসহ ছোট একটি বার্তা। ইচ্ছেমতো বদলে নিন।</p>
+= aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="bn" aria-pressed="false" lang="bn">
+> aria-label="ভাষা"><button type="button" data-l="en" aria-pressed="false" lang="en">English</button><button type="button" data-l="bn" aria-pressed="true">
+= >Copy message</button>
+> >বার্তা কপি করুন</button>
+= aria-label="Message to your employer"
+> aria-label="নিয়োগকর্তার কাছে বার্তা"
+= <h3>Show your water level</h3><p>The picture never shows your salary, and nothing you type leaves this page.</p><button id="share" class="q">Make my picture</button>
+> <h3>আপনার পানি কত উঁচু, দেখান</h3><p>ছবিতে আপনার বেতন থাকে না। এখানে যা লেখেন, তা এই পেজের বাইরে যায় না।</p><button id="share" class="q">ছবি বানান</button>
+
+## Bazaar
+= <h2>This month's bazaar</h2>
+> <h2>এ মাসের বাজার</h2>
+= <h3>What will your list cost?</h3><p>Add what you buy. Your list stays on this device for next month.</p>
+> <h3>আপনার ফর্দের খরচ কত?</h3><p>যা কেনেন, যোগ করুন। ফর্দটি আগামী মাসের জন্য এই ফোন বা কম্পিউটারেই থাকবে।</p>
+= <label for="town">Prices from</label>
+> <label for="town">কোথাকার দাম</label>
+= <h3><span lang="bn">মূল্য তালিকা</span>Your list</h3>
+> <h3><span>মূল্য তালিকা</span>আপনার ফর্দ</h3>
+= <span>Total</span>
+> <span>মোট</span>
+= <button id="copyb">Copy list</button><button id="clear" class="q">Start again</button>
+> <button id="copyb">ফর্দ কপি করুন</button><button id="clear" class="q">নতুন করে শুরু</button>
+= aria-label="Your list as text"
+> aria-label="লেখা আকারে আপনার ফর্দ"
+= <h3>Was that a fair price?</h3><p>Type what you paid, or what the seller is asking.</p>
+> <h3>দামটা কি ঠিক ছিল?</h3><p>কত দিয়েছেন, বা বিক্রেতা কত চাইছেন, লিখুন।</p>
+= <label for="fi">Food</label>
+> <label for="fi">পণ্য</label>
+= aria-label="Every market's price for this food, with your price marked."
+> aria-label="প্রতিটি বাজারে এই পণ্যের দাম, আপনার দাম চিহ্ন দিয়ে।"
+
+## How to read it, and the limits
+= <h2>How to read the water</h2>
+> <h2>পানির মাপ বুঝবেন যেভাবে</h2>
+= <b>The bricks are pay.</b> When floods come, some families <a href="https://sdiopr.s3.ap-south-1.amazonaws.com/doc/Revised-ms_IJECC_79320_v1.pdf">raise the bed on bricks</a>. Here the starting pay is always 16 bricks high.
+> <b>ইট হলো বেতন।</b> বন্যা এলে কোনো কোনো পরিবার <a href="https://sdiopr.s3.ap-south-1.amazonaws.com/doc/Revised-ms_IJECC_79320_v1.pdf">ইট দিয়ে খাট উঁচু করে</a>। এখানে শুরুর বেতন সব সময় ১৬টি ইটের সমান উঁচু।
+= <b>The water is prices.</b> Its surface is the pay needed to buy as much as on the first day, measured in 5 kg coarse rice, 1 kg masur lentils and 1 litre of palm oil. She is as tall as her starting pay, so if prices double, the water covers her head.
+> <b>পানি হলো দাম।</b> প্রথম দিনের সমান জিনিস কিনতে যত বেতন লাগে, পানি তত উঁচু। হিসাব করা হয়েছে ৫ কেজি মোটা চাল, ১ কেজি মসুর ডাল আর ১ লিটার পাম তেল দিয়ে। শুরুর বেতন যত উঁচু, নারীটিও তত লম্বা। তাই দাম দ্বিগুণ হলে পানি মাথার ওপরে ওঠে।
+= <b>Every drop is one price record</b> from a market that month: white for rice, orange for lentils, yellow for oil. A drop above the surface rose faster than the three together. More markets are visited since 2020, so more drops means more records, not higher prices.
+> <b>প্রতিটি ফোঁটা একটি দামের রেকর্ড,</b> ওই মাসে কোনো একটি বাজার থেকে নেওয়া: সাদা চাল, কমলা ডাল, হলুদ তেল। পানির ওপরের ফোঁটার দাম তিনটির গড়ের চেয়ে দ্রুত বেড়েছে। ২০২০ সাল থেকে বেশি বাজারের দাম নেওয়া হয়। তাই ফোঁটা বেশি মানে রেকর্ড বেশি, দাম বেশি নয়।
+= <h3>What to be careful with</h3>
+> <h3>যেসব বিষয়ে সাবধান থাকবেন</h3>
+= <b>The story covers three foods.</b> Rent, school and medicine are not in it. Prices of everything together rose {{CPI}}% between 2018 and {{CPI_YEAR}}, against {{BAG}}% for this bag, both as yearly averages. The pay is the legal minimum in garment factories; many earn more with overtime.
+> <b>গল্পটি তিনটি খাবার নিয়ে।</b> বাসাভাড়া, স্কুল বা ওষুধ এতে নেই। ২০১৮ থেকে {{CPI_YEAR}} সালের মধ্যে সব পণ্যের দাম গড়ে {{CPI}}% বেড়েছে, এই ব্যাগের বেড়েছে {{BAG}}%। দুটিই বছরের গড়। বেতন বলতে পোশাক কারখানার আইনি ন্যূনতম মজুরি। ওভারটাইমসহ অনেকে এর চেয়ে বেশি পান।
+= <b>The bricks are the minimum, not one person's payslip.</b> The rules since at least 2018 also give a <a href="https://thefinancialexpress.com.bd/trade/gazette-on-draft-minimum-wage-1539321047">5% yearly increment on basic pay</a>, <a href="https://www.dhakatribune.com/business/367620/rmg-workers-to-get-9%25-annual-wage-increment">9% from December 2024</a>. The scenes leave it out. The {{INC_LO}} to {{INC_HI}} months above count 5% on the Tk 4,100 basic every December, with and without house rent rising alongside.
+> <b>ইট মানে ন্যূনতম মজুরি, কোনো একজনের বেতন নয়।</b> অন্তত ২০১৮ সাল থেকে নিয়মে <a href="https://thefinancialexpress.com.bd/trade/gazette-on-draft-minimum-wage-1539321047">মূল মজুরির ওপর বছরে ৫% বৃদ্ধি</a> আছে, <a href="https://www.dhakatribune.com/business/367620/rmg-workers-to-get-9%25-annual-wage-increment">ডিসেম্বর ২০২৪ থেকে ৯%</a>। দৃশ্যগুলোতে তা ধরা হয়নি। ওপরের {{INC_LO}} থেকে {{INC_HI}} মাসের হিসাবে প্রতি ডিসেম্বরে ৪,১০০ টাকা মূল মজুরির ওপর ৫% ধরা হয়েছে, একবার বাড়িভাড়াসহ, একবার বাড়িভাড়া ছাড়া।
+= <b>Other mixes give other numbers.</b> For November 2023 it took Tk {{NEED_LO}} to Tk {{NEED_HI}} depending on the mix, so "roughly back" is as exact as this can be. The missing bricks, counting only months when it fell short, come to Tk {{LOST_LO}} to Tk {{LOST_HI}}, or {{ML_LO}} to {{ML_HI}} months of pay.
+> <b>খাবারের পরিমাণ বদলালে হিসাবও বদলায়।</b> পরিমাণভেদে নভেম্বর ২০২৩-এ লাগত {{NEED_LO}} থেকে {{NEED_HI}} টাকা। তাই “মোটামুটি আগের জায়গায়” বলার চেয়ে নিখুঁত হওয়া যায় না। শুধু যেসব মাসে টাকা কম পড়েছে, সেগুলো ধরলে মোট ঘাটতি {{LOST_LO}} থেকে {{LOST_HI}} টাকা, অর্থাৎ {{ML_LO}} থেকে {{ML_HI}} মাসের মজুরি।
+= <b>A raise "held"</b> if the bag cost less than 10% more by the time the next raise came.
+> <b>মজুরি বৃদ্ধি “টিকেছে”</b> মানে, পরের বার বাড়ার আগ পর্যন্ত ব্যাগের দাম ১০%-এর কম বেড়েছে।
+= <b>The towns</b> are the {{NTOWNS}} with all three prices in at least three of the last six months, each set against the national price of December 2018.
+> <b>এলাকার তালিকায়</b> আছে সেই {{NTOWNS}}টি, যেখানে শেষ ছয় মাসের অন্তত তিন মাসে তিনটি পণ্যেরই দাম পাওয়া গেছে। প্রতিটির তুলনা ডিসেম্বর ২০১৮-এর জাতীয় দামের সঙ্গে।
+= <b>The replays are not a forecast.</b> There are {{NSTRETCH}}, they overlap, and the past need not repeat. They start from today's prices. The Tk 17,000 rate was still a draft on 12 December 2026.
+> <b>অতীত আবার চালানো মানে ভবিষ্যদ্বাণী নয়।</b> এমন পাঁচ বছর আছে {{NSTRETCH}}টি, একটির সঙ্গে আরেকটির সময় মিলে যায়, আর অতীত হুবহু ফিরে আসে না। শুরু ধরা হয়েছে আজকের দাম থেকে। ১২ ডিসেম্বর ২০২৬ পর্যন্ত ১৭,০০০ টাকার মজুরি খসড়া পর্যায়ে ছিল।
+= <b>The bazaar prices</b> are the middle price of all markets that month, recorded around the middle of it. Changes compare only markets present in both months. A food appears when at least 20 markets reported it; potatoes are missing because only a few did.
+> <b>বাজারদর</b> বলতে ওই মাসে সব বাজারের মাঝামাঝি দাম, মাসের মাঝামাঝি সময়ে নেওয়া। দাম বাড়া-কমার হিসাবে শুধু সেই বাজারগুলো আছে, যাদের দাম দুই মাসেই পাওয়া গেছে। অন্তত ২০টি বাজারের দাম থাকলে পণ্যটি দেখানো হয়। আলুর দাম অল্প কয়েকটি বাজার থেকে এসেছে, তাই আলু নেই।
+= Between 2020 and early 2024 most prices are recorded as averages. Months with fewer than three markets are filled from the months around them. {{DROP}} of {{ALL}} records are not drawn because they look like typing errors.
+> ২০২০ থেকে ২০২৪-এর শুরু পর্যন্ত বেশির ভাগ দাম গড় হিসেবে রাখা। যে মাসে তিনটির কম বাজারের দাম আছে, সেখানে আগে-পরের মাস থেকে হিসাব করা হয়েছে। {{ALL}}টি রেকর্ডের মধ্যে {{DROP}}টি আঁকা হয়নি, কারণ সেগুলো টাইপের ভুল বলে মনে হয়।
+= <h3>Where it comes from</h3>
+> <h3>তথ্য কোথা থেকে</h3>
+= Prices: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh">World Food Programme</a>, <span id="upd"></span>. Overall prices: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD">World Bank</a>. Minimum pay: <a href="https://en.prothomalo.com/business/local/d29tp0wlg6">Prothom Alo</a>. The months the 2006, 2010 and 2013 rates began are not confirmed. For a monthly food cost index covering all 64 districts, see the BIDS and BRAC Khichuri Index.
+> দাম: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh">বিশ্ব খাদ্য কর্মসূচি</a>, <span id="upd"></span>। সব পণ্যের গড় দাম: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD">বিশ্বব্যাংক</a>। ন্যূনতম মজুরি: <a href="https://en.prothomalo.com/business/local/d29tp0wlg6">প্রথম আলো</a>। ২০০৬, ২০১০ ও ২০১৩ সালের মজুরি ঠিক কোন মাসে শুরু হয়েছিল, তা নিশ্চিত নয়। ৬৪ জেলার মাসিক খাবার খরচের সূচকের জন্য বিআইডিএস ও ব্র্যাকের খিচুড়ি ইনডেক্স দেখুন।
+
+## Numbers, months and money
+= const MN='January February March April May June July August September October November December'.split(' '),name=i=>MN[(i+9)%12]+' '+(2006+Math.floor((i+9)/12)),tk=n=>'Tk '+Math.round(n).toLocaleString('en-US'),
+> const dg=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),MN='জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর'.split(' '),name=i=>MN[(i+9)%12]+' '+dg(2006+Math.floor((i+9)/12)),tk=n=>dg(Math.round(n).toLocaleString('en-IN'))+' টাকা',
+= pc=v=>Math.round(Math.abs(v)*100)+'%',money=v=>'Tk '+(v<20&&v%1?v.toFixed(1):Math.round(v).toLocaleString('en-US')),per=i=>(i.unit==='egg'?'an ':'a ')+i.unit;
+> pc=v=>dg(Math.round(Math.abs(v)*100))+'%',money=v=>dg(v<20&&v%1?v.toFixed(1):Math.round(v).toLocaleString('en-IN'))+' টাকা',UN={kg:'কেজি',litre:'লিটার',egg:'টি'},per=i=>i.unit==='egg'?'প্রতিটি':'প্রতি '+UN[i.unit];
+= num=v=>String(Math.round(v*100)/100);
+> num=v=>dg(Math.round(v*100)/100);
+
+## Words the scenes use
+= you?'You need':'Needed'
+> you?'আপনার লাগে':'লাগে'
+= you?'You earn':'Minimum pay'
+> you?'আপনি পান':'ন্যূনতম মজুরি'
+= <b>December 2018.</b> A garment worker gets the new minimum pay. The water is at her feet.
+> <b>ডিসেম্বর ২০১৮।</b> একজন পোশাকশ্রমিক নতুন ন্যূনতম মজুরি পেলেন। পানি তাঁর পায়ের কাছে।
+= The minimum pay is the bricks. Prices are the water.
+> ইট হলো ন্যূনতম মজুরি। পানি হলো দাম।
+= <b>Nobody cuts the minimum pay.</b> The water comes up.
+> <b>মজুরি কেউ কমায়নি।</b> পানি উঠছে।
+= <b>June 2022: the highest water.</b> The same food now takes 73% more money.
+> <b>জুন ২০২২: সবচেয়ে বেশি পানি।</b> একই খাবার কিনতে এখন ৭৩% বেশি টাকা লাগে।
+= <b>Chest-deep.</b> The minimum is still ${tk(p)}. Buying what it bought in 2018 takes about ${near(n)}.
+> <b>বুকপানি।</b> ন্যূনতম মজুরি এখনো ${tk(p)}। ২০১৮ সালে এতে যা কেনা যেত, তা কিনতে এখন লাগে প্রায় ${near(n)}।
+= <b>December 2023: a raise at last.</b> Nine more bricks. The minimum is roughly back where it began, five years later.
+> <b>ডিসেম্বর ২০২৩: অবশেষে মজুরি বাড়ল।</b> আরও নয়টি ইট। পাঁচ বছর পর ন্যূনতম মজুরি মোটামুটি আগের জায়গায় ফিরল।
+= <b>${name(LAST[0])}: another raise,</b> to ${tk(CW)}.
+> <b>${name(LAST[0])}: আবার মজুরি বাড়ল,</b> এবার ${tk(CW)}।
+= `And the water keeps moving.`
+> `পানি কিন্তু থেমে নেই।`
+= <b>${tk(PW)} is on its way.</b> At today's prices it ${need()<PW?'lifts her clear':'does not lift her clear'}. <b>For how long?</b> <a href="#wall-s">See what the last five years cost</a>
+> <b>আসছে ${tk(PW)}।</b> আজকের দামে এতে তিনি ${need()<PW?'পানির ওপরে ওঠেন':'পানির ওপরে উঠতে পারেন না'}। <b>কিন্তু কত দিন?</b> <a href="#wall-s">গত পাঁচ বছরে কত কম পড়েছিল দেখুন</a>
+= <b>December 2018.</b> Another raise, onto dry ground. Then the next five years happened.
+> <b>ডিসেম্বর ২০১৮।</b> আবার মজুরি বাড়ল, পা শুকনো। তারপর এল পরের পাঁচ বছর।
+= <b>December 2013.</b> The minimum pay goes up to Tk 5,300.
+> <b>ডিসেম্বর ২০১৩।</b> ন্যূনতম মজুরি বেড়ে হলো ৫,৩০০ টাকা।
+= <b>It does not always flood.</b> In these years rice, lentils and oil cost about the same or less, most of the time.
+> <b>সব সময় বন্যা হয় না।</b> এই বছরগুলোর বেশির ভাগ সময় চাল, ডাল ও তেলের দাম প্রায় একই ছিল, বা কম ছিল।
+= `If ${tk(PW)} starts`
+> `${tk(PW)} চালু হলে`
+= ', minimum pay '+tk(p)+', needed '+tk(n)
+> ', ন্যূনতম মজুরি '+tk(p)+', লাগে '+tk(n)
+= playing?'Pause':t>=s.b-.01?'Replay':'Play'
+> playing?'থামান':t>=s.b-.01?'আবার চালান':'চালান'
+= g.fillText(y,x+4,H-8)
+> g.fillText(dg(y),x+4,H-8)
+= `${name(146+p)}: ${tk(gaps[p])} short`
+> `${name(146+p)}: ${tk(gaps[p])} কম`
+= 'short in '+name(146+wh)
+> name(146+wh)+' মাসে কম'
+= 'short by '+name(146+Math.max(0,k-1)):'short in all, December 2018 to November 2023'
+> name(146+Math.max(0,k-1))+' পর্যন্ত কম':'মোট কম, ডিসেম্বর ২০১৮ থেকে নভেম্বর ২০২৩'
+= LAB={rice:'Rice',dal:'Lentils',oil:'Oil'}
+> LAB={rice:'চাল',dal:'ডাল',oil:'তেল'}
+= ${held.has(e)?'held':'+'+Math.round((D[e][205]/D[e][146]-1)*100)+'%'}
+> ${held.has(e)?'আটকানো':'+'+dg(Math.round((D[e][205]/D[e][146]-1)*100))+'%'}
+= `All three up: it takes about ${near(n)}.`:l.length===3?'Hold all three and her feet are dry.':`Hold ${l.join(' and ')}, and it takes about ${near(n)} instead of ${near(8000*B[205]/B[146])}.`
+> `তিনটির দামই বেড়েছে: লাগে প্রায় ${near(n)}।`:l.length===3?'তিনটির দাম আটকে দিলে তাঁর পা শুকনো।':`${l.join(' ও ')} আটকে দিলে লাগে প্রায় ${near(n)}, ${near(8000*B[205]/B[146])} নয়।`
+= $('fiveh').textContent=`${W[RA.length]||RA.length} raises. ${W[h]||h} held.`
+> $('fiveh').textContent=`মজুরি বেড়েছে ${dg(RA.length)} বার। টিকেছে ${dg(h)} বার।`
+= aria-label="Raise of ${name(a)}"
+> aria-label="${name(a)}-এর মজুরি বৃদ্ধি"
+= (v>0?`Water up ${v}%`:v<0?`Water down ${-v}%`:'Level')+(end?q===RA.length-1?', so far':' at the end':'')
+> (v>0?`পানি ${dg(v)}% ওপরে`:v<0?`পানি ${dg(-v)}% নিচে`:'পানি সমান')+(end?q===RA.length-1?', এখন পর্যন্ত':', শেষে':'')
+= ft<1?'The month of the raise':`${Math.floor(ft)} month${Math.floor(ft)===1?'':'s'} later`
+> ft<1?'যে মাসে মজুরি বাড়ল':`${dg(Math.floor(ft))} মাস পর`
+= fgo?'Pause':ft>=59?'Replay':'Play'
+> fgo?'থামান':ft>=59?'আবার চালান':'চালান'
+= `The bag costs ${tk(b)} here. ${ti===LT?`That is Tk ${Math.round(b-TOWN[0][2])} more than in ${TOWN[0][0]}, on the same pay.`:ti===0?`The cheapest of the ${LT+1}${tn(0)>CW?', and the water is still over her bricks':''}.`:`${ti} of the ${LT+1} towns are cheaper.`}`
+> `এখানে ব্যাগের দাম ${tk(b)}। ${ti===LT?`${TOWN[0][0]}-এর চেয়ে ${tk(b-TOWN[0][2])} বেশি, অথচ মজুরি একই।`:ti===0?`${dg(LT+1)}টি এলাকার মধ্যে সবচেয়ে সস্তা${tn(0)>CW?', তবু পানি ইটের ওপরে':''}।`:`${dg(LT+1)}টি এলাকার মধ্যে ${dg(ti)}টিতে এর চেয়ে সস্তা।`}`
+= `Her ${NX?'new ':''}bricks, ${tk(PW)}`
+> `${NX?'নতুন ':''}ইট, ${tk(PW)}`
+= !q?'Now':W<460&&q<5?q:q+(q>1?' years':' year')
+> !q?'এখন':W<460&&q<5?dg(q):dg(q)+' বছর'
+= `Will ${tk(PW)} hold?`
+> `${tk(PW)} কি টিকবে?`
+= um<1?'Today':`${Math.floor(um)} month${Math.floor(um)===1?'':'s'} from now, if it goes like ${name(ua)}`
+> um<1?'আজ':`${name(ua)}-এর মতো হলে, ${dg(Math.floor(um))} মাস পর`
+= ugo?'Pause':um>=60?'Replay':'Play'
+> ugo?'থামান':um>=60?'আবার চালান':'চালান'
+= `The new minimum starts ${tk(PW-now17)} clear.`:'The water is already over these bricks.'):`In ${c} of ${ST} replays, the water has passed her bricks (orange lines).`
+> `নতুন ন্যূনতম মজুরি শুরু হবে পানির ${tk(PW-now17)} ওপরে।`:'পানি আগে থেকেই এই ইটের ওপরে।'):`${dg(ST)} বারের মধ্যে ${dg(c)} বার পানি ইট ছাড়িয়ে গেছে (কমলা দাগ)।`
+
+## My pay, the answers
+= `<option>${2007+i}</option>`
+> `<option value="${2007+i}">${dg(2007+i)}</option>`
+= d<=0?'on dry ground':d<.15?'ankle-deep':d<.38?'knee-deep':d<.62?'waist-deep':d<.8?'chest-deep':d<1?'neck-deep':'under water'
+> d<=0?'শুকনো ডাঙায়':d<.15?'গোড়ালিপানিতে':d<.38?'হাঁটুপানিতে':d<.62?'কোমরপানিতে':d<.8?'বুকপানিতে':d<1?'গলাপানিতে':'পানির নিচে'
+= ` Prices of everything together rose about ${v}% from ${y0} to ${y1}.`
+> ` ${dg(y0)} থেকে ${dg(y1)} সালের মধ্যে সব পণ্যের দাম গড়ে প্রায় ${dg(v)}% বেড়েছে।`
+= You are ${word(d)}: your pay buys ${cut}% less rice, lentils and oil.</p><p>To buy what you did in ${name(me.a)}, you need <b>${tk(n-me.p)} more a month</b>. That is a raise of <b>${Math.round(d*100)}%</b>, just to stand where you stood on these three foods.${over()}</p>
+> আপনি ${word(d)}: আপনার বেতনে এখন ${dg(cut)}% কম চাল, ডাল ও তেল কেনা যায়।</p><p>${name(me.a)}-এ যা কিনতে পারতেন, তা কিনতে <b>মাসে আরও ${tk(n-me.p)}</b> দরকার। মানে শুধু এই তিনটি খাবারে আগের জায়গায় থাকতেই বেতন <b>${dg(Math.round(d*100))}%</b> বাড়তে হবে।${over()}</p>
+= You are ${cut<0?'on dry ground':'level with the water'}.</p><p>This bag costs ${cut<0?'less than':'about the same as'} in ${name(me.a)}.</p>
+> আপনি ${cut<0?'শুকনো ডাঙায়':'পানির সমান উঁচুতে'}।</p><p>এই ব্যাগের দাম ${name(me.a)}-এর ${cut<0?'চেয়ে কম':'প্রায় সমান'}।</p>
+= `I'm ${word(n-1)}.`:"I'm on dry ground."
+> `আমি ${word(n-1)}।`:"আমি শুকনো ডাঙায়।"
+= `My pay buys ${cut}% less rice, lentils and oil`:'Rice, lentils and oil cost me no more'
+> `আমার বেতনে ${dg(cut)}% কম চাল, ডাল, তেল কেনা যায়`:'চাল, ডাল, তেলে আমার খরচ বাড়েনি'
+= `than at my last raise in ${name(me.a)}.`
+> `শেষ বেতন বেড়েছিল ${name(me.a)}-এ।`
+= 'World Food Programme prices. Chest-deep / বুকপানি'
+> 'দাম: বিশ্ব খাদ্য কর্মসূচি। বুকপানি / Chest-deep'
+= <img alt="A picture of your water level" src="${u}"><p>To save it, press and hold the picture on a phone, or right-click it on a computer.</p>
+> <img alt="আপনার পানির উচ্চতার ছবি" src="${u}"><p>ছবিটি রাখতে ফোনে চেপে ধরুন, কম্পিউটারে রাইট ক্লিক করুন।</p>
+= au.on?'Sound on':'Sound off'
+> au.on?'শব্দ চালু':'শব্দ বন্ধ'
+
+## Bazaar, the answers
+= `Middle prices from ${MK.length} markets in ${zname}, collected by the World Food Programme. New prices arrive about once a month.`
+> `${zname}-এ ${dg(MK.length)}টি বাজারের মাঝামাঝি দাম, সংগ্রহ করেছে বিশ্ব খাদ্য কর্মসূচি। নতুন দাম আসে মাসে প্রায় একবার।`
+= `These prices are ${old} months old. The source has not sent newer ones yet.`
+> `এই দাম ${dg(old)} মাস আগের। নতুন দাম এখনো আসেনি।`
+= 'Biggest changes since '+name(mi(m))
+> name(mi(m))+'-এর তুলনায় সবচেয়ে বেশি বদলেছে'
+= <span>${i.en} <i lang="bn">${i.bn}</i></span><b class="${i[f][0]<0?'dn':'up'}">${i[f][0]<0?'Down':'Up'} ${pc(i[f][0])}</b><em>now ${money(i.q[1])} ${per(i)}</em>
+> <span>${i.bn}</span><b class="${i[f][0]<0?'dn':'up'}">${pc(i[f][0])} ${i[f][0]<0?'কমেছে':'বেড়েছে'}</b><em>এখন ${per(i)} ${money(i.q[1])}</em>
+= <li class="no">Hardly any price has moved.</li>
+> <li class="no">দাম প্রায় বদলায়নি।</li>
+= <option value="">All markets, middle price</option>
+> <option value="">সব বাজারের মাঝামাঝি দাম</option>
+= <b>${i.en}</b> <i lang="bn">${i.bn}</i><small>
+> <b>${i.bn}</b><small>
+= aria-label="Less ${i.en}"
+> aria-label="${i.bn} কমান"
+= aria-label="More ${i.en}"
+> aria-label="${i.bn} বাড়ান"
+= q?`${num(q)} ${i.unit}${i.unit==='egg'&&q>1?'s':''}`:'0'
+> q?`${num(q)} ${UN[i.unit]}`:'০'
+= `${money(cost(i))} ${per(i)}`+(town&&local(i)==null?', middle price':'')
+> `${per(i)} ${money(cost(i))}`+(town&&local(i)==null?', মাঝামাঝি দাম':'')
+= <li><span>${i.en}, ${num(cart[i.id])} ${i.unit}${i.unit==='egg'&&cart[i.id]>1?'s':''}</span><b>${Math.round(cart[i.id]*cost(i)).toLocaleString('en-US')}</b></li>`).join('')||'<li>Nothing yet. Press + on a food.</li>'
+> <li><span>${i.bn}, ${num(cart[i.id])} ${UN[i.unit]}</span><b>${dg(Math.round(cart[i.id]*cost(i)).toLocaleString('en-IN'))}</b></li>`).join('')||'<li>এখনো কিছু নেই। কোনো পণ্যের + চাপুন।</li>'
+= return`${Math.abs(d)<1?'About the same as':tk(Math.abs(d))+(d>0?' more than':' less than')} in ${m}${c.length<on.length?` (on ${c.length} of ${on.length} foods)`:''}.`
+> return`${m}-এর ${Math.abs(d)<1?'প্রায় সমান':'চেয়ে '+tk(Math.abs(d))+(d>0?' বেশি':' কম')}${c.length<on.length?` (${dg(on.length)}টির মধ্যে ${dg(c.length)}টি পণ্যে)`:''}।`
+= ${on.filter(i=>local(i)!=null).length} of ${on.length} prices are from ${town.split('|')[0]}. The rest are middle prices.
+> ${dg(on.length)}টির মধ্যে ${dg(on.filter(i=>local(i)!=null).length)}টি দাম ${town.split('|')[0]} থেকে। বাকিগুলো মাঝামাঝি দাম।
+= ok?'Copied':'Select it and copy'
+> ok?'কপি হয়েছে':'লেখাটি বেছে কপি করুন'
+= `Bazaar list, ${zname} prices${town?', '+town.split('|')[0]:''}`,...on.map(i=>`${i.en} / ${i.bn}: ${num(cart[i.id])} ${i.unit}${i.unit==='egg'&&cart[i.id]>1?'s':''}, Tk ${Math.round(cart[i.id]*cost(i))}`),`Total: ${$('tot').textContent}`
+> `বাজারের ফর্দ, ${zname}-এর দাম${town?', '+town.split('|')[0]:''}`,...on.map(i=>`${i.bn}: ${num(cart[i.id])} ${UN[i.unit]}, ${tk(cart[i.id]*cost(i))}`),`মোট: ${$('tot').textContent}`
+= <option value="${i.id}">${i.en} / ${i.bn}</option>
+> <option value="${i.id}">${i.bn}</option>
+= 'half of all markets'
+> 'অর্ধেক বাজার'
+= const l='You: '+money(fp)
+> const l='আপনি: '+money(fp)
+= `Price for ${i.unit==='egg'?'one egg':'a '+i.unit}, Tk`
+> `${i.unit==='egg'?'একটি ডিমের':'প্রতি '+UN[i.unit]} দাম, টাকা`
+= `${i.en}: ${money(i.q[0])} to ${money(i.q[2])} ${per(i)} is normal.`
+> `${i.bn}: ${per(i)} ${money(i.q[0])} থেকে ${money(i.q[2])} স্বাভাবিক।`
+= `That is far from every market. Is it the price for one ${i.unit}?`:!less&&fp<Math.min(...P)?`Very cheap. Lower than all ${n} markets.`:!more&&fp>Math.max(...P)?`High. More than any of the ${n} markets.`:fp<i.q[0]?`A good price. ${more} of ${n} markets charge more.`:fp<=i.q[2]?'A normal price.':`On the high side. ${less} of ${n} markets charge less.`
+> `কোনো বাজারের দামের সঙ্গেই মেলে না। এটা কি ${i.unit==='egg'?'একটি ডিমের':'প্রতি '+UN[i.unit]} দাম?`:!less&&fp<Math.min(...P)?`খুব সস্তা। ${dg(n)}টি বাজারের সবগুলোর চেয়ে কম।`:!more&&fp>Math.max(...P)?`বেশি। ${dg(n)}টি বাজারের সবগুলোর চেয়ে বেশি।`:fp<i.q[0]?`ভালো দাম। ${dg(n)}টির মধ্যে ${dg(more)}টি বাজারে দাম এর চেয়ে বেশি।`:fp<=i.q[2]?'স্বাভাবিক দাম।':`একটু বেশি। ${dg(n)}টির মধ্যে ${dg(less)}টি বাজারে দাম এর চেয়ে কম।`
+= `Based on ${zname}.${h!=null?` ${town.split('|')[0]} was at ${money(h)}.`:''} ${i.id==='rice'?'This is coarse rice. Finer rice such as miniket costs more.':'City shops and better quality can cost more.'}`
+> `${zname}-এর হিসাব।${h!=null?` ${town.split('|')[0]}: ${money(h)}।`:''} ${i.id==='rice'?'এটি মোটা চাল। মিনিকেটের মতো চিকন চালের দাম বেশি।':'শহরের দোকানে বা ভালো মানের হলে দাম বেশি হতে পারে।'}`
+= let lang='en',mineOwn
+> let lang='bn',mineOwn
+= `prices to ${zname}, file dated ${new Date(X.updated+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`
+> `${zname} পর্যন্ত দাম, ফাইলের তারিখ ${new Date(X.updated+'T12:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})}`

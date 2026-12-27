@@ -6,7 +6,7 @@ python update.py --force    accept data that the checks refuse (look at it first
 
 Uses only the Python standard library.
 """
-import csv, json, sys, urllib.request
+import csv, json, re, sys, urllib.request
 from collections import defaultdict
 from pathlib import Path
 from statistics import median, quantiles
@@ -256,9 +256,44 @@ def facts(d):
             'NTOWNS': len(d['towns']), 'NSTRETCH': len(b) - 60}
 
 
-def build(d):
+def bangla_number(v):
+    s = re.sub(r'\d{1,3}(,\d{3})+', lambda m: lakh(m[0].replace(',', '')), str(v))
+    return s.translate(str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯'))
+
+
+def lakh(n):
+    return n if len(n) < 4 else re.sub(r'(?<=\d)(?=(\d\d)+$)', ',', n[:-3]) + ',' + n[-3:]
+
+
+def bangla(t):
+    """The template with every sentence in src/bangla.txt swapped for its Bangla."""
+    en, missing = None, []
+    for line in (ROOT / 'src/bangla.txt').read_text(encoding='utf8').splitlines():
+        if line.startswith('= '):
+            en = line[2:]
+        elif line.startswith('> '):
+            if en not in t:
+                missing.append(en[:80])
+            t = t.replace(en, line[2:])
+    if missing:
+        raise BadData('src/bangla.txt no longer matches the page: ' + ' | '.join(missing))
+    return t
+
+
+def places(d):
+    """The data with place names in Bangla."""
+    names = dict(x.split('=', 1) for x in (ROOT / 'src/places.txt').read_text(encoding='utf8').splitlines() if '=' in x and x[0] != '#')
+    n = lambda x: names.get(x, x)
+    return {**d, 'towns': [[n(a), n(b), *c] for a, b, *c in d['towns']],
+            'bazaar': {**d['bazaar'], 'markets': [[n(a), n(b)] for a, b in d['bazaar']['markets']]}}
+
+
+def build(d, lang='en'):
     t = (ROOT / 'src/template.html').read_text(encoding='utf8')
-    for k, v in facts(d).items():
+    num = facts(d)
+    if lang == 'bn':
+        t, d, num = bangla(t), places(d), {k: bangla_number(v) for k, v in num.items()}
+    for k, v in num.items():
         if '{{' + k + '}}' not in t:
             raise BadData('the template no longer uses ' + k)
         t = t.replace('{{' + k + '}}', str(v))
@@ -286,9 +321,11 @@ def main(args, cache=None, state=None, page=None):
     bad = check(d, old)
     if bad and '--force' not in args:
         raise BadData('; '.join(bad))
-    html = build(d)
+    html, html_bn = build(d), build(d, 'bn')
     state.write_text(json.dumps(d, separators=(',', ':'), ensure_ascii=False), encoding='utf8', newline='\n')
     page.write_text(html, encoding='utf8', newline='\n')
+    (page.parent / 'bn').mkdir(exist_ok=True)
+    (page.parent / 'bn/index.html').write_text(html_bn, encoding='utf8', newline='\n')
     was = month_at(len(old['series']['rice']) - 1) if old else 'nothing'
     print(f"Prices to {d['bazaar']['month']} (was {was}). {len(d['bazaar']['items'])} foods, {len(d['bazaar']['markets'])} markets, {len(d['towns'])} towns.")
     return d

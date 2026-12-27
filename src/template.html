@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Chest-deep</title>
 <meta name="description" content="See what prices did to pay in Bangladesh, check your own, and look up this month's bazaar prices.">
-<meta name="claude:search" content="Also has current market prices for everyday foods, a shopping list cost calculator, a fair price check and a raise request letter. Interactive animated scene about pay and food prices in Bangladesh. A garment worker stands on a bed raised on bricks: the bricks are her pay, the floodwater is what that pay must reach to keep up with prices. Play 2018 to 2026, see raises add bricks, or enter your own salary. Also: hidden pay cut, minimum wage, inflation, cost of living, flood.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -199,9 +198,9 @@ function caption(){const i=Math.floor(t+1e-6),n=need(),p=pay();let h;
  if(key==='now'){if(i<150)h=`<b>December 2018.</b> A garment worker gets the new minimum pay. The water is at her feet.`;else if(i<168)h=`Her pay is her bricks. Prices are the water.`;else if(i<187)h=`<b>Nobody cuts her pay.</b> The water comes up.`;else if(i<191)h=`<b>June 2022: the highest water.</b> The same food now takes 73% more money.`;else if(t<205.05)h=`<b>Chest-deep.</b> She still earns ${tk(p)}. To buy what she bought in 2018, she needs about ${near(n)}.`;else if(i<222)h=`<b>December 2023: a raise at last.</b> Nine more bricks. She is roughly back where she began, five years later.`;else if(t<N-.95||!NX)h=t<LAST[0]+6&&LAST[0]>206?`<b>${name(LAST[0])}: another raise,</b> to ${tk(CW)}.`:`And the water keeps moving.`;else h=`<b>${tk(PW)} is on its way.</b> At today's prices it ${need()<PW?'lifts her clear':'does not lift her clear'}. <b>For how long?</b> <a href="#wall-s">See what five years cost her</a>`}
  else h=t>=145.05?`<b>December 2018.</b> Another raise, onto dry ground. Then the next five years happened.`:i<92?`<b>December 2013.</b> The minimum pay goes up to Tk 5,300.`:`<b>It does not always flood.</b> In these years rice, lentils and oil cost about the same or less, most of the time.`;
  if($('cap').innerHTML!==h)$('cap').innerHTML=h;const w=NX&&t>=N?`If ${tk(PW)} starts`:name(Math.min(i,N-1));$('when').textContent=w;$('t').value=t;$('t').setAttribute('aria-valuetext',w+', earns '+tk(p)+', needs '+tk(n));$('play').textContent=playing?'Pause':t>=s.b-.01?'Replay':'Play'}
-function use(k,at,go){key=k;s=S[k];$('t').min=s.a;$('t').max=s.b;t=at??s.a;playing=!!go&&!calm;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));$('marks').hidden=k!=='now';if(go&&calm)t=s.b;caption();hero.draw();keep()}
-$('play').onclick=()=>{if(t>=s.b-.01)t=s.a;playing=!playing;if(calm){t=playing?s.b:t;playing=false}caption();hero.draw();keep()};
-$('t').oninput=e=>{playing=false;t=+e.target.value;caption();hero.draw();keep()};
+function use(k,at,go){key=k;s=S[k];$('t').min=s.a;$('t').max=s.b;t=at??s.a;playing=!!go&&!calm;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));$('marks').hidden=k!=='now';if(go&&calm)t=s.b;caption();hero.draw()}
+$('play').onclick=()=>{if(t>=s.b-.01)t=s.a;playing=!playing;if(calm){t=playing?s.b:t;playing=false}caption();hero.draw()};
+$('t').oninput=e=>{playing=false;t=+e.target.value;caption();hero.draw()};
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>use(b.dataset.s,null,true));
 
 /* 2. missing bricks */
@@ -216,14 +215,14 @@ $('wall').onpointermove=e=>{if(wk<60)return;wh=cl(Math.floor(e.offsetX/wall.W*60
 const held=new Set(),LAB={rice:'Rice',dal:'Lentils',oil:'Oil'};let hv=8000*B[205]/B[146];const goal=()=>8000*bagAt(205,held)/B[146];
 const hold=Scene($('hold'),{P0:()=>8000,need:()=>hv,pay:()=>8000,max:2.25});
 function htext(){document.querySelectorAll('[data-h]').forEach(b=>{const e=b.dataset.h;b.setAttribute('aria-pressed',held.has(e));b.textContent=`${LAB[e]} ${held.has(e)?'held':'+'+Math.round((D[e][205]/D[e][146]-1)*100)+'%'}`});const n=goal(),l=E.filter(e=>held.has(e)).map(e=>LAB[e].toLowerCase());$('holdt').textContent=!l.length?`All three up: she needs about ${near(n)}.`:l.length===3?'Hold all three and her feet are dry.':`Hold ${l.join(' and ')}, and she needs about ${near(n)} instead of ${near(8000*B[205]/B[146])}.`}
-document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const e=b.dataset.h;held.has(e)?held.delete(e):held.add(e);if(calm)hv=goal();htext();hold.draw();keep()});htext();
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const e=b.dataset.h;held.has(e)?held.delete(e):held.add(e);if(calm)hv=goal();htext();hold.draw()});htext();
 
 /* 4. five raises */
 const RA=X.wages.map(([a,p],q)=>[a,q<X.wages.length-1?X.wages[q+1][0]-1:N-1,p]);{const W='No One Two Three Four Five Six Seven Eight Nine Ten'.split(' '),h=RA.slice(0,-1).filter(([a,b])=>B[b]/B[a]<1.1).length;$('fiveh').textContent=`${W[RA.length]||RA.length} raises. ${W[h]||h} held.`}let ft=calm?59:0,fgo=false;
 $('five').style.setProperty('--n',RA.length);RA.forEach(([a,b,p],q)=>{const d=document.createElement('div');d.innerHTML=`<canvas role="img" aria-label="Raise of ${name(a)}"></canvas><b>${name(a).replace(/^(\w{3})\w*/,'$1')}</b><span>${tk(p)}</span><span class="r"></span>`;$('five').append(d);const at=()=>Math.min(b,a+ft);d.at=()=>{const v=Math.round((bag(at())/B[a]-1)*100),end=a+ft>=b;d.querySelector('.r').textContent=(v>0?`Water up ${v}%`:v<0?`Water down ${-v}%`:'Level')+(end?q===RA.length-1?', so far':' at the end':'')};
  RA[q].sc=Scene(d.firstChild,{P0:()=>p,need:()=>p*bag(at())/B[a],pay:()=>p,max:2.25,tags:false,x:W=>W*.5,meet:q?null:()=>{fgo=!calm}});RA[q].d=d});
 function ftext(){RA.forEach(r=>r.d.at());$('fw').textContent=ft<1?'The month of the raise':`${Math.floor(ft)} month${Math.floor(ft)===1?'':'s'} later`;$('ft').value=ft;$('fplay').textContent=fgo?'Pause':ft>=59?'Replay':'Play'}
-const fshow=()=>{ftext();RA.forEach(r=>r.sc.draw())};$('ft').oninput=e=>{fgo=false;ft=+e.target.value;fshow();keep()};$('fplay').onclick=()=>{if(ft>=59)ft=0;if(calm){ft=59}else fgo=!fgo;fshow()};ftext();
+const fshow=()=>{ftext();RA.forEach(r=>r.sc.draw())};$('ft').oninput=e=>{fgo=false;ft=+e.target.value;fshow()};$('fplay').onclick=()=>{if(ft>=59)ft=0;if(calm){ft=59}else fgo=!fgo;fshow()};ftext();
 
 /* 5. towns */
 let ti=LT,tv=LT;const tn=i=>8000*TOWN[i][2]/B[146],tneed=()=>{const i=Math.floor(tv);return lerp(tn(i),tn(Math.min(LT,i+1)),tv-i)};
@@ -231,7 +230,7 @@ const towns=Scene($('towns'),{P0:()=>8000,need:tneed,pay:()=>CW,max:2.75,x:(W)=>
  water(g,Y,W,H){const x=q=>8000*lerp(TOWN[Math.floor(q)][2],TOWN[Math.min(LT,Math.floor(q)+1)][2],q%1)/B[146],m=Math.min(150,W*.31)+6,L=m,Rr=W-m-(W<620?0:140),yy=X=>Y(x(cl((X-L)/(Rr-L)*LT,0,LT)))+(calm?0:Math.sin(X*.02+clock*1.3)*2.5);g.beginPath();g.moveTo(0,H);for(let X=0;X<=W+6;X+=6)g.lineTo(X,yy(X));g.lineTo(W,H);const k=g.createLinearGradient(0,Y(16500),0,H);k.addColorStop(0,'rgba(150,104,50,.74)');k.addColorStop(1,'rgba(78,50,20,.9)');g.fillStyle=k;g.fill();g.strokeStyle='#fff3cf';g.lineWidth=2.5;g.beginPath();for(let X=0;X<=W+6;X+=6)g.lineTo(X,yy(X));g.stroke();
   g.fillStyle='#fff3cf';TOWN.forEach((_,i)=>{g.globalAlpha=i===ti?1:.6;g.beginPath();g.arc(lerp(L,Rr,i/LT),H-16,i===ti?6:3,0,7);g.fill()});g.globalAlpha=1}});
 $('tt').max=LT;function ttext(){const [n,d,b]=TOWN[ti];$('tw').textContent=n+', '+d;$('tt').setAttribute('aria-valuetext',n);$('tx').textContent=`The bag costs ${tk(b)} here. ${ti===LT?`That is Tk ${Math.round(b-TOWN[0][2])} more than in ${TOWN[0][0]}, on the same pay.`:ti===0?`The cheapest of the ${LT+1}${tn(0)>CW?', and the water is still over her bricks':''}.`:`${ti} of the ${LT+1} towns are cheaper.`}`}
-$('tt').oninput=e=>{ti=+e.target.value;if(calm)tv=ti;ttext();towns.draw();keep()};ttext();
+$('tt').oninput=e=>{ti=+e.target.value;if(calm)tv=ti;ttext();towns.draw()};ttext();
 
 /* 6. futures */
 const now17=8000*B[241]/B[146],ST=N-60,fut=(a,m)=>now17*bag(a+m)/B[a],hit=Array.from({length:ST},(_,a)=>{for(let m=0;m<=60;m++)if(fut(a,m)>PW)return m;return 99});const [FL,FH]=(()=>{let a=1e9,b=0;for(let s=0;s<ST;s++)for(let m=0;m<=60;m++){const v=fut(s,m);a=Math.min(a,v);b=Math.max(b,v)}return[a*.9,Math.max(b,PW)*1.08]})();let ua=163,um=calm?60:0,ugo=false;
@@ -242,14 +241,14 @@ const fan=Paint($('fan'),(g,W,H)=>{g.clearRect(0,0,W,H);const x=m=>m/60*(W-4)+2,
  g.fillStyle='#fff3cf';g.font=F(600,15);for(let q=0;q<=5;q++){g.textAlign=q===0?'left':q===5?'right':'center';g.fillText(!q?'Now':W<460&&q<5?q:q+(q>1?' years':' year'),x(q*12),H-8)}g.textAlign='left'},{meet(){ugo=!calm}});
 const futS=Scene($('fut'),{P0:()=>8000,need:()=>fut(ua,um),pay:()=>PW,max:3.2});
 $('futh').textContent=`Will ${tk(PW)} hold?`;function utext(){const c=hit.filter(h=>h<=um).length,a=hit[ua];document.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.u===ua));$('uw').textContent=um<1?'Today':`${Math.floor(um)} month${Math.floor(um)===1?'':'s'} from now, if it goes like ${name(ua)}`;$('ut').value=um;$('uplay').textContent=ugo?'Pause':um>=60?'Replay':'Play';$('ux').textContent=um<1?(PW>now17?`She starts ${tk(PW-now17)} clear.`:'The water is already over these bricks.'):`In ${c} of ${ST} replays, the water has passed her bricks (orange lines).`}
-const ushow=()=>{utext();fan.draw();futS.draw()};$('ut').oninput=e=>{ugo=false;um=+e.target.value;ushow();keep()};$('uplay').onclick=()=>{if(um>=60)um=0;if(calm)um=60;else ugo=!ugo;ushow()};document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ua=+b.dataset.u;um=calm?60:0;ugo=!calm;ushow();keep()});utext();
+const ushow=()=>{utext();fan.draw();futS.draw()};$('ut').oninput=e=>{ugo=false;um=+e.target.value;ushow()};$('uplay').onclick=()=>{if(um>=60)um=0;if(calm)um=60;else ugo=!ugo;ushow()};document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ua=+b.dataset.u;um=calm?60:0;ugo=!calm;ushow()});utext();
 
 /* 7. you */
 $('mo').innerHTML=MN.map((m,i)=>`<option value="${i}">${m}</option>`).join('');$('yr').innerHTML=Array.from({length:Math.floor((N+8)/12)},(_,i)=>`<option>${2007+i}</option>`).join('');$('yr').value=2021;
 let me={a:171,p:30000},mt=171,mgo=false;const mneed=()=>me.p*bag(mt)/B[me.a],word=d=>d<=0?'on dry ground':d<.15?'ankle-deep':d<.38?'knee-deep':d<.62?'waist-deep':d<.8?'chest-deep':d<1?'neck-deep':'under water';
 const mine=Scene($('mine'),{P0:()=>me.p,need:mneed,pay:()=>me.p,max:2.9,you:true,meet(){mgo=!calm;if(calm)mt=N-1}});
 function mtext(){const n=me.p*B[N-1]/B[me.a],d=n/me.p-1,cut=Math.round((1-me.p/n)*100);$('res').innerHTML=cut>0?`<p class="big">You are ${word(d)}: a ${cut}% pay cut nobody told you about.</p><p>To buy what you did in ${name(me.a)}, you need <b>${tk(n-me.p)} more a month</b>. That is a raise of <b>${Math.round(d*100)}%</b>, just to stand where you stood.</p>`:`<p class="big">You are ${cut<0?'on dry ground':'level with the water'}.</p><p>This bag costs ${cut<0?'less than':'about the same as'} in ${name(me.a)}.</p>`}
-$('f').onsubmit=e=>{e.preventDefault();const a=cl((+$('yr').value-2006)*12+ +$('mo').value-9,0,N-2);$('mo').value=(a+9)%12;$('yr').value=2006+Math.floor((a+9)/12);me={a,p:+$('pay').value};mine.you=true;mt=calm?N-1:a;mgo=!calm;$('card').innerHTML='';mtext();letter(true);mine.draw();if(innerWidth<760)$('mine').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});keep()};mtext();
+$('f').onsubmit=e=>{e.preventDefault();const a=cl((+$('yr').value-2006)*12+ +$('mo').value-9,0,N-2);$('mo').value=(a+9)%12;$('yr').value=2006+Math.floor((a+9)/12);me={a,p:+$('pay').value};mine.you=true;mt=calm?N-1:a;mgo=!calm;$('card').innerHTML='';mtext();letter(true);mine.draw();if(innerWidth<760)$('mine').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};mtext();
 $('share').onclick=()=>{const cv=document.createElement('canvas'),n=B[N-1]/B[me.a],cut=Math.round((1-1/n)*100),sc=Scene(cv,{P0:()=>1,need:()=>n,pay:()=>1,max:3,tags:false,off:true,x:W=>W*.5,top:()=>150});sc.size(540,675,2);const g=sc.g;g.fillStyle='#16302e';g.textAlign='center';g.font=F(800,42);g.fillText(cut>0?`I'm ${word(n-1)}.`:"I'm on dry ground.",270,66);g.font=F(600,22);g.fillText(cut>0?`A ${cut}% pay cut nobody told me about,`:'Food costs me no more than it did,',270,102);g.fillText(`since my last raise in ${name(me.a)}.`,270,130);g.fillStyle='#fff';g.font=F(600,17);g.fillText('Measured in rice, lentils and oil. Chest-deep / বুকপানি',270,655);
  const u=cv.toDataURL('image/png');$('card').innerHTML=`<img alt="A picture of your water level" src="${u}"><p>To save it, press and hold the picture on a phone, or right-click it on a computer.</p>`;$('card').scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})};
 
@@ -298,9 +297,8 @@ $('letter').oninput=()=>mineOwn=true;document.querySelectorAll('[data-l]').forEa
 $('upd').textContent=`prices to ${zname}, file dated ${new Date(X.updated+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`;
 /* where am I */
 const navs=[...document.querySelectorAll('nav a')],spots=[['c',0],['pay-check',1],['bazaar',2]];function where(){const y=innerHeight*.4;let k=0;spots.forEach(([i,n])=>{if($(i).getBoundingClientRect().top<y)k=n});navs.forEach((a,n)=>n===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const d=$('deeps').getBoundingClientRect();$('lvl').style.transform=`scaleX(${cl((y-d.top)/d.height)})`}addEventListener('scroll',where,{passive:true});where();
-let hot;function keep(){hot?.snapshot?.(()=>({key,t,held:[...held],ti,ua,f:['pay','mo','yr'].map(i=>$(i).value)}))}
 let last=0,hk=0;function loop(q){const dt=Math.min(.25,(q-last)/1000||0);last=q;if(!calm){clock+=dt;
- if(playing&&hero.seen){const h=key==='now'&&((t>204.8&&t<205.1)||(t>N-1.2&&t<N-.9));t+=dt*(h?.12:4.2);if(t>=s.b){t=s.b;playing=false;keep()}caption()}
+ if(playing&&hero.seen){const h=key==='now'&&((t>204.8&&t<205.1)||(t>N-1.2&&t<N-.9));t+=dt*(h?.12:4.2);if(t>=s.b){t=s.b;playing=false}caption()}
  if(wgo){wk+=dt*14;if(wk>=62){wk=62;wgo=false}wtext()}hv+=(goal()-hv)*Math.min(1,dt*5);if(fgo){ft+=dt*7;if(ft>=59){ft=59;fgo=false}ftext()}tv+=(ti-tv)*Math.min(1,dt*6);if(Math.abs(ti-tv)<.002)tv=ti;
  if(ugo){um+=dt*7;if(um>=60){um=60;ugo=false}utext()}if(mgo){mt+=dt*Math.max(3,(N-1-me.a)/7);if(mt>=N-1){mt=N-1;mgo=false}}
  all.forEach(o=>o.seen&&o.draw());if(++hk%12===0)hear()}requestAnimationFrame(loop)}
@@ -308,8 +306,8 @@ document.fonts?.ready.then(()=>all.forEach(o=>o.draw()));
 window.cost=()=>all.map(o=>{const a=performance.now();for(let i=0;i<20;i++)o.draw();return o.cv.id+' '+((performance.now()-a)/20).toFixed(1)+'ms'});
 window.checks=()=>({lost:Math.round(gaps.reduce((a,b)=>a+b,0)),hit60:hit.filter(h=>h<=60).length,hit12:hit.filter(h=>h<=12).length,ST,now17:Math.round(now17),peak:gaps.indexOf(Math.max(...gaps))+146,ends:RA.map(([a,b])=>+(B[b]/B[a]-1).toFixed(3)),noOil:Math.round(8000*bagAt(205,new Set(['oil']))/B[146]),t0:TOWN[0],t35:TOWN[LT],month:X.bazaar.month,PW,CW});
 window.sceneAt=(k,x)=>{use(k,x);return[need(),pay()].map(Math.round)};
-let started=false;const begin=d=>{if(started&&!d)return;started=true;if(d?.key){d.held?.forEach(h=>held.add(h));htext();ti=tv=Math.min(LT,d.ti??LT);$('tt').value=ti;ttext();ua=d.ua??163;utext();['pay','mo','yr'].forEach((i,n)=>$(i).value=d.f[n]);use(d.key,d.t)}else calm?use('now',205):use('now',null,true)};
+const begin=()=>calm?use('now',205):use('now',null,true);
 document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{use('now',+b.dataset.j)});const mk=()=>{const span=S.now.b-146;document.querySelectorAll('[data-j]').forEach(b=>b.style.left=(+b.dataset.j-146)/span*100+'%');$('marks').hidden=key!=='now'};mk();$('t').addEventListener('input',mk);
-begin();hot=self.claude?.hot;hot?.ready?.(d=>d&&begin(d));requestAnimationFrame(loop);
+begin();requestAnimationFrame(loop);
 }
 </script></body></html>

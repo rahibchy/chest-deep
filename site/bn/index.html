@@ -49,7 +49,7 @@ canvas.win,canvas.plain,.five canvas{position:static;display:block;width:100%}ca
 <main id="top">
 <div id="stage"><canvas id="c" role="img" aria-label="বন্যার পানিতে ইট দিয়ে উঁচু করা খাটে একজন নারী দাঁড়িয়ে। ইট হলো বেতন, পানি হলো দাম।"></canvas>
 <div id="say"><h1><span lang="en">Chest-deep</span>বুকপানি</h1><p id="cap" aria-live="off"></p></div></div>
-<div class="bar"><button id="play">চালান</button><div><span id="when"></span><input id="t" type="range" step="0.01" aria-label="মাস"><div id="marks"><button data-j="188">সবচেয়ে বেশি পানি</button><button data-j="206">বেতন বাড়ল</button></div></div>
+<div class="bar"><button id="play">চালান</button><div><span id="when"></span><input id="t" type="range" step="0.01" aria-label="মাস"><div id="marks"><button data-j="188">সর্বোচ্চ পানি</button><button data-j="206">বেতন বাড়ল</button></div></div>
 <div class="set"><button class="q" data-s="now" aria-pressed="true">২০১৮ থেকে এখন</button><button class="q" data-s="was" aria-pressed="false">২০১৩ থেকে ২০১৮</button><button class="q" id="snd" aria-pressed="false">শব্দ বন্ধ</button></div></div>
 <div id="deeps"><section class="deep" id="wall-s"><div class="in">
 <div class="hd"><div><h2>যে ইটগুলো কম পড়ল</h2>
@@ -311,7 +311,7 @@ window.cost=()=>all.map(o=>{const a=performance.now();for(let i=0;i<20;i++)o.dra
 window.checks=()=>({lost:Math.round(gaps.reduce((a,b)=>a+b,0)),hit60:hit.filter(h=>h<=60).length,hit12:hit.filter(h=>h<=12).length,ST,now17:Math.round(now17),peak:gaps.indexOf(Math.max(...gaps))+146,ends:RA.map(([a,b])=>+(B[b]/B[a]-1).toFixed(3)),noOil:Math.round(8000*bagAt(205,new Set(['oil']))/B[146]),t0:TOWN[0],t35:TOWN[LT],month:X.bazaar.month,PW,CW});
 window.sceneAt=(k,x)=>{use(k,x);return[need(),pay()].map(Math.round)};
 const begin=()=>calm?use('now',205):use('now',null,true);
-document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{use('now',+b.dataset.j)});const mk=()=>{const span=S.now.b-146;document.querySelectorAll('[data-j]').forEach(b=>b.style.left=(+b.dataset.j-146)/span*100+'%');$('marks').hidden=key!=='now'};mk();$('t').addEventListener('input',mk);
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{use('now',+b.dataset.j)});const mk=()=>{const span=S.now.b-146;document.querySelectorAll('[data-j]').forEach(b=>b.style.left=(+b.dataset.j-146)/span*100+'%');$('marks').hidden=key!=='now';const[p,q]=document.querySelectorAll('[data-j]');q.style.visibility=q.offsetWidth&&p.getBoundingClientRect().right+8>q.getBoundingClientRect().left?'hidden':''};mk();addEventListener('resize',mk);document.fonts.ready.then(mk);$('t').addEventListener('input',mk);
 begin();requestAnimationFrame(loop);
 }
 </script></body></html>

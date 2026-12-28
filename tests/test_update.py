@@ -89,6 +89,18 @@ class Update(unittest.TestCase):
                 u.main(['--offline'], t, t / 'state.json', t / 'page.html')
             self.assertEqual((t / 'page.html').read_text(), 'last good page')
 
+    def test_good_file_writes_both_pages(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / 'meta.json').write_text('{"updated": "2026-12-13"}')
+            (t / 'cpi.json').write_text(json.dumps([{}, [{'date': y, 'value': v} for y, v in CPI.items()]]))
+            head = ['date', 'commodity', 'unit', 'market', 'admin1', 'price', 'pricetype']
+            with open(t / 'prices.csv', 'w', newline='', encoding='utf8') as f:
+                csv.writer(f).writerows([head] + [[r[0] + '-15', *r[1:], 'Retail'] for r in rows(241)])
+            u.main(['--offline'], t, t / 'state.json', t / 'index.html')
+            self.assertIn('<html lang="en">', (t / 'index.html').read_text(encoding='utf8'))
+            self.assertIn('<html lang="bn">', (t / 'bn/index.html').read_text(encoding='utf8'))
+
 
 if __name__ == '__main__':
     unittest.main()

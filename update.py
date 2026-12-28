@@ -303,6 +303,11 @@ def build(d, lang='en'):
     return t
 
 
+def save(path, text):
+    with open(path, 'w', encoding='utf8', newline='\n') as f:
+        f.write(text)
+
+
 def main(args, cache=None, state=None, page=None):
     cache = cache or ROOT / '.cache'
     state = state or ROOT / 'data/latest.json'
@@ -322,10 +327,10 @@ def main(args, cache=None, state=None, page=None):
     if bad and '--force' not in args:
         raise BadData('; '.join(bad))
     html, html_bn = build(d), build(d, 'bn')
-    state.write_text(json.dumps(d, separators=(',', ':'), ensure_ascii=False), encoding='utf8', newline='\n')
-    page.write_text(html, encoding='utf8', newline='\n')
+    save(state, json.dumps(d, separators=(',', ':'), ensure_ascii=False))
+    save(page, html)
     (page.parent / 'bn').mkdir(exist_ok=True)
-    (page.parent / 'bn/index.html').write_text(html_bn, encoding='utf8', newline='\n')
+    save(page.parent / 'bn/index.html', html_bn)
     was = month_at(len(old['series']['rice']) - 1) if old else 'nothing'
     print(f"Prices to {d['bazaar']['month']} (was {was}). {len(d['bazaar']['items'])} foods, {len(d['bazaar']['markets'])} markets, {len(d['towns'])} towns.")
     return d

@@ -2,6 +2,17 @@
 
 A page about what prices do to pay in Bangladesh. A garment worker stands on a bed raised on bricks. The bricks are her pay, the water is prices.
 
+[![A woman stands chest-deep in floodwater on a bed raised on bricks, November 2023. The minimum pay is Tk 8,000 and Tk 13,035 is needed to keep up.](docs/chest-deep.jpg)](https://rahibchy.github.io/chest-deep/)
+
+The story runs in six scenes, each sized to fit one screen on a laptop or a phone:
+
+1. The water rises from December 2018 to today, while the pay stays put.
+2. The bricks that went missing, month by month.
+3. Which food pushed the water up. Hold one at its 2018 price and see.
+4. Five raises since 2006, and which ones held until the next.
+5. The same pay in different towns, on a map.
+6. Whether Tk 17,000 would hold, by replaying past price rises.
+
 It also has three things to use:
 
 - **My pay**: see how much your pay has shrunk since your last raise, and get a short message for your employer in English or Bangla.
@@ -12,7 +23,7 @@ It also has three things to use:
 
 ## How it stays up to date
 
-`update.py` runs every morning on GitHub Actions. It fetches the World Food Programme's price file, checks it, and rebuilds `site/index.html`. The source adds a month at a time, usually in the middle of the next month.
+`update.py` runs every morning on GitHub Actions. It fetches the World Food Programme's price file, checks it, and rebuilds the page. The source adds a month at a time, usually in the middle of the next month.
 
 The Bangla page, `site/bn/index.html`, is built from the same template. Its sentences are in `src/bangla.txt` and its place names in `src/places.txt`. If an English sentence changes and its Bangla does not, the build stops.
 

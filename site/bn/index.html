@@ -71,15 +71,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .like{justify-content:flex-start;gap:12px 20px;margin-top:20px}
 @media(max-width:1080px){.bar{gap:20px}.set{flex-direction:column;align-items:stretch;gap:8px}.set button{min-height:44px}}
 @media(max-width:760px){
-#stage{height:calc(100svh - 56px - 212px);min-height:430px}#say{width:auto}#cap{min-height:4.1em}#key{left:12px;right:12px;bottom:8px;max-width:none;font-size:14px;gap:0 12px;justify-content:center;text-align:center;background:#2c1a08b3;padding:4px 8px}
+#stage{height:calc(100svh - 56px - 212px);min-height:360px}#say{width:auto}#cap{min-height:4.1em}#key{left:12px;right:12px;bottom:8px;max-width:none;font-size:14px;gap:0 12px;justify-content:center;text-align:center;background:#2c1a08b3;padding:4px 8px}
 .bar{min-height:212px;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 16px}.set{flex-direction:row}.set .seg{flex:1}.set .seg button{flex:1;padding:0 4px}
 .player{grid-template-columns:minmax(0,1fr);gap:10px}.time{order:-1}.btns button{flex:1}.bar .scale .minor{display:none}
 .deep .player{margin-top:12px}.act{margin-top:20px}canvas.plain{height:300px}
 .holds button{padding:8px 4px}
-.five{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}.act .five canvas{height:300px}.five b{font-size:16px}.five span{font-size:15px;line-height:1.25}.five .r{min-height:2.5em}.five .v{min-height:2.5em}
+.five{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}.act .five canvas{height:clamp(200px,calc(100svh - 376px),300px)}.five b{font-size:16px}.five span{font-size:15px;line-height:1.25}.five .r{min-height:2.5em}.five .v{min-height:2.5em}
 .land{grid-template-columns:minmax(0,11fr) minmax(0,8fr);gap:10px}.land canvas.win{height:330px}#map{height:300px}#map text{font-size:34px}#map .sea,#map .ref{display:none}#map .dot{r:11px}#here circle{r:20px}#mapkey{font-size:14px;grid-template-columns:auto 44px auto;gap:2px 5px}
 .pick{grid-template-columns:auto auto;gap:10px}.pick select{grid-column:1/-1;order:-1;width:100%}
-.act .two.f{gap:10px}canvas.tall{height:270px}#fut{height:230px}.like .seg{width:100%}.like .seg button{flex:1;padding:0 4px;font-size:16px}}
+.act .two.f{gap:10px}canvas.tall{height:clamp(200px,calc(54svh - 120px),270px)}#fut{height:clamp(170px,calc(46svh - 100px),230px)}.like .seg{width:100%}.like .seg button{flex:1;padding:0 4px;font-size:16px}}
 </style></head><body>
 <header class="top"><a href="#top" class="nm">বুকপানি</a><nav aria-label="মূল মেনু"><a href="#top">গল্প</a><a href="#pay-check">আমার বেতন</a><a href="#bazaar">বাজারদর</a></nav><a class="lang" href="../" lang="en" hreflang="en">English</a><i id="lvl"></i></header>
 <main id="top">
@@ -298,6 +298,8 @@ function water(n,storm){
  const k=g.createLinearGradient(0,y,0,H);k.addColorStop(0,'rgba(163,117,62,.66)');k.addColorStop(.3,'rgba(122,82,38,.76)');k.addColorStop(1,'rgba(66,41,17,.86)');g.fillStyle=k;g.fill();
  g.lineCap='round';for(let i=0;i<Math.min(46,W/22);i++){const d=rnd(i+300),yy=y+u*(5+d*d*62),w=u*(6+rnd(i+350)*16)*(1-d*.5),x=(rnd(i+320)*(W+80)+clock*(5+d*5))%(W+80)-40;if(yy>H-4)continue;g.strokeStyle=`rgba(255,232,186,${.24*(1-d*.8)})`;g.lineWidth=Math.max(1,u*.7*(1-d*.5));g.beginPath();g.moveTo(x-w/2,yy);g.quadraticCurveTo(x,yy+u*.9,x+w/2,yy);g.stroke()}
  g.lineCap='butt';g.strokeStyle='#fff3cf';g.lineWidth=small()?2:2.6;g.beginPath();for(let x=0;x<=W+8;x+=8)g.lineTo(x,y+wave(x,a));g.stroke();
+ /* the sun on the water, gone when the storm is up */
+ if(storm<1){g.lineCap='round';for(let i=0;i<9;i++){const w=u*(20-i*1.7)*(calm?1:.8+.2*Math.sin(clock*1.5+i*2)),x=W*.8+(calm?0:Math.sin(clock*.9+i*1.7)*u*2);g.strokeStyle=`rgba(255,244,200,${(1-storm)*(.55-i*.05)})`;g.lineWidth=u*1.3;g.beginPath();g.moveTo(x-w/2,y+u*(4+i*4.4));g.lineTo(x+w/2,y+u*(4+i*4.4));g.stroke()}g.lineCap='butt'}
  const p=o.pay();if(n>p*1.02){const cx=X0();g.strokeStyle='rgba(255,243,207,.55)';g.lineWidth=1.2;for(let i=0;i<2;i++){const f=calm?.4+i*.3:(clock*.45+i*.5)%1;g.globalAlpha=1-f;g.beginPath();g.ellipse(cx,y+u*2+wave(cx,a),u*(16+f*16),u*(1.6+f*2),0,0,7);g.stroke()}g.globalAlpha=1}
  /* water hyacinth, the plant every flood carries */
  const spot=o.edge?[.05,.37,.99]:W<260?[.12]:[.09,.9];spot.forEach((f,i)=>{const x=W*f+(calm?0:Math.sin(clock*.17+i*2)*u*9),yy=y+wave(x,a)+1;g.save();g.translate(x,yy);g.scale(u*.85,u*.85);for(const [d,s,c] of[[-9,.8,'#3f7f45'],[9,.85,'#3f7f45'],[-4,1,'#58a04f'],[5,1.05,'#4b9148'],[0,1.15,'#69b25a']]){g.fillStyle=c;g.beginPath();g.ellipse(d,-4.4*s,4.2*s,3.4*s,d*.06,0,7);g.fill();line(g,'rgba(230,255,200,.45)',.5,[d-2*s,-4*s],[d+2.4*s,-5.4*s])}if(i%2===0){for(const [dx,dy] of[[0,-15],[-2.4,-12.4],[2.4,-12.6],[0,-10.4]]){g.fillStyle='#a98be0';g.beginPath();g.ellipse(dx,dy,2.5,2,0,0,7);g.fill()}g.fillStyle='#ffe14a';g.beginPath();g.arc(0,-14.6,.8,0,7);g.fill()}g.restore()})}
@@ -305,23 +307,23 @@ function rain(n){const k=o.rain?.()||0;if(k<=.05)return;const y=Y(n);g.strokeSty
 
 /* A flood gauge, like the ones on river posts, so the water can be read in taka. */
 function gauge(n){
- const l=small(),x=l?8:W-74,top=Math.floor(P0()*(o.max||3.12)/step())*step(),h=step()/2,f=l?13:15;
+ const l=small(),x=l?8:W-74,h=step()/2,f=l?13:15;let top=Math.floor(P0()*(o.max||3.12)/step())*step();if(Y(top)-f*1.9<(l&&o.top?o.top(W,H):0))top-=step();
  for(let v=0;v<top;v+=h){g.fillStyle=(v/h)%2?'#fff8e6':'#16302e';g.fillRect(x,Y(v+h),9,Y(v)-Y(v+h)+.5)}
  g.strokeStyle='#16302e';g.lineWidth=1;g.strokeRect(x-.5,Y(top)-.5,10,H-Y(top)+2);
  g.font=F(700,f);g.textAlign='left';
  for(let v=step();v<=top;v+=step()){const wet=Y(v)>Y(n)-4;g.fillStyle=wet?'#fff3cf':'#16302e';g.fillRect(x+9,Y(v),5,2);{g.strokeStyle=wet?'#5b3b16':'rgba(244,245,226,.85)';g.lineWidth=4;g.lineJoin='round';g.strokeText(dg(nf(v)),x+17,Y(v)+f*.36)}g.fillText(dg(nf(v)),x+17,Y(v)+f*.36)}
- if(!l||!o.top){g.fillStyle='#16302e';g.textAlign=l?'left':'right';g.fillText('মাসে টাকা',l?x:W-8,Y(top)-f*.9)}g.textAlign='left'}
+ g.textAlign=l?'left':'right';g.strokeStyle='rgba(244,245,226,.7)';g.lineWidth=3;g.strokeText('মাসে টাকা',l?x:W-8,Y(top)-f*.9);g.fillStyle='#16302e';g.fillText('মাসে টাকা',l?x:W-8,Y(top)-f*.9);g.textAlign='left'}
 const step=()=>{const m=P0()*(o.max||3.12)/6;return[250,500,1000,2000,2500,4000,5000,10000,20000,25000,50000,1e5,2e5,5e5].find(s=>s>=m)||m};
 function words(n,p){
  const f=small()?14:17,hot=o.hot?.(),put=(s,x,y,al,col)=>{const q=hot?f*1.25:f;g.textAlign=al;g.font=F(800,q);const w=g.measureText(s).width+18,h=q*1.7,l=al==='center'?x-w/2:x;g.fillStyle=col;g.fillRect(l,y-h*.68,w,h);if(hot){g.strokeStyle='#ffcf33';g.lineWidth=4;g.strokeRect(l,y-h*.68,w,h)}g.fillStyle='#fff';g.fillText(s,al==='center'?x:x+9,y)};
- put(o.you?'ইট = আপনার বেতন':'ইট = মজুরি',X0(),Y(Math.min(p,n)*.5),'center','#a93420');
+ put(o.you?'ইট = আপনার বেতন':'ইট = মজুরি',X0(),Math.min(Y(Math.min(p,n)*.5),o.edge&&small()?H-68:H),'center','#a93420');
  put('পানি = দাম',o.edge?.(W)||(small()?66:20),Y(n)+(small()?26:34),'left','#6f4a1e');g.textAlign='left'}
 function tag(y,real,big,sm,col,right){const f=small()?15:20,x=right,pad=10;g.font=F(800,f*1.3);const a=g.measureText(big).width;g.font=F(600,f*.82);const b=g.measureText(sm).width,w=Math.max(a,b)+pad*2,h=f*2.9;g.fillStyle=col;g.fillRect(x-w,y-h/2,w,h);
  if(!small()){g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(x-1,y);g.lineTo(x+14,real);g.stroke()}
  g.fillStyle='#fff';g.textAlign='left';g.fillText(sm,x-w+pad,y-h/2+f*1.05);g.font=F(800,f*1.3);g.fillText(big,x-w+pad,y+h/2-f*.5)}
  return Paint(cv,(c,w,h)=>{g=c;W=w;H=h;const n=o.need(),p=o.pay();const d=(n-p)/P0(),storm=ease(cl(d/.55));
   g.drawImage(view(0),0,0,W,H);if(storm>.01){g.globalAlpha=storm;g.drawImage(view(1),0,0,W,H);g.globalAlpha=1}
-  boat(n);behind(n);const fy=bed(p);woman(fy,d);water(n);rain(n);
+  boat(n);behind(n);const fy=bed(p);woman(fy,d);water(n,storm);rain(n);
   const r=small()?W-8:W-88;
   o.over?.(g,Y,W,{x:X0(),half:(Y(0)-Y(P0()))*.3,left:small()?62:18,right:r-(small()?96:124)});
   if(o.tags===false)return;
@@ -411,7 +413,7 @@ function drops(g,Y,W,o){
  g.globalAlpha=1}
 const rising=()=>calm||going==null||t>=N-1?0:cl((B[Math.floor(t)+1]/B[Math.floor(t)]-1)/.06);
 const hero=Scene($('c'),{P0:()=>s.pay[0][1],need,pay,rain:rising,hot:()=>going==null&&!loose&&!!stops()[at].hot,
- top:(W,H)=>W<760?$('say').offsetTop+$('say').offsetHeight-16:H*.07,x:W=>W<760?W*.47:W*.62,edge:W=>W<760?0:$('say').offsetLeft,clear:W=>W<760?0:$('say').offsetLeft+$('say').offsetWidth*.92,over:drops});
+ top:(W,H)=>W<760?$('say').offsetTop+$('say').offsetHeight+8:H*.07,x:W=>W<760?W*.47:W*.62,edge:W=>W<760?0:$('say').offsetLeft,clear:W=>W<760?0:$('say').offsetLeft+$('say').offsetWidth*.92,over:drops});
 
 /* 2. missing bricks */
 const gaps=Array.from({length:60},(_,k)=>Math.max(0,8000*B[146+k]/B[146]-8000)),worst=gaps.indexOf(Math.max(...gaps));let wh=-1;

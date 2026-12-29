@@ -40,10 +40,10 @@
 ## What pushed the water
 = <h2>It wasn't mostly the rice</h2>
 > <h2>চালই মূল কারণ নয়</h2>
-= Lentils and oil are less than half the bag, but they brought {{NOT_RICE}}% of the water. Hold a price at its 2018 level and see how far the water drops.
-> ব্যাগের খরচের অর্ধেকেরও কম ডাল আর তেল, অথচ {{NOT_RICE}}% পানি এসেছে এ দুটি থেকে। কোনো একটির দাম ২০১৮ সালের জায়গায় আটকে দিন, দেখুন পানি কতটা নামে।
 = aria-label="The same woman in November 2023. The water falls when a price is held at its 2018 level."
 > aria-label="একই নারী, নভেম্বর ২০২৩। কোনো দাম ২০১৮ সালের জায়গায় আটকালে পানি নামে।"
+= Her bag is 5 kg of rice, 1 kg of lentils and 1 litre of palm oil. Lentils and oil are less than half its cost, but they brought {{NOT_RICE}}% of the water. Hold a price at its 2018 level and see how far the water drops.
+> তাঁর ব্যাগে ৫ কেজি চাল, ১ কেজি ডাল আর ১ লিটার পাম তেল। খরচের অর্ধেকেরও কম ডাল আর তেলে, অথচ {{NOT_RICE}}% পানি এসেছে এ দুটি থেকে। কোনো একটির দাম ২০১৮ সালের জায়গায় আটকে দিন, দেখুন পানি কতটা নামে।
 
 ## Five raises
 = Every raise starts with dry feet. Move time forward and see which ones are still dry when the next raise comes.
@@ -158,15 +158,15 @@
 > ২০২০ থেকে ২০২৪-এর শুরু পর্যন্ত বেশির ভাগ দাম গড় হিসেবে রাখা। যে মাসে তিনটির কম বাজারের দাম আছে, সেখানে আগে-পরের মাস থেকে হিসাব করা হয়েছে। {{ALL}}টি রেকর্ডের মধ্যে {{DROP}}টি আঁকা হয়নি, কারণ সেগুলো টাইপের ভুল বলে মনে হয়।
 = <h3>Where it comes from</h3>
 > <h3>তথ্য কোথা থেকে</h3>
-= Prices: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh">World Food Programme</a>, <span id="upd"></span>. Overall prices: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD">World Bank</a>. Minimum pay: <a href="https://en.prothomalo.com/business/local/d29tp0wlg6">Prothom Alo</a>. The months the 2006, 2010 and 2013 rates began are not confirmed. For a monthly food cost index covering all 64 districts, see the BIDS and BRAC Khichuri Index.
-> দাম: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh">বিশ্ব খাদ্য কর্মসূচি</a>, <span id="upd"></span>। সব পণ্যের গড় দাম: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD">বিশ্বব্যাংক</a>। ন্যূনতম মজুরি: <a href="https://en.prothomalo.com/business/local/d29tp0wlg6">প্রথম আলো</a>। ২০০৬, ২০১০ ও ২০১৩ সালের মজুরি ঠিক কোন মাসে শুরু হয়েছিল, তা নিশ্চিত নয়। ৬৪ জেলার মাসিক খাবার খরচের সূচকের জন্য বিআইডিএস ও ব্র্যাকের খিচুড়ি ইনডেক্স দেখুন।
+= Prices: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh">World Food Programme</a>, <span id="upd"></span>. Overall prices: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD">World Bank</a>. Minimum pay: <a href="https://en.prothomalo.com/business/local/d29tp0wlg6">Prothom Alo</a>. Map outline: <a href="https://www.geoboundaries.org/">geoBoundaries</a> (CC0). The months the 2006, 2010 and 2013 rates began are not confirmed. For a monthly food cost index covering all 64 districts, see the BIDS and BRAC Khichuri Index.
+> দাম: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh">বিশ্ব খাদ্য কর্মসূচি</a>, <span id="upd"></span>। সব পণ্যের গড় দাম: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD">বিশ্বব্যাংক</a>। ন্যূনতম মজুরি: <a href="https://en.prothomalo.com/business/local/d29tp0wlg6">প্রথম আলো</a>। মানচিত্রের সীমারেখা: <a href="https://www.geoboundaries.org/">জিওবাউন্ডারিজ</a>, সবার জন্য উন্মুক্ত। ২০০৬, ২০১০ ও ২০১৩ সালের মজুরি ঠিক কোন মাসে শুরু হয়েছিল, তা নিশ্চিত নয়। ৬৪ জেলার মাসিক খাবার খরচের সূচকের জন্য বিআইডিএস ও ব্র্যাকের খিচুড়ি ইনডেক্স দেখুন।
 
 ## Numbers, months and money
 = pc=v=>Math.round(Math.abs(v)*100)+'%',money=v=>'Tk '+(v<20&&v%1?v.toFixed(1):Math.round(v).toLocaleString('en-US')),per=i=>(i.unit==='egg'?'an ':'a ')+i.unit;
 > pc=v=>dg(Math.round(Math.abs(v)*100))+'%',money=v=>dg(v<20&&v%1?v.toFixed(1):Math.round(v).toLocaleString('en-IN'))+' টাকা',UN={kg:'কেজি',litre:'লিটার',egg:'টি'},per=i=>i.unit==='egg'?'প্রতিটি':'প্রতি '+UN[i.unit];
 = num=v=>String(Math.round(v*100)/100);
 > num=v=>dg(Math.round(v*100)/100);
-= const MN='January February March April May June July August September October November December'.split(' '),dg=s=>s,nf=n=>Math.round(n).toLocaleString('en-US'),name=i=>MN[(i+9)%12]+' '+(2006+Math.floor((i+9)/12)),tk=n=>'Tk '+nf(n),
+= const MN='January February March April May June July August September October November December'.split(' '),dg=s=>s,nf=n=>Math.round(n).toLocaleString('en-US'),name=i=>MN[(i+9)%12]+' '+(2006+Math.floor((i+9)/12)),tk=n=>'Tk\xa0'+nf(n),
 > const dg=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),nf=n=>Math.round(n).toLocaleString('en-IN'),MN='জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর'.split(' '),name=i=>MN[(i+9)%12]+' '+dg(2006+Math.floor((i+9)/12)),tk=n=>dg(nf(n))+' টাকা',
 
 ## Words the scenes use
@@ -220,8 +220,8 @@
 > name:'মাস',
 = <b>December 2018.</b> A garment worker gets the new minimum pay, ${tk(8000)}. The water is at her feet.
 > <b>ডিসেম্বর ২০১৮।</b> একজন পোশাকশ্রমিক নতুন ন্যূনতম মজুরি পেলেন, ${tk(8000)}। পানি তাঁর পায়ের কাছে।
-= <b>The bricks are her pay. The water is the price of food.</b> When food costs more, the water rises.
-> <b>ইট হলো তাঁর মজুরি। পানি হলো খাবারের দাম।</b> খাবারের দাম বাড়লে পানি ওঠে।
+= <b>The bricks are her pay. The water is the price of food:</b> rice, lentils and oil. When they cost more, the water rises.
+> <b>ইট হলো তাঁর মজুরি। পানি হলো খাবারের দাম:</b> চাল, ডাল আর তেল। দাম বাড়লে পানি ওঠে।
 = <b>June 2022: the highest water.</b> The same food now takes ${up(146,188)} more money.
 > <b>জুন ২০২২: সবচেয়ে বেশি পানি।</b> একই খাবার কিনতে এখন ${up(146,188)} বেশি টাকা লাগে।
 = <b>Chest-deep.</b> The minimum is still ${tk(8000)}. Buying what it bought in 2018 takes about ${near(8000*B[205]/B[146])}.
@@ -266,11 +266,13 @@
 > t[0]==='ঢাকা')?'':`<g class="ref">
 = text-anchor="end">Dhaka</text>
 > text-anchor="end">ঢাকা</text>
+= <b>Price of the bag</b>
+> <b>ব্যাগের দাম</b>
 = >Bay of Bengal</text>
 > >বঙ্গোপসাগর</text>
 = `Only ${dg(LT+1)} towns have recent prices for all three foods.${TOWN.some(t=>t[0]==='Dhaka')?'':' Dhaka is not one of them.'}`
 > `তিনটি খাবারেরই সাম্প্রতিক দাম আছে শুধু ${dg(LT+1)}টি এলাকার।${TOWN.some(t=>t[0]==='ঢাকা')?'':' ঢাকা এর মধ্যে নেই।'}`
-= `${n}: the bag costs ${tk(b)}. ${ti===LT?`That is Tk ${Math.round(b-TOWN[0][2])} more than in ${TOWN[0][0]}, on the same pay.`:ti===0?`The cheapest of the ${LT+1}${tn(0)>CW?', and the water is still over her bricks':''}.`:`${ti} of the ${LT+1} towns are cheaper.`}`
+= `${n}: the bag costs ${tk(b)}. ${ti===LT?`That is ${tk(b-TOWN[0][2])} more than in ${TOWN[0][0]}, on the same pay.`:ti===0?`The cheapest of the ${LT+1}${tn(0)>CW?', and the water is still over her bricks':''}.`:`${ti} of the ${LT+1} towns are cheaper.`}`
 > `${n}: ব্যাগের দাম ${tk(b)}। ${ti===LT?`${TOWN[0][0]}-এর চেয়ে ${tk(b-TOWN[0][2])} বেশি, অথচ মজুরি একই।`:ti===0?`${dg(LT+1)}টি এলাকার মধ্যে সবচেয়ে সস্তা${tn(0)>CW?', তবু পানি ইটের ওপরে':''}।`:`${dg(LT+1)}টি এলাকার মধ্যে ${dg(ti)}টিতে এর চেয়ে সস্তা।`}`
 = 'Tk needed a month'
 > 'মাসে কত টাকা লাগবে'

@@ -44,7 +44,7 @@ canvas.win,canvas.plain,.five canvas{position:static;display:block;width:100%}ca
 /* Opening */
 #stage{height:calc(100svh - 56px - 112px);min-height:520px;max-height:980px}
 #say{width:min(40%,520px)}#cap{min-height:5.4em}
-#key{position:absolute;left:var(--g);bottom:14px;margin:0;display:flex;flex-wrap:wrap;gap:2px 16px;color:#fff3cf;font-size:16px;max-width:36%}#key b{flex-basis:100%;font-weight:700}#key span{display:flex;align-items:center;gap:6px}#key i{width:11px;height:11px;border-radius:50%;border:1.5px solid #16302e}.k0{background:#fff}.k1{background:#ff8b3d}.k2{background:#ffe14a}
+
 .bar{min-height:112px;background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:12px var(--g)}
 .set{display:flex;gap:12px;align-items:center}.set button{font-size:16px;padding:0 14px}
 .bar .seg button,.deep .seg button{color:inherit;box-shadow:inset 0 0 0 2px currentColor}.bar .seg button[aria-pressed=true],.deep .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #fff}
@@ -71,7 +71,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .like{justify-content:flex-start;gap:12px 20px;margin-top:20px}
 @media(max-width:1080px){.bar{gap:20px}.set{flex-direction:column;align-items:stretch;gap:8px}.set button{min-height:44px}}
 @media(max-width:900px){
-#stage{height:calc(100svh - 56px - 212px);min-height:360px}#say{width:auto}#cap{min-height:4.1em}#key{left:12px;right:12px;bottom:8px;max-width:none;font-size:14px;gap:0 12px;justify-content:center;text-align:center;background:#2c1a08b3;padding:4px 8px}
+#stage{height:calc(100svh - 56px - 212px);min-height:360px}#say{width:auto}#cap{min-height:4.1em}
 .bar{min-height:212px;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 16px}.set{flex-direction:row}.set .seg{flex:1}.set .seg button{flex:1;padding:0 4px}
 .player{grid-template-columns:minmax(0,1fr);gap:10px}.time{order:-1}.btns button{flex:1}.bar .scale .minor{display:none}
 .deep .player{margin-top:12px}.act{margin-top:20px}canvas.plain{height:300px}
@@ -98,7 +98,10 @@ html{scroll-snap-type:y proximity}#top,.scene{scroll-snap-align:start}.scene{scr
 /* Next fills up while the story waits, so a pause never looks like a stop */
 .nx{position:relative;overflow:hidden;min-width:112px}.nx::before{content:"";position:absolute;inset:0;background:#ffcf33;opacity:.38;transform-origin:left;transform:scaleX(var(--c,0))}.nx>*{position:relative}
 .btns .on{background:#ffcf33;color:var(--ink);box-shadow:none}.btns .off{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-button{transition:transform .12s,filter .12s,background-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:active:not(:disabled){transform:scale(.95);filter:brightness(.92)}
+button{transition:transform .12s,filter .12s,background-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:active:not(:disabled){transform:translateY(2px) scale(.94);filter:brightness(.85)}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.08)}}
+.hit{animation:hit .26s ease-out}@keyframes hit{0%{transform:scale(.92)}55%{transform:scale(1.04)}}.bump{display:inline-block;transform-origin:left;animation:bump .4s ease-out}@keyframes bump{30%{transform:scale(1.12);color:#ffcf33}}
+.mark::-webkit-slider-thumb{animation:mark .35s ease-out}.mark::-moz-range-thumb{animation:mark .35s ease-out}@keyframes mark{0%{box-shadow:0 0 0 0 #ffcf33cc}100%{box-shadow:0 0 0 16px #ffcf3300}}
 input[type=range]::-webkit-slider-thumb{transition:transform .12s}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
 #map .dot{transition:r .15s}#map .dot:hover{r:11px}
 h1{font-size:clamp(36px,min(6.2vw,9.4vh),88px)}#cap{font-size:clamp(17px,min(1.75vw,3.1vh),24px);margin-top:clamp(6px,1.6vh,16px)}#say{top:clamp(12px,3vh,40px)}
@@ -115,15 +118,14 @@ h1{font-size:clamp(36px,min(6.2vw,9.4vh),88px)}#cap{font-size:clamp(17px,min(1.7
 .scene .f{grid-template-columns:minmax(0,1fr)}.f .alt{display:none}
 .pick{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}.pick select{order:0;grid-column:auto;width:100%}.pick .q{padding:0}.pick .q span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.pick .down{grid-column:1/-1;margin:0}
 .five .r,.five .v{min-height:0}.player{gap:6px}.btns button{padding:0 6px;white-space:nowrap}.btns .on{min-width:0;flex:1.3}.btns .on svg{display:none}.like .w{display:none}.like .seg button{font-size:15px!important;white-space:nowrap}.holds b{font-size:17px}
-h1{font-size:32px}#cap{font-size:16.5px;min-height:3.9em}#say{top:8px}#key{bottom:4px}#key b{font-size:13px}
+h1{font-size:32px}#cap{font-size:16.5px;min-height:3.9em}#say{top:8px}
 .mini{position:sticky;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:baseline;margin:0 -16px!important;padding:8px 16px;background:#0f4a3f;color:#fff;font-weight:700}.mini b{font-size:26px;color:#ffcf33}}
-@media(max-width:900px) and (max-height:700px){#key b{position:absolute;clip-path:inset(50%)}#key{padding:0 8px}}
 /* Short windows: a laptop at 125% or 150% scaling keeps only 500 to 600 px under the tabs and address bar. */
 @media(max-height:690px){:root{--h:46px}nav a{min-height:40px}.scene>.in{gap:7px;padding-block:8px}.scene h2{font-size:27px}}
 @media(max-height:690px) and (min-width:901px){
 .top .lang{min-height:32px}#stage{height:calc(100svh - var(--h) - 86px)}.bar{min-height:86px;padding-block:4px}.set button{min-height:42px}
 .btns button,.pick button,.down{min-height:42px}.time p{line-height:1.15}.time p b{font-size:18px}input[type=range]{height:26px}.scale{height:18px;line-height:18px;font-size:14px}.scale i::before{top:-5px;height:5px}
-#say{top:10px}h1{font-size:44px}#cap{font-size:18px;margin-top:4px;min-height:0}#key{bottom:8px;font-size:15px}
+#say{top:10px}h1{font-size:44px}#cap{font-size:18px;margin-top:4px;min-height:0}
 .scene .lead{font-size:16px;line-height:1.3}.scene .big{font-size:20px}.scene .hd p.lead{margin-top:2px}.scene .count b{font-size:42px}.scene .count{line-height:1.2}
 .in.two>.txt{gap:10px}.holds button{min-height:56px}.scene .form{gap:8px 12px}.form input,.form select,.form button{height:42px!important;min-height:0}#res .big+p{font-size:16px;line-height:1.35;margin-top:4px}
 .pick select{height:42px}.say2{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}.like button{min-height:40px}
@@ -143,7 +145,7 @@ h1{font-size:27px}#say{top:4px}#cap{font-size:15.5px;line-height:1.3;margin-top:
 <main id="top">
 <div id="stage"><canvas id="c" role="img" aria-label="A woman stands on a bed raised on bricks in floodwater. The bricks are pay, the water is prices."></canvas>
 <div id="say"><h1><span lang="bn">বুকপানি</span>Chest-deep</h1><p id="cap" aria-live="polite"></p></div>
-<p id="key"><b>Each dot is one market's price that month</b><span><i class="k0"></i>Rice</span><span><i class="k1"></i>Lentils</span><span><i class="k2"></i>Oil</span></p></div>
+</div>
 <div class="bar"><div class="player" id="p-hero"></div>
 <div class="set"><div class="seg" role="group" aria-label="Years shown"><button data-s="now" aria-pressed="true">2018 to now</button><button data-s="was" aria-pressed="false">2013 to 2018</button></div><button class="q" id="snd" aria-pressed="false">Sound off</button></div></div>
 <div id="deeps"><section class="deep scene" id="wall-s"><div class="in">
@@ -227,7 +229,7 @@ h1{font-size:27px}#say{top:4px}#cap{font-size:15.5px;line-height:1.3;margin-top:
 <p>Prices: <a href="https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh">World Food Programme</a>, <span id="upd"></span>. Overall prices: <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD">World Bank</a>. Minimum pay: <a href="https://en.prothomalo.com/business/local/d29tp0wlg6">Prothom Alo</a>. Map outline: <a href="https://www.geoboundaries.org/">geoBoundaries</a> (CC0). The months the 2006, 2010 and 2013 rates began are not confirmed. For a monthly food cost index covering all 64 districts, see the BIDS and BRAC Khichuri Index.</p></div></section>
 </main>
 <script>{
-const X=__DATA__,D=X.series,R=X.raw,TOWN=X.towns,LT=TOWN.length-1,$=i=>document.getElementById(i),N=X.series.rice.length,W3={rice:5,dal:1,oil:1},E=['rice','dal','oil'],C=['#ffffff','#ff8b3d','#ffe14a'];
+let au=null;const X=__DATA__,D=X.series,TOWN=X.towns,LT=TOWN.length-1,$=i=>document.getElementById(i),N=X.series.rice.length,W3={rice:5,dal:1,oil:1},E=['rice','dal','oil'];
 const bagAt=(i,held)=>E.reduce((s,e)=>s+W3[e]*D[e][held?.has(e)?146:i],0),B=D.rice.map((_,i)=>bagAt(i));
 const MN='January February March April May June July August September October November December'.split(' '),dg=s=>s,nf=n=>Math.round(n).toLocaleString('en-US'),name=i=>MN[(i+9)%12]+' '+(2006+Math.floor((i+9)/12)),tk=n=>'Tk\xa0'+nf(n),near=n=>tk(Math.round(n/100)*100);
 const lerp=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=k=>k*k*(3-2*k),rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -345,7 +347,7 @@ function gauge(n){
  g.textAlign=l?'left':'right';g.strokeStyle='rgba(244,245,226,.7)';g.lineWidth=3;g.strokeText('Tk a month',l?x:W-8,Y(top)-f*.9);g.fillStyle='#16302e';g.fillText('Tk a month',l?x:W-8,Y(top)-f*.9);g.textAlign='left'}
 const step=()=>{const m=P0()*(o.max||3.12)/6;return[250,500,1000,2000,2500,4000,5000,10000,20000,25000,50000,1e5,2e5,5e5].find(s=>s>=m)||m};
 function words(n,p){
- const f=small()?14:17,low=o.edge&&small(),hs=o.hot?.(),put=(s,x,y,al,col,hot)=>{const q=hot&&!low?f*1.35:f;g.textAlign=al;g.font=F(800,q);const w=g.measureText(s).width+18,h=q*1.7,l=al==='center'?x-w/2:al==='right'?x-w:x;g.fillStyle=col;g.fillRect(l,y-h*.68,w,h);if(hot){g.strokeStyle='#ffcf33';g.lineWidth=4;g.strokeRect(l,y-h*.68,w,h)}g.fillStyle='#fff';g.fillText(s,al==='center'?x:al==='right'?x-9:x+9,y)},mid=Y(Math.min(p,n>P0()*.6?n:p)*.5),by=low?Math.min(Math.max(mid,Y(Math.min(p,n))+68),H-(innerHeight<700?36:66)):Math.min(mid,H);
+ const f=small()?14:17,low=o.edge&&small(),hs=o.hot?.(),put=(s,x,y,al,col,hot)=>{const q=hot&&!low?f*1.35:f;g.textAlign=al;g.font=F(800,q);const w=g.measureText(s).width+18,h=q*1.7,l=al==='center'?x-w/2:al==='right'?x-w:x;g.fillStyle=col;g.fillRect(l,y-h*.68,w,h);if(hot){g.strokeStyle='#ffcf33';g.lineWidth=4;g.strokeRect(l,y-h*.68,w,h)}g.fillStyle='#fff';g.fillText(s,al==='center'?x:al==='right'?x-9:x+9,y)},mid=Y(Math.min(p,n>P0()*.6?n:p)*.5),by=low?Math.min(Math.max(mid,Y(Math.min(p,n))+68),H-16):Math.min(mid,H);
  put(o.you?'Bricks = your pay':'Bricks = pay',X0(),by,'center','#a93420',hs==='b');
  if(n>P0()*.6)put('Water = prices',low?W-8:o.edge?.(W)||(small()?66:20),low?by:Y(n)+(small()?26:34),low?'right':'left','#6f4a1e',hs==='w');g.textAlign='left'}
 function tag(y,real,big,sm,col,right){const f=small()?15:20,x=right,pad=10;g.font=F(800,f*1.3);const a=g.measureText(big).width;g.font=F(600,f*.82);const b=g.measureText(sm).width,w=Math.max(a,b)+pad*2,h=f*2.9;g.fillStyle=col;g.fillRect(x-w,y-h/2,w,h);
@@ -355,16 +357,17 @@ function tag(y,real,big,sm,col,right){const f=small()?15:20,x=right,pad=10;g.fon
   g.drawImage(view(0),0,0,W,H);if(storm>.01){g.globalAlpha=storm;g.drawImage(view(1),0,0,W,H);g.globalAlpha=1}
   if(n>0)behind(n);const fy=bed(p);woman(fy,d);if(n>0){water(n);rain(n)}
   const r=small()?W-8:W-88;
-  o.over?.(g,Y,W,{x:X0(),half:(Y(0)-Y(P0()))*.3,left:small()?62:18,right:r-(small()?96:124)});
   if(o.tags===false)return;
   if(W<260){tag(H-68,0,tk(n),o.you?'You need':'Needed to keep up','#6f4a1e',W-6);tag(H-24,0,tk(p),o.you?'You earn':'Minimum pay','#a93420',W-6);return}
   gauge(n);if(H>=300)words(n,p);const th=(small()?15:20)*2.9,you=o.you;let yn=Y(n),yp=Y(p);const mid=(yn+yp)/2,gap=th+6;if(Math.abs(yn-yp)<gap){const up=n>=p?-1:1;yn=mid+up*gap/2;yp=mid-up*gap/2}
-  if(o.edge&&small()){const over=Math.max(yp,n>P0()*.9?yn:0)+th/2+22-(H-(innerHeight<700?36:66));if(over>0){yn-=over;yp-=over}}
+  if(o.edge&&small()){const over=Math.max(yp,n>P0()*.9?yn:0)+th/2+22-(H-16);if(over>0){yn-=over;yp-=over}}
   yn=cl(yn,th/2+4,H-th/2);yp=cl(yp,th/2+4,H-th/2);if(n>P0()*.9)tag(yn,Y(n),tk(n),you?'You need':'Needed to keep up','#6f4a1e',r);tag(yp,Y(p),tk(p),you?'You earn':'Minimum pay','#a93420',r)},o)}
 
-/* A small buzz under the finger, on phones that allow it (Android; iPhone browsers do not). */
-const buzz=p=>{if(!calm&&navigator.vibrate&&navigator.userActivation?.hasBeenActive!==false)navigator.vibrate(p)};
-document.addEventListener('click',e=>{if(e.target.closest('button,nav a,.lang'))buzz(10)},true);
+/* Feedback for every touch: a buzz on phones that allow it (Android; iPhone browsers do not), a soft knock when the sound is on, and a press you can see. */
+const buzz=p=>{const n=Array.isArray(p)?Math.max(...p):p;if(!calm&&navigator.vibrate&&navigator.userActivation?.hasBeenActive!==false)navigator.vibrate(p);if(au?.on)knock(n)};
+function knock(n){const x=au.x,o=x.createOscillator(),v=x.createGain(),s=x.currentTime,big=cl(n/60);o.frequency.setValueAtTime(260-big*120,s);o.frequency.exponentialRampToValueAtTime(70,s+.05+big*.08);v.gain.setValueAtTime(.1+big*.25,s);v.gain.exponentialRampToValueAtTime(.001,s+.06+big*.12);o.connect(v).connect(x.destination);o.start(s);o.stop(s+.2)}
+const pop=(e,c)=>{if(calm||!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+document.addEventListener('click',e=>{const b=e.target.closest('button,nav a,.lang');if(b){buzz(22);pop(b,'hit')}},true);
 const nextScene=el=>{const l=[...document.querySelectorAll('.scene')],h=el.closest('.scene'),n=l[h?l.indexOf(h)+1:0];n?.scrollIntoView({behavior:calm?'auto':'smooth'})};
 document.querySelectorAll('.down').forEach(b=>b.onclick=()=>nextScene(b));
 /* Controls. Every scene that moves has the same ones: Back, Play, Next and a time bar. */
@@ -374,7 +377,7 @@ function Panel(id,o){
  const el=$(id);
  el.innerHTML=`<div class="btns"><button class="q" data-b="-1">${icon('M15 5l-7 7 7 7')}<span>${SAY.back}</span></button><button class="go"><span></span></button><button class="q nx" data-b="1"><span>${SAY.next}</span>${icon('M9 5l7 7-7 7')}</button></div><div class="time"><p><b></b><span></span></p><input type="range" step="0.01" aria-label="${o.name}"><div class="scale" aria-hidden="true"></div></div>`;
  const q=x=>el.querySelector(x),bar=q('input'),go=q('.go'),word=go.firstChild,when=q('.time b'),note=q('.time p span'),[back,next]=el.querySelectorAll('[data-b]');
- back.onclick=()=>o.move(-1);next.onclick=()=>over?nextScene(el):o.move(1);go.onclick=o.toggle;bar.oninput=()=>{const v=Math.floor(+bar.value);if(v!==lv){lv=v;buzz(ticks0.has(v)?18:5)}o.seek(+bar.value)};let ticks0=new Set();
+ back.onclick=()=>o.move(-1);next.onclick=()=>over?nextScene(el):o.move(1);go.onclick=o.toggle;bar.oninput=()=>{const v=Math.floor(+bar.value);if(v!==lv){lv=v;const y=ticks0.has(v);buzz(y?35:14);if(y)pop(bar,'mark')}o.seek(+bar.value)};let ticks0=new Set();
  const put=(e,s)=>{if(e.textContent!==s)e.textContent=s};let over=false,lv=null;
  return{range(a,b,ticks){ticks0=new Set(ticks.map(x=>x[0]).concat(a,b));bar.min=a;bar.max=b;q('.scale').innerHTML=ticks.map(([v,l,minor])=>`<i${minor?' class="minor"':''} ${v===b?' data-end':''} style="--f:${(v-a)/(b-a)}">${l}</i>`).join('')},
   show(s){bar.value=s.v;bar.style.setProperty('--f',(s.v-bar.min)/(bar.max-bar.min));bar.setAttribute('aria-valuetext',s.say||s.when);put(when,s.when);put(note,s.note||'');put(word,s.on?SAY.pause:s.end?SAY.again:SAY.play);go.dataset.on=s.on?1:s.end?2:0;back.disabled=!!s.first;if(over!==!!s.last){over=!!s.last;next.classList.toggle('on',over);next.classList.toggle('q',!over);go.classList.toggle('off',over);put(next.querySelector('span'),over?SAY.scene:SAY.next);next.querySelector('path').setAttribute('d',over?'M5 9l7 7 7-7':'M9 5l7 7-7 7')}},
@@ -388,7 +391,7 @@ function Player(id,o){
   start(){if(!calm){me.on=true;me.show()}},
   reset(run){me.v=calm?o.b:o.a;me.to=null;me.on=run&&!calm;me.show()},
   step(dt){if(me.to!=null){const d=me.to-me.v;me.v+=d*Math.min(1,dt*9);if(Math.abs(me.to-me.v)<.03){me.v=me.to;me.to=null}me.show()}
-   else if(me.on&&o.seen()){me.v+=dt*o.speed;if(me.v>=o.b){me.v=o.b;me.on=false;buzz(20)}me.show()}}};
+   else if(me.on&&o.seen()){me.v+=dt*o.speed;if(me.v>=o.b){me.v=o.b;me.on=false;buzz(40)}me.show()}}};
  const panel=Panel(id,{name:o.name,seek(v){me.on=false;me.to=null;me.v=v;me.show()},
   toggle(){if(calm){me.v=me.v>=o.b?o.a:o.b}else{if(me.v>=o.b)me.v=o.a;me.to=null;me.on=!me.on}me.show()},
   move(d){me.on=false;const from=me.to??me.v,k=(from-o.a)/o.jump,n=cl(o.a+(d>0?Math.floor(k+.02)+1:Math.ceil(k-.02)-1)*o.jump,o.a,o.b);if(calm)me.v=n;else me.to=n;me.show()}});
@@ -426,7 +429,7 @@ function caption(){
  if($('cap').dataset.said!==h){$('cap').dataset.said=h;$('cap').innerHTML=h;$('cap').setAttribute('aria-live',playing?'off':'polite')}
  heroPanel.show({v:t,when:w,note:`${dg(at+1)} of ${dg(l.length)}`,say:w+', minimum pay '+tk(p)+', needed '+tk(n),on:playing,end:at===l.length-1&&going==null&&!loose,first:t<=s.a&&!at,last:at===l.length-1&&going==null&&!loose})}
 /* The sentence is already up while the picture moves, so only the rest of the reading time is spent standing still. */
-function arrive(k){const q=stops()[k],moved=going!=null&&!q.on&&q.at!==from?q.go||0:0;at=k;t=q.at;going=null;loose=false;hold0=wait=Math.max(1.8,dwell(q.say)-moved);if(k)buzz(q.at===206?[16,50,16,50,30]:q.on?35:12)}
+function arrive(k){const q=stops()[k],moved=going!=null&&!q.on&&q.at!==from?q.go||0:0;at=k;t=q.at;going=null;loose=false;hold0=wait=Math.max(1.8,dwell(q.say)-moved);if(k){buzz(q.at===206?[35,60,35,60,60]:q.on?60:28);pop(document.querySelector('#p-hero input'),'mark');pop(document.querySelector('#p-hero .time b'),'bump')}}
 function flow(dt){
  if(!hero.seen)return;
  if(!calm){const q=key==='now'&&at===0&&going==null&&!loose?0:1;ib=Math.min(1,ib+dt/2);iw=cl(iw+cl(q-iw,-dt/.8,dt/1.8))}
@@ -445,20 +448,9 @@ function use(k,go){key=k;s=S[k];const T=[];for(let i=s.a;i<=s.b;i++)if((i+9)%12=
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));arrive(0);if(go&&!calm){ib=0;iw=k==='now'?0:1}playing=!!go&&!calm;caption();hero.draw()}
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>use(b.dataset.s,true));
 
-/* Each dot is one market's price that month: one column per food, height is the price to within one dot, and prices that close sit side by side. */
-const swarms=new Map();
-function swarm(ys,z,room){const d=2*z+.4,row={};for(const y of ys)(row[Math.round(y/d)]??=[]).push(y);return Object.entries(row).flatMap(([k,a])=>{const gap=Math.min(d,a.length>1?2*room/(a.length-1):d);return a.map((_,q)=>[(q-(a.length-1)/2)*gap,k*d])})}
-function drops(g,Y,W,o){
- if(iw<.7)return;
- const i=Math.min(N-1,Math.floor(t+1e-6)),k=t>=N-1?0:t-i,wide=W>900,z=wide?3.2:2.3,q=$('say'),end=q.offsetTop+q.offsetHeight+10,r=o.x-o.half-(wide?22:4),l=wide?W*.36:o.left,sp=Math.min(wide?84:60,(r-l)/3);
- for(const [m,al] of[[i,1-k],[i+1,k]]){if(m>=N||al<.03)continue;
-  E.forEach((e,j)=>{const id=[key,m,j,z,sp|0,Y(0)|0,Y(1e4)|0].join();if(!swarms.has(id)){if(swarms.size>900)swarms.clear();swarms.set(id,swarm(R[j][m].map(v=>Y(s.pay[0][1]*v/D[e][s.a])),z,sp/2-z-1))}
-   const x=r-sp*(2.5-j);g.globalAlpha=al;g.fillStyle=C[j];g.strokeStyle='#16302e';g.lineWidth=.9;
-   for(const [dx,y] of swarms.get(id)){if(!wide&&y<end)continue;g.beginPath();g.arc(x+dx,y,z,0,7);g.fill();g.stroke()}})}
- g.globalAlpha=1}
 const rising=()=>calm||going==null||t>=N-1?0:cl((B[Math.floor(t)+1]/B[Math.floor(t)]-1)/.06);
 const hero=Scene($('c'),{P0:()=>s.pay[0][1],need:()=>need()*ease(iw),pay:()=>pay()*ease(ib),rain:rising,hot:()=>going==null&&!loose&&stops()[at].hot,
- top:(W,H)=>W<=900?$('say').offsetTop+$('say').offsetHeight+8:H*.07,x:W=>W<=900?W*.47:W*.62,edge:W=>W<=900?0:$('say').offsetLeft,over:drops});
+ top:(W,H)=>W<=900?$('say').offsetTop+$('say').offsetHeight+8:H*.07,x:W=>W<=900?W*.47:W*.62,edge:W=>W<=900?0:$('say').offsetLeft});
 
 /* 2. missing bricks */
 const gaps=Array.from({length:60},(_,k)=>Math.max(0,8000*B[146+k]/B[146]-8000)),worst=gaps.indexOf(Math.max(...gaps));let wh=-1;
@@ -503,7 +495,7 @@ const towns=Scene($('towns'),{P0:()=>8000,need:()=>tv,pay:()=>CW,max:2.75,wide:t
  $('map').innerHTML=`<path class="shore" d="${LAND}"/><path class="ground" d="${LAND}"/><text class="sea" x="205" y="560">Bay of Bengal</text>${dhaka}`+TOWN.map((t,i)=>{const p=spot(t);return p?`<circle class="dot" data-t="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="8" fill="${shade(t[2])}"/>`:''}).join('')+`<g id="here"><circle r="15"/><text></text></g>`;
  $('mapkey').innerHTML=`<b>Price of the bag</b><span>${tk(c0)}</span><i></i><span>${tk(c1)}</span>`}
 $('tt').innerHTML=TOWN.map(([n,d,b],i)=>`<option value="${i}">${n}, ${tk(b)}</option>`).join('');
-function pick(i){buzz(8);ti=cl(i,0,LT);const [n,d,b]=TOWN[ti],p=spot(TOWN[ti]),h=$('here');if(calm)tv=tn(ti);$('tt').value=ti;$('tless').disabled=!ti;$('tmore').disabled=ti===LT;h.style.display=p?'':'none';
+function pick(i){buzz(22);ti=cl(i,0,LT);const [n,d,b]=TOWN[ti],p=spot(TOWN[ti]),h=$('here');if(calm)tv=tn(ti);$('tt').value=ti;$('tless').disabled=!ti;$('tmore').disabled=ti===LT;h.style.display=p?'':'none';
  if(p){h.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);const e=h.lastChild,left=p[0]>250;e.textContent=n;e.setAttribute('x',left?-22:22);e.setAttribute('y',7);e.setAttribute('text-anchor',left?'end':'start')}
  $('tx').textContent=`${n}: the bag costs ${tk(b)}. ${ti===LT?`That is ${tk(b-TOWN[0][2])} more than in ${TOWN[0][0]}, on the same pay.`:ti===0?`The cheapest of the ${LT+1}${tn(0)>CW?', and the water is still over her bricks':''}.`:`${ti} of the ${LT+1} towns are cheaper.`}`;towns.draw()}
 $('tt').onchange=e=>pick(+e.target.value);$('tless').onclick=()=>pick(ti-1);$('tmore').onclick=()=>pick(ti+1);
@@ -546,7 +538,7 @@ $('share').onclick=()=>{const cv=document.createElement('canvas'),n=B[N-1]/B[me.
  const u=cv.toDataURL('image/png');$('card').innerHTML=`<img alt="A picture of your water level" src="${u}"><p>To save it, press and hold the picture on a phone, or right-click it on a computer.</p>`;$('card').scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})};
 
 /* sound: water you can hear, duller as it rises. Off until asked for */
-let au=null;$('snd').onclick=()=>{if(!au){const x=new(window.AudioContext||window.webkitAudioContext)(),b=x.createBuffer(1,x.sampleRate*3,x.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.03*(Math.random()*2-1))/1.03;d[i]=l*3}const q=x.createBufferSource(),f=x.createBiquadFilter(),v=x.createGain();q.buffer=b;q.loop=true;f.type='lowpass';v.gain.value=0;q.connect(f).connect(v).connect(x.destination);q.start();au={x,f,v,on:false}}au.on=!au.on;au.x.resume();$('snd').textContent=au.on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',au.on);hear()};
+$('snd').onclick=()=>{if(!au){const x=new(window.AudioContext||window.webkitAudioContext)(),b=x.createBuffer(1,x.sampleRate*3,x.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.03*(Math.random()*2-1))/1.03;d[i]=l*3}const q=x.createBufferSource(),f=x.createBiquadFilter(),v=x.createGain();q.buffer=b;q.loop=true;f.type='lowpass';v.gain.value=0;q.connect(f).connect(v).connect(x.destination);q.start();au={x,f,v,on:false}}au.on=!au.on;au.x.resume();$('snd').textContent=au.on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',au.on);hear()};
 function hear(){if(!au)return;const d=cl((need()-pay())/s.pay[0][1]),k=au.x.currentTime;au.v.gain.setTargetAtTime(au.on&&hero.seen?.05+d*.3:0,k,.2);au.f.frequency.setTargetAtTime(1900-d*1900+180,k,.2)}
 
 /* 8. the bazaar */
@@ -597,7 +589,7 @@ function tick(dt){
  flow(dt);movers.forEach(m=>m.step(dt));
  if(calm)return;
  hv+=(goal()-hv)*Math.min(1,dt*5);tv+=(tn(ti)-tv)*Math.min(1,dt*5);
- if(mgo){mt+=dt*Math.max(3,(N-1-me.a)/7);if(mt>=N-1){mt=N-1;mgo=false;buzz(25)}}}
+ if(mgo){mt+=dt*Math.max(3,(N-1-me.a)/7);if(mt>=N-1){mt=N-1;mgo=false;buzz(50)}}}
 function loop(q){const dt=Math.min(.25,(q-last)/1000||0);last=q;tick(dt);if(!calm){all.forEach(o=>o.seen&&o.draw());if(++hk%12===0)hear()}requestAnimationFrame(loop)}
 document.fonts?.ready.then(()=>all.forEach(o=>o.draw()));
 window.cost=()=>all.map(o=>{const a=performance.now();for(let i=0;i<20;i++)o.draw();return o.cv.id+' '+((performance.now()-a)/20).toFixed(1)+'ms'});

@@ -14,8 +14,6 @@
 > aria-label="বন্যার পানিতে ইট দিয়ে উঁচু করা খাটে একজন নারী দাঁড়িয়ে। ইট হলো বেতন, পানি হলো দাম।"
 = <h1><span lang="bn">বুকপানি</span>Chest-deep</h1>
 > <h1><span lang="en">Chest-deep</span>বুকপানি</h1>
-= <b>Each dot is one market's price that month</b><span><i class="k0"></i>Rice</span><span><i class="k1"></i>Lentils</span><span><i class="k2"></i>Oil</span>
-> <b>প্রতিটি ফোঁটা ওই মাসে একটি বাজারের দাম</b><span><i class="k0"></i>চাল</span><span><i class="k1"></i>ডাল</span><span><i class="k2"></i>তেল</span>
 = aria-label="Years shown"
 > aria-label="কোন বছরগুলো"
 = aria-pressed="true">2018 to now</button>

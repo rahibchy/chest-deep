@@ -311,7 +311,7 @@ def build(d, lang='en'):
             raise BadData('the template no longer uses ' + k)
         t = t.replace('{{' + k + '}}', str(v))
     t = t.replace('__OUTLINE__', (ROOT / 'src/outline.txt').read_text().strip())
-    t = t.replace('__DATA__', json.dumps(d, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/'))
+    t = t.replace('__DATA__', json.dumps({k: v for k, v in d.items() if k != 'raw'}, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/'))
     if '{{' in t or '__DATA__' in t:
         raise BadData('a number in the template was not filled in')
     return t

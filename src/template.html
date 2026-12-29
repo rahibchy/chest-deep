@@ -345,9 +345,9 @@ function gauge(n){
  g.textAlign=l?'left':'right';g.strokeStyle='rgba(244,245,226,.7)';g.lineWidth=3;g.strokeText('Tk a month',l?x:W-8,Y(top)-f*.9);g.fillStyle='#16302e';g.fillText('Tk a month',l?x:W-8,Y(top)-f*.9);g.textAlign='left'}
 const step=()=>{const m=P0()*(o.max||3.12)/6;return[250,500,1000,2000,2500,4000,5000,10000,20000,25000,50000,1e5,2e5,5e5].find(s=>s>=m)||m};
 function words(n,p){
- const f=small()?14:17,hs=o.hot?.(),put=(s,x,y,al,col,hot)=>{const q=hot?f*1.35:f;g.textAlign=al;g.font=F(800,q);const w=g.measureText(s).width+18,h=q*1.7,l=al==='center'?x-w/2:x;g.fillStyle=col;g.fillRect(l,y-h*.68,w,h);if(hot){g.strokeStyle='#ffcf33';g.lineWidth=4;g.strokeRect(l,y-h*.68,w,h)}g.fillStyle='#fff';g.fillText(s,al==='center'?x:x+9,y)};
- put(o.you?'Bricks = your pay':'Bricks = pay',X0(),Math.min(Y(Math.min(p,n>P0()*.6?n:p)*.5),o.edge&&small()?H-(innerHeight<700?42:68):H),'center','#a93420',hs==='b');
- if(n>P0()*.6)put('Water = prices',o.edge?.(W)||(small()?66:20),Y(n)+(small()?26:34),'left','#6f4a1e',hs==='w');g.textAlign='left'}
+ const f=small()?14:17,low=o.edge&&small(),hs=o.hot?.(),put=(s,x,y,al,col,hot)=>{const q=hot&&!low?f*1.35:f;g.textAlign=al;g.font=F(800,q);const w=g.measureText(s).width+18,h=q*1.7,l=al==='center'?x-w/2:al==='right'?x-w:x;g.fillStyle=col;g.fillRect(l,y-h*.68,w,h);if(hot){g.strokeStyle='#ffcf33';g.lineWidth=4;g.strokeRect(l,y-h*.68,w,h)}g.fillStyle='#fff';g.fillText(s,al==='center'?x:al==='right'?x-9:x+9,y)},mid=Y(Math.min(p,n>P0()*.6?n:p)*.5),by=low?Math.min(Math.max(mid,Y(Math.min(p,n))+68),H-(innerHeight<700?36:66)):Math.min(mid,H);
+ put(o.you?'Bricks = your pay':'Bricks = pay',X0(),by,'center','#a93420',hs==='b');
+ if(n>P0()*.6)put('Water = prices',low?W-8:o.edge?.(W)||(small()?66:20),low?by:Y(n)+(small()?26:34),low?'right':'left','#6f4a1e',hs==='w');g.textAlign='left'}
 function tag(y,real,big,sm,col,right){const f=small()?15:20,x=right,pad=10;g.font=F(800,f*1.3);const a=g.measureText(big).width;g.font=F(600,f*.82);const b=g.measureText(sm).width,w=Math.max(a,b)+pad*2,h=f*2.9;g.fillStyle=col;g.fillRect(x-w,y-h/2,w,h);
  if(!small()){g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(x-1,y);g.lineTo(x+14,real);g.stroke()}
  g.fillStyle='#fff';g.textAlign='left';g.fillText(sm,x-w+pad,y-h/2+f*1.05);g.font=F(800,f*1.3);g.fillText(big,x-w+pad,y+h/2-f*.5)}
@@ -359,6 +359,7 @@ function tag(y,real,big,sm,col,right){const f=small()?15:20,x=right,pad=10;g.fon
   if(o.tags===false)return;
   if(W<260){tag(H-68,0,tk(n),o.you?'You need':'Needed to keep up','#6f4a1e',W-6);tag(H-24,0,tk(p),o.you?'You earn':'Minimum pay','#a93420',W-6);return}
   gauge(n);if(H>=300)words(n,p);const th=(small()?15:20)*2.9,you=o.you;let yn=Y(n),yp=Y(p);const mid=(yn+yp)/2,gap=th+6;if(Math.abs(yn-yp)<gap){const up=n>=p?-1:1;yn=mid+up*gap/2;yp=mid-up*gap/2}
+  if(o.edge&&small()){const over=Math.max(yp,n>P0()*.9?yn:0)+th/2+22-(H-(innerHeight<700?36:66));if(over>0){yn-=over;yp-=over}}
   yn=cl(yn,th/2+4,H-th/2);yp=cl(yp,th/2+4,H-th/2);if(n>P0()*.9)tag(yn,Y(n),tk(n),you?'You need':'Needed to keep up','#6f4a1e',r);tag(yp,Y(p),tk(p),you?'You earn':'Minimum pay','#a93420',r)},o)}
 
 /* A small buzz under the finger, on phones that allow it (Android; iPhone browsers do not). */
@@ -444,14 +445,16 @@ function use(k,go){key=k;s=S[k];const T=[];for(let i=s.a;i<=s.b;i++)if((i+9)%12=
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));arrive(0);if(go&&!calm){ib=0;iw=k==='now'?0:1}playing=!!go&&!calm;caption();hero.draw()}
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>use(b.dataset.s,true));
 
-/* Each dot is one price record. They keep clear of her, the words and the scale. */
+/* Each dot is one market's price that month: one column per food, height is the price to within one dot, and prices that close sit side by side. */
+const swarms=new Map();
+function swarm(ys,z,room){const d=2*z+.4,row={};for(const y of ys)(row[Math.round(y/d)]??=[]).push(y);return Object.entries(row).flatMap(([k,a])=>{const gap=Math.min(d,a.length>1?2*room/(a.length-1):d);return a.map((_,q)=>[(q-(a.length-1)/2)*gap,k*d])})}
 function drops(g,Y,W,o){
  if(iw<.7)return;
- const i=Math.min(N-1,Math.floor(t+1e-6)),k=t>=N-1?0:t-i,z=W<=900?2.6:3.6,q=$('say'),end=q.offsetTop+q.offsetHeight+10,edge=q.offsetLeft+q.offsetWidth;
- for(const [m,al] of[[i,1-k],[i+1,k]]){if(m>=N||al<.03)continue;g.globalAlpha=al;
-  E.forEach((e,j)=>R[j][m].forEach((v,q)=>{const yy=Y(s.pay[0][1]*v/D[e][s.a]);if(yy<end&&W<=900)return;
-   const l=yy<end?edge:o.left,a=Math.max(0,o.x-o.half-l),b=Math.max(0,o.right-o.x-o.half),u=rnd(q*3+j*977+7)*(a+b),xx=(u<a?l+u:o.x+o.half+u-a)+(calm?0:Math.sin(clock*.7+q)*4);
-   g.fillStyle=C[j];g.strokeStyle='#16302e';g.lineWidth=.9;g.beginPath();g.arc(xx,yy,z,0,7);g.fill();g.stroke()}))}
+ const i=Math.min(N-1,Math.floor(t+1e-6)),k=t>=N-1?0:t-i,wide=W>900,z=wide?3.2:2.3,q=$('say'),end=q.offsetTop+q.offsetHeight+10,r=o.x-o.half-(wide?22:4),l=wide?W*.36:o.left,sp=Math.min(wide?84:60,(r-l)/3);
+ for(const [m,al] of[[i,1-k],[i+1,k]]){if(m>=N||al<.03)continue;
+  E.forEach((e,j)=>{const id=[key,m,j,z,sp|0,Y(0)|0,Y(1e4)|0].join();if(!swarms.has(id)){if(swarms.size>900)swarms.clear();swarms.set(id,swarm(R[j][m].map(v=>Y(s.pay[0][1]*v/D[e][s.a])),z,sp/2-z-1))}
+   const x=r-sp*(2.5-j);g.globalAlpha=al;g.fillStyle=C[j];g.strokeStyle='#16302e';g.lineWidth=.9;
+   for(const [dx,y] of swarms.get(id)){if(!wide&&y<end)continue;g.beginPath();g.arc(x+dx,y,z,0,7);g.fill();g.stroke()}})}
  g.globalAlpha=1}
 const rising=()=>calm||going==null||t>=N-1?0:cl((B[Math.floor(t)+1]/B[Math.floor(t)]-1)/.06);
 const hero=Scene($('c'),{P0:()=>s.pay[0][1],need:()=>need()*ease(iw),pay:()=>pay()*ease(ib),rain:rising,hot:()=>going==null&&!loose&&stops()[at].hot,

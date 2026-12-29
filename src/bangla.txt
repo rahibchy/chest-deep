@@ -34,26 +34,26 @@
 > aria-label="ডিসেম্বর ২০১৮ থেকে নভেম্বর ২০২৩ পর্যন্ত প্রতি মাসে ন্যূনতম মজুরি কত কম পড়েছে, ইটের ৬০টি সারিতে। ঘাটতি শুরু ২০২০ সালে, সবচেয়ে বেশি জুন ২০২২-এ।"
 = Added up, that is about {{MONTHS_LOST}} months of the minimum pay.
 > সব মিলিয়ে প্রায় {{MONTHS_LOST}} মাসের ন্যূনতম মজুরির সমান।
-= A worker who stayed in the job was due a 5% yearly increment on basic pay. With it, the gap is still about {{INC_LO}} to {{INC_HI}} months.
-> যে শ্রমিক একই চাকরিতে ছিলেন, নিয়ম অনুযায়ী তাঁর মূল মজুরি বছরে ৫% বাড়ার কথা। সেটা ধরলেও ঘাটতি প্রায় {{INC_LO}} থেকে {{INC_HI}} মাসের মজুরির সমান।
 
 ## What pushed the water
+= <span>Next scene</span>
+> <span>পরের দৃশ্য</span>
 = <h2>It wasn't mostly the rice</h2>
 > <h2>চালই মূল কারণ নয়</h2>
 = aria-label="The same woman in November 2023. The water falls when a price is held at its 2018 level."
 > aria-label="একই নারী, নভেম্বর ২০২৩। কোনো দাম ২০১৮ সালের জায়গায় আটকালে পানি নামে।"
-= Her bag is 5 kg of rice, 1 kg of lentils and 1 litre of palm oil. Lentils and oil are less than half its cost, but they brought {{NOT_RICE}}% of the water. Hold a price at its 2018 level and see how far the water drops.
-> তাঁর ব্যাগে ৫ কেজি চাল, ১ কেজি ডাল আর ১ লিটার পাম তেল। খরচের অর্ধেকেরও কম ডাল আর তেলে, অথচ {{NOT_RICE}}% পানি এসেছে এ দুটি থেকে। কোনো একটির দাম ২০১৮ সালের জায়গায় আটকে দিন, দেখুন পানি কতটা নামে।
+= Lentils and oil brought {{NOT_RICE}}% of the water. Tap a food to hold it at its 2018 price and watch the water drop.
+> {{NOT_RICE}}% পানি এসেছে ডাল আর তেল থেকে। একটি খাবারে চাপ দিয়ে তার দাম ২০১৮ সালের জায়গায় আটকে দিন, দেখুন পানি নামে।
 
 ## Five raises
-= Every raise starts with dry feet. Move time forward and see which ones are still dry when the next raise comes.
-> প্রতিবার মজুরি বাড়ার দিন পা শুকনো থাকে। সময় এগিয়ে দিন, দেখুন পরের বার বাড়ার আগ পর্যন্ত কোনটি শুকনো থাকে।
+= Every raise starts with dry feet. Which ones are still dry when the next raise comes?
+> প্রতিবার মজুরি বাড়ার দিন পা শুকনো থাকে। পরের বার বাড়ার আগ পর্যন্ত কোনটি শুকনো থাকে?
 
 ## Towns
 = <h2>Same bricks, different water</h2>
 > <h2>ইট একই, পানি আলাদা</h2>
-= The minimum pay is the same all over the country. The bazaar isn't. Tap a town to see how high the water is there.
-> ন্যূনতম মজুরি সারা দেশে এক। বাজারদর এক নয়। কোনো এলাকায় চাপ দিন, দেখুন সেখানে পানি কতটা উঁচু।
+= The minimum pay is the same all over the country. The bazaar isn't. Tap a town.
+> ন্যূনতম মজুরি সারা দেশে এক। বাজারদর এক নয়। কোনো এলাকায় চাপ দিন।
 = aria-label="Map of Bangladesh with {{NTOWNS}} towns. The darker the dot, the more the food costs."
 > aria-label="বাংলাদেশের মানচিত্রে {{NTOWNS}}টি এলাকা। ফোঁটা যত গাঢ়, খাবারের দাম তত বেশি।"
 = aria-label="The woman on her bricks in the chosen town."
@@ -66,8 +66,8 @@
 > <span>আরও দামি</span>
 
 ## The new minimum
-= Nobody knows. But we can replay the past: take every five-year stretch of prices since 2006, start it from today's water, and see if it reaches her new bricks.
-> কেউ জানে না। তবে অতীতটা আবার চালিয়ে দেখা যায়। ২০০৬ সাল থেকে প্রতিটি পাঁচ বছরের দামের ওঠানামা আজকের পানি থেকে শুরু করে দেখুন, নতুন ইট ছোঁয় কি না।
+= Nobody knows, so replay the past. Each line is one five-year stretch since 2006, started from today's water.
+> কেউ জানে না। তাই অতীতটা আবার চালিয়ে দেখুন। প্রতিটি দাগ ২০০৬ সালের পরের একটি পাঁচ বছর, শুরু আজকের পানি থেকে।
 = aria-label="Lines showing how prices would move if each past five-year stretch repeated, against her pay."
 > aria-label="অতীতের প্রতিটি পাঁচ বছর আবার ঘটলে দাম কোথায় যেত, ন্যূনতম মজুরির পাশে।"
 = aria-label="The woman on her bricks while the chosen past repeats."
@@ -142,8 +142,8 @@
 > <h3>যেসব বিষয়ে সাবধান থাকবেন</h3>
 = <b>The story covers three foods.</b> Rent, school and medicine are not in it. Prices of everything together rose {{CPI}}% between 2018 and {{CPI_YEAR}}, against {{BAG}}% for this bag, both as yearly averages. The pay is the legal minimum in garment factories; many earn more with overtime.
 > <b>গল্পটি তিনটি খাবার নিয়ে।</b> বাসাভাড়া, স্কুল বা ওষুধ এতে নেই। ২০১৮ থেকে {{CPI_YEAR}} সালের মধ্যে সব পণ্যের দাম গড়ে {{CPI}}% বেড়েছে, এই ব্যাগের বেড়েছে {{BAG}}%। দুটিই বছরের গড়। বেতন বলতে পোশাক কারখানার আইনি ন্যূনতম মজুরি। ওভারটাইমসহ অনেকে এর চেয়ে বেশি পান।
-= <b>The bricks are the minimum, not one person's payslip.</b> The rules since at least 2018 also give a <a href="https://thefinancialexpress.com.bd/trade/gazette-on-draft-minimum-wage-1539321047">5% yearly increment on basic pay</a>, <a href="https://www.dhakatribune.com/business/367620/rmg-workers-to-get-9%25-annual-wage-increment">9% from December 2024</a>. The scenes leave it out. The {{INC_LO}} to {{INC_HI}} months above count 5% on the Tk 4,100 basic every December, with and without house rent rising alongside.
-> <b>ইট মানে ন্যূনতম মজুরি, কোনো একজনের বেতন নয়।</b> অন্তত ২০১৮ সাল থেকে নিয়মে <a href="https://thefinancialexpress.com.bd/trade/gazette-on-draft-minimum-wage-1539321047">মূল মজুরির ওপর বছরে ৫% বৃদ্ধি</a> আছে, <a href="https://www.dhakatribune.com/business/367620/rmg-workers-to-get-9%25-annual-wage-increment">ডিসেম্বর ২০২৪ থেকে ৯%</a>। দৃশ্যগুলোতে তা ধরা হয়নি। ওপরের {{INC_LO}} থেকে {{INC_HI}} মাসের হিসাবে প্রতি ডিসেম্বরে ৪,১০০ টাকা মূল মজুরির ওপর ৫% ধরা হয়েছে, একবার বাড়িভাড়াসহ, একবার বাড়িভাড়া ছাড়া।
+= <b>The bricks are the minimum, not one person's payslip.</b> The rules since at least 2018 also give a <a href="https://thefinancialexpress.com.bd/trade/gazette-on-draft-minimum-wage-1539321047">5% yearly increment on basic pay</a>, <a href="https://www.dhakatribune.com/business/367620/rmg-workers-to-get-9%25-annual-wage-increment">9% from December 2024</a>. The scenes leave it out. Counting 5% on the Tk 4,100 basic every December, the missing bricks still come to about {{INC_LO}} to {{INC_HI}} months of the minimum pay, with and without house rent rising alongside.
+> <b>ইট মানে ন্যূনতম মজুরি, কোনো একজনের বেতন নয়।</b> অন্তত ২০১৮ সাল থেকে নিয়মে <a href="https://thefinancialexpress.com.bd/trade/gazette-on-draft-minimum-wage-1539321047">মূল মজুরির ওপর বছরে ৫% বৃদ্ধি</a> আছে, <a href="https://www.dhakatribune.com/business/367620/rmg-workers-to-get-9%25-annual-wage-increment">ডিসেম্বর ২০২৪ থেকে ৯%</a>। দৃশ্যগুলোতে তা ধরা হয়নি। প্রতি ডিসেম্বরে ৪,১০০ টাকা মূল মজুরির ওপর ৫% ধরলেও ঘাটতি প্রায় {{INC_LO}} থেকে {{INC_HI}} মাসের ন্যূনতম মজুরির সমান, একবার বাড়িভাড়াসহ, একবার বাড়িভাড়া ছাড়া।
 = <b>Other mixes give other numbers.</b> For November 2023 it took Tk {{NEED_LO}} to Tk {{NEED_HI}} depending on the mix, so "roughly back" is as exact as this can be. The missing bricks, counting only months when it fell short, come to Tk {{LOST_LO}} to Tk {{LOST_HI}}, or {{ML_LO}} to {{ML_HI}} months of pay.
 > <b>খাবারের পরিমাণ বদলালে হিসাবও বদলায়।</b> পরিমাণভেদে নভেম্বর ২০২৩-এ লাগত {{NEED_LO}} থেকে {{NEED_HI}} টাকা। তাই “মোটামুটি আগের জায়গায়” বলার চেয়ে নিখুঁত হওয়া যায় না। শুধু যেসব মাসে টাকা কম পড়েছে, সেগুলো ধরলে মোট ঘাটতি {{LOST_LO}} থেকে {{LOST_HI}} টাকা, অর্থাৎ {{ML_LO}} থেকে {{ML_HI}} মাসের মজুরি।
 = <b>A raise "held"</b> if the bag cost less than 10% more by the time the next raise came.
@@ -176,8 +176,6 @@
 > <b>মজুরি কেউ কমায়নি।</b> পানি উঠছে।
 = <b>December 2023: a raise at last.</b> Nine more bricks. The minimum is roughly back where it began, five years later.
 > <b>ডিসেম্বর ২০২৩: অবশেষে মজুরি বাড়ল।</b> আরও নয়টি ইট। পাঁচ বছর পর ন্যূনতম মজুরি মোটামুটি আগের জায়গায় ফিরল।
-= `And the water keeps moving.`
-> `পানি কিন্তু থেমে নেই।`
 = <b>December 2018.</b> Another raise, onto dry ground. Then the next five years happened.
 > <b>ডিসেম্বর ২০১৮।</b> আবার মজুরি বাড়ল, পা শুকনো। তারপর এল পরের পাঁচ বছর।
 = <b>December 2013.</b> The minimum pay goes up to Tk 5,300.
@@ -192,8 +190,8 @@
 > name(146+wh)+' মাসে কম'
 = 'short by '+name(146+Math.max(0,k-1)):'short in all, December 2018 to November 2023'
 > name(146+Math.max(0,k-1))+' পর্যন্ত কম':'মোট কম, ডিসেম্বর ২০১৮ থেকে নভেম্বর ২০২৩'
-= LAB={rice:'Rice',dal:'Lentils',oil:'Oil'}
-> LAB={rice:'চাল',dal:'ডাল',oil:'তেল'}
+= LAB={rice:'Rice',dal:'Lentils',oil:'Oil'},KG={rice:'5 kg',dal:'1 kg',oil:'1 litre'}
+> LAB={rice:'চাল',dal:'ডাল',oil:'তেল'},KG={rice:'৫ কেজি',dal:'১ কেজি',oil:'১ লিটার'}
 = `All three up: it takes about ${near(n)}.`:l.length===3?'Hold all three and her feet are dry.':`Hold ${l.join(' and ')}, and it takes about ${near(n)} instead of ${near(8000*B[205]/B[146])}.`
 > `তিনটির দামই বেড়েছে: লাগে প্রায় ${near(n)}।`:l.length===3?'তিনটির দাম আটকে দিলে তাঁর পা শুকনো।':`${l.join(' ও ')} আটকে দিলে লাগে প্রায় ${near(n)}, ${near(8000*B[205]/B[146])} নয়।`
 = $('fiveh').textContent=`${W[RA.length]||RA.length} raises. ${W[h]||h} held.`
@@ -206,8 +204,8 @@
 > `${tk(PW)} কি টিকবে?`
 = `The new minimum starts ${tk(PW-now17)} clear.`:'The water is already over these bricks.'):`In ${c} of ${ST} replays, the water has passed her bricks (orange lines).`
 > `নতুন ন্যূনতম মজুরি শুরু হবে পানির ${tk(PW-now17)} ওপরে।`:'পানি আগে থেকেই এই ইটের ওপরে।'):`${dg(ST)} বারের মধ্যে ${dg(c)} বার পানি ইট ছাড়িয়ে গেছে (কমলা দাগ)।`
-= SAY={back:'Back',next:'Next',play:'Play',pause:'Pause',again:'Replay'}
-> SAY={back:'পেছনে',next:'পরেরটি',play:'চালান',pause:'থামান',again:'আবার'}
+= SAY={back:'Back',next:'Next',play:'Play',pause:'Pause',again:'Replay',scene:'Next scene'}
+> SAY={back:'পেছনে',next:'পরেরটি',play:'চালান',pause:'থামান',again:'আবার',scene:'পরের দৃশ্য'}
 = 'Tk a month'
 > 'মাসে টাকা'
 = o.you?'Bricks = your pay':'Bricks = pay'
@@ -218,22 +216,20 @@
 > you?'আপনার লাগে':'তাল রাখতে লাগে'
 = name:'Month',
 > name:'মাস',
-= <b>December 2018.</b> A garment worker gets the new minimum pay, ${tk(8000)}. The water is at her feet.
-> <b>ডিসেম্বর ২০১৮।</b> একজন পোশাকশ্রমিক নতুন ন্যূনতম মজুরি পেলেন, ${tk(8000)}। পানি তাঁর পায়ের কাছে।
-= <b>The bricks are her pay. The water is the price of food:</b> rice, lentils and oil. When they cost more, the water rises.
-> <b>ইট হলো তাঁর মজুরি। পানি হলো খাবারের দাম:</b> চাল, ডাল আর তেল। দাম বাড়লে পানি ওঠে।
+= <b>December 2018.</b> A garment worker gets the new minimum pay, ${tk(8000)}. The bricks are her pay.
+> <b>ডিসেম্বর ২০১৮।</b> একজন পোশাকশ্রমিক নতুন ন্যূনতম মজুরি পেলেন, ${tk(8000)}। ইট হলো তাঁর মজুরি।
+= <b>The water is the price of food:</b> rice, lentils and oil. Today it is at her feet.
+> <b>পানি হলো খাবারের দাম:</b> চাল, ডাল আর তেল। আজ পানি তাঁর পায়ের কাছে।
 = <b>June 2022: the highest water.</b> The same food now takes ${up(146,188)} more money.
 > <b>জুন ২০২২: সবচেয়ে বেশি পানি।</b> একই খাবার কিনতে এখন ${up(146,188)} বেশি টাকা লাগে।
 = <b>Chest-deep.</b> The minimum is still ${tk(8000)}. Buying what it bought in 2018 takes about ${near(8000*B[205]/B[146])}.
 > <b>বুকপানি।</b> ন্যূনতম মজুরি এখনো ${tk(8000)}। ২০১৮ সালে এতে যা কেনা যেত, তা কিনতে এখন লাগে প্রায় ${near(8000*B[205]/B[146])}।
 = <b>${name(at)}: another raise,</b> to ${tk(p)}.
 > <b>${name(at)}: আবার মজুরি বাড়ল,</b> এবার ${tk(p)}।
-= <b>${name(N-1)}.</b> The minimum is ${tk(CW)}. Buying what it bought in 2018 takes about ${near(n)}. ${NX?'':more}
-> <b>${name(N-1)}।</b> ন্যূনতম মজুরি ${tk(CW)}। ২০১৮ সালে ৮,০০০ টাকায় যা কেনা যেত, তা কিনতে এখন লাগে প্রায় ${near(n)}। ${NX?'':more}
-= <b>${tk(PW)} is on its way.</b> At today's prices it ${8000*B[N-1]/B[146]<PW?'lifts her clear':'does not lift her clear'}. <b>For how long?</b> ${more}
-> <b>আসছে ${tk(PW)}।</b> আজকের দামে এতে তিনি ${8000*B[N-1]/B[146]<PW?'পানির ওপরে ওঠেন':'পানির ওপরে উঠতে পারেন না'}। <b>কিন্তু কত দিন?</b> ${more}
-= See what the last five years cost</a>
-> গত পাঁচ বছরে কত কম পড়েছিল দেখুন</a>
+= <b>${name(N-1)}.</b> The minimum is ${tk(CW)}. Buying what it bought in 2018 takes about ${near(n)}.
+> <b>${name(N-1)}।</b> ন্যূনতম মজুরি ${tk(CW)}। ২০১৮ সালে ৮,০০০ টাকায় যা কেনা যেত, তা কিনতে এখন লাগে প্রায় ${near(n)}।
+= <b>${tk(PW)} is on its way.</b> At today's prices it ${8000*B[N-1]/B[146]<PW?'lifts her clear':'does not lift her clear'}. <b>For how long?</b>
+> <b>আসছে ${tk(PW)}।</b> আজকের দামে এতে তিনি ${8000*B[N-1]/B[146]<PW?'পানির ওপরে ওঠেন':'পানির ওপরে উঠতে পারেন না'}। <b>কিন্তু কত দিন?</b>
 = <b>${name(145)}.</b> Nearly five years on, the same food costs ${dg(Math.round((1-B[145]/B[86])*100))}% less.
 > <b>${name(145)}।</b> প্রায় পাঁচ বছর পর একই খাবারের দাম ${dg(Math.round((1-B[145]/B[86])*100))}% কম।
 = <b>${name(Math.min(i,N-1))}.</b> The minimum pay is ${tk(s.pay.filter(x=>x[0]<=i).pop()[1])}. Buying what it bought in ${name(s.a)} takes about ${near(n)}.

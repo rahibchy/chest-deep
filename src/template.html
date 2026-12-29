@@ -80,6 +80,44 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .land{grid-template-columns:minmax(0,11fr) minmax(0,8fr);gap:10px}.land canvas.win{height:330px}#map{height:300px}#map text{font-size:34px}#map .sea,#map .ref{display:none}#map .dot{r:11px}#here circle{r:20px}#mapkey{font-size:14px;grid-template-columns:auto 44px auto;gap:2px 5px}
 .pick{grid-template-columns:auto auto;gap:10px}.pick select{grid-column:1/-1;order:-1;width:100%}
 .act .two.f{gap:10px}canvas.tall{height:clamp(200px,calc(54svh - 120px),270px)}#fut{height:clamp(170px,calc(46svh - 100px),230px)}.like .seg{width:100%}.like .seg button{flex:1;padding:0 4px;font-size:16px}}
+
+/* One scene, one screen: the picture takes whatever height the words and buttons leave. */
+html{scroll-snap-type:y proximity}#top,.scene{scroll-snap-align:start}.scene{scroll-margin-top:56px}
+#stage{height:calc(100svh - 168px);min-height:330px}
+.deep.scene{padding-block:0}.you{padding-top:0}.scene{height:calc(100svh - 56px);min-height:500px;max-height:1000px}
+.scene>.in{height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,18px);padding-block:clamp(12px,3vh,34px)}
+.scene h2{font-size:clamp(26px,min(4vw,6vh),52px);margin:0}.scene .lead{font-size:clamp(16px,min(1.7vw,2.7vh),21px);margin:0;max-width:72ch}.scene .big{font-size:clamp(19px,min(2.2vw,3.5vh),30px);margin:0;max-width:none}.scene .note{margin:2px 0 0;font-size:15px}
+.fr{position:relative;flex:1 1 0;min-height:0}.fr canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}#wall{touch-action:pan-y}
+.scene .player,.deep .player{margin:0}.scene .hd p.lead{margin-top:8px}.scene .count b{font-size:clamp(36px,min(6vw,9vh),80px)}
+.scene>.in.two{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:18px clamp(24px,4vw,60px)}.in.two>.txt{align-self:center;display:flex;flex-direction:column;gap:clamp(10px,2vh,20px)}.in.two>.fr{grid-column:2;grid-row:1/3;height:100%}.in.two>.txt:only-of-type{grid-row:1/3}
+.scene .holds,.scene .form,.scene .five,.scene .like{margin:0}#res .big+p{margin:8px 0 0}
+.scene .five{flex:1 1 0;min-height:0}.five>div{display:flex;flex-direction:column}.five b{margin-top:6px}
+.scene .land,.scene .f{flex:1 1 0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);gap:20px}.scene .f{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.land .fr,.f .fr{height:100%}.map{height:100%;min-height:0}#map{height:100%}
+.pick{margin:0;display:flex;justify-content:flex-start}.pick select{width:min(320px,100%)}.pick .down{margin-left:auto}
+.down,.nx{display:inline-flex;align-items:center;justify-content:center;gap:8px}.down{justify-self:start}.down svg,.btns svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Next fills up while the story waits, so a pause never looks like a stop */
+.nx{position:relative;overflow:hidden;min-width:112px}.nx::before{content:"";position:absolute;inset:0;background:#ffcf33;opacity:.38;transform-origin:left;transform:scaleX(var(--c,0))}.nx>*{position:relative}
+.btns .on{background:#ffcf33;color:var(--ink);box-shadow:none}.btns .off{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button{transition:transform .12s,filter .12s,background-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:active:not(:disabled){transform:scale(.95);filter:brightness(.92)}
+input[type=range]::-webkit-slider-thumb{transition:transform .12s}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+#map .dot{transition:r .15s}#map .dot:hover{r:11px}
+h1{font-size:clamp(36px,min(6.2vw,9.4vh),88px)}#cap{font-size:clamp(17px,min(1.75vw,3.1vh),24px);margin-top:clamp(6px,1.6vh,16px)}#say{top:clamp(12px,3vh,40px)}
+.deep.scene>.in>.big{max-width:none}.scene .lead{max-width:96ch}
+@supports(grid-template-rows:subgrid){.scene .five{grid-template-rows:minmax(0,1fr) repeat(4,auto);row-gap:0}.five>div{display:grid;grid-row:span 5;grid-template-rows:subgrid}}
+.mini{display:none}
+@media(max-width:760px){
+#stage{height:calc(100svh - 268px);min-height:330px}
+.scene{min-height:520px}.scene>.in{gap:8px;padding-block:10px}.scene h2{font-size:clamp(24px,7vw,30px)}.scene .lead{font-size:16px;line-height:1.3}.scene .big{font-size:19px}.scene .hd p.lead{margin-top:4px}
+.scene .hd{gap:6px}.scene .count{display:flex;align-items:baseline;gap:4px 10px}.scene .count b{font-size:34px}
+.scene>.in.two{display:flex;align-items:stretch;gap:8px}.in.two>.txt{align-self:stretch;gap:8px}.in.two>.fr{height:auto}.down{width:100%}
+.holds{gap:8px}.holds button{min-height:56px}.scene .form{grid-template-columns:1.1fr 1.2fr .9fr;gap:8px}.scene .form div:first-child{grid-column:auto}.scene .form label{font-size:14px;line-height:1.2}.scene .form input,.scene .form select{height:46px;font-size:17px;padding:0 8px}.scene .form button{height:46px}#pay-check .scene .lead{display:none}#res .big+p{font-size:15px;line-height:1.3;margin-top:4px}
+.scene .land{grid-template-columns:minmax(0,11fr) minmax(0,8fr);gap:10px}#map{height:calc(100% - 44px)}
+.scene .f{grid-template-columns:minmax(0,1fr)}.f .alt{display:none}
+.pick{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}.pick select{order:0;grid-column:auto;width:100%}.pick .q{padding:0}.pick .q span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.pick .down{grid-column:1/-1;margin:0}
+.five .r,.five .v{min-height:0}.player{gap:6px}.btns button{padding:0 6px;white-space:nowrap}.btns .on{min-width:0;flex:1.3}.btns .on svg{display:none}.like .w{display:none}.like .seg button{font-size:15px!important;white-space:nowrap}.holds b{font-size:17px}
+h1{font-size:32px}#cap{font-size:16.5px;min-height:3.9em}#say{top:8px}#key{bottom:4px}#key b{font-size:13px}
+.mini{position:sticky;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:baseline;margin:0 -16px!important;padding:8px 16px;background:#0f4a3f;color:#fff;font-weight:700}.mini b{font-size:26px;color:#ffcf33}}
+@media(max-width:760px) and (max-height:700px){#key b{position:absolute;clip-path:inset(50%)}#key{padding:0 8px}}
 </style></head><body>
 <header class="top"><a href="#top" class="nm">Chest-deep</a><nav aria-label="Main"><a href="#top">Story</a><a href="#pay-check">My pay</a><a href="#bazaar">Bazaar prices</a></nav><a class="lang" href="bn/" lang="bn" hreflang="bn">বাংলা</a><i id="lvl"></i></header>
 <main id="top">
@@ -88,55 +126,54 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <p id="key"><b>Each dot is one market's price that month</b><span><i class="k0"></i>Rice</span><span><i class="k1"></i>Lentils</span><span><i class="k2"></i>Oil</span></p></div>
 <div class="bar"><div class="player" id="p-hero"></div>
 <div class="set"><div class="seg" role="group" aria-label="Years shown"><button data-s="now" aria-pressed="true">2018 to now</button><button data-s="was" aria-pressed="false">2013 to 2018</button></div><button class="q" id="snd" aria-pressed="false">Sound off</button></div></div>
-<div id="deeps"><section class="deep" id="wall-s"><div class="in">
+<div id="deeps"><section class="deep scene" id="wall-s"><div class="in">
 <div class="hd"><div><h2>The bricks that went missing</h2>
 <p class="lead">The minimum pay stayed at Tk 8,000 for five years. Each brick is Tk 500 it fell short that month of buying what it bought in December 2018.</p></div>
 <div class="count"><b id="lost">Tk 0</b><span id="lostn"></span></div></div>
-<div class="act"><canvas id="wall" class="plain" role="img" aria-label="Sixty columns of bricks, one per month from December 2018 to November 2023, showing how far the minimum pay fell short. The shortfall starts in 2020 and peaks in June 2022."></canvas>
-<div class="player" id="p-wall"></div></div>
+<div class="fr"><canvas id="wall" role="img" aria-label="Sixty columns of bricks, one per month from December 2018 to November 2023, showing how far the minimum pay fell short. The shortfall starts in 2020 and peaks in June 2022."></canvas></div>
 <p class="big">Added up, that is about {{MONTHS_LOST}} months of the minimum pay.</p>
-<p class="lead">A worker who stayed in the job was due a 5% yearly increment on basic pay. With it, the gap is still about {{INC_LO}} to {{INC_HI}} months.</p>
+<div class="player" id="p-wall"></div>
 </div></section>
 
-<section class="deep"><div class="in two"><div>
-<h2>It wasn't mostly the rice</h2>
-<p class="lead">Her bag is 5 kg of rice, 1 kg of lentils and 1 litre of palm oil. Lentils and oil are less than half its cost, but they brought {{NOT_RICE}}% of the water. Hold a price at its 2018 level and see how far the water drops.</p>
+<section class="deep scene"><div class="in two">
+<div class="txt"><h2>It wasn't mostly the rice</h2>
+<p class="lead">Lentils and oil brought {{NOT_RICE}}% of the water. Tap a food to hold it at its 2018 price and watch the water drop.</p>
 <div class="holds"><button class="q" data-h="rice" aria-pressed="false"></button><button class="q" data-h="dal" aria-pressed="false"></button><button class="q" data-h="oil" aria-pressed="false"></button></div>
 <p class="big" id="holdt" aria-live="polite"></p></div>
-<canvas id="hold" class="win" role="img" aria-label="The same woman in November 2023. The water falls when a price is held at its 2018 level."></canvas></div></section>
+<div class="fr"><canvas id="hold" role="img" aria-label="The same woman in November 2023. The water falls when a price is held at its 2018 level."></canvas></div>
+<button class="down"><span>Next scene</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div></section>
 
-<section class="deep"><div class="in">
+<section class="deep scene"><div class="in">
 <h2 id="fiveh"></h2>
-<p class="lead">Every raise starts with dry feet. Move time forward and see which ones are still dry when the next raise comes.</p>
-<div class="act"><div class="five" id="five"></div>
-<div class="player" id="p-five"></div></div>
+<p class="lead">Every raise starts with dry feet. Which ones are still dry when the next raise comes?</p>
+<div class="five" id="five"></div>
+<div class="player" id="p-five"></div>
 </div></section>
 
-<section class="deep" id="towns-s"><div class="in">
+<section class="deep scene" id="towns-s"><div class="in">
 <h2>Same bricks, different water</h2>
-<p class="lead">The minimum pay is the same all over the country. The bazaar isn't. Tap a town to see how high the water is there.</p>
-<div class="act"><div class="land">
+<p class="lead">The minimum pay is the same all over the country. The bazaar isn't. Tap a town.</p>
+<div class="land">
 <div class="map"><svg id="map" viewBox="-12 0 456 640" role="img" aria-label="Map of Bangladesh with {{NTOWNS}} towns. The darker the dot, the more the food costs."></svg><p id="mapkey" aria-hidden="true"></p></div>
-<canvas id="towns" class="win" role="img" aria-label="The woman on her bricks in the chosen town."></canvas></div>
-<div class="pick"><button class="q" id="tless"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Cheaper town</span></button><select id="tt" aria-label="Town"></select><button class="q" id="tmore"><span>Dearer town</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-<p class="big" id="tx" aria-live="polite"></p>
-<p class="lead" id="tnote"></p>
+<div class="fr"><canvas id="towns" role="img" aria-label="The woman on her bricks in the chosen town."></canvas></div></div>
+<div class="say2"><p class="big" id="tx" aria-live="polite"></p><p class="note" id="tnote"></p></div>
+<div class="pick"><button class="q" id="tless"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Cheaper town</span></button><select id="tt" aria-label="Town"></select><button class="q" id="tmore"><span>Dearer town</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="down"><span>Next scene</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
 </div></section>
 
-<section class="deep"><div class="in">
+<section class="deep scene"><div class="in">
 <h2 id="futh"></h2>
-<p class="lead">Nobody knows. But we can replay the past: take every five-year stretch of prices since 2006, start it from today's water, and see if it reaches her new bricks.</p>
+<p class="lead">Nobody knows, so replay the past. Each line is one five-year stretch since 2006, started from today's water.</p>
 <div class="row like"><span class="w">What if prices go</span><div class="seg" role="group" aria-label="Which past to replay"><button data-u="9">Like 2007</button><button data-u="86">Like 2013</button><button data-u="163">Like 2020</button></div></div>
-<div class="act"><div class="two f"><canvas id="fan" class="plain tall" role="img" aria-label="Lines showing how prices would move if each past five-year stretch repeated, against her pay."></canvas>
-<canvas id="fut" class="win" role="img" aria-label="The woman on her bricks while the chosen past repeats."></canvas></div>
-<div class="player" id="p-fut"></div></div>
+<div class="f"><div class="fr"><canvas id="fan" role="img" aria-label="Lines showing how prices would move if each past five-year stretch repeated, against her pay."></canvas></div>
+<div class="fr alt"><canvas id="fut" role="img" aria-label="The woman on her bricks while the chosen past repeats."></canvas></div></div>
 <p class="big" id="ux" aria-live="off"></p>
+<div class="player" id="p-fut"></div>
 </div></section></div>
-<section class="you" id="pay-check"><div class="in two"><div>
+<section class="you" id="pay-check"><div class="scene"><div class="in two"><div class="txt">
 <h2>Now come up, and check your own water</h2><p class="lead">Did you get a pay cut nobody told you about?</p>
 <form class="form" id="f"><div><label for="pay">Your monthly pay, Tk</label><input id="pay" type="number" min="1000" step="any" value="30000" inputmode="numeric" required></div><div><label for="mo">Last raise: month</label><select id="mo"></select></div><div><label for="yr">Year</label><select id="yr"></select></div><button>Let the water in</button></form>
 <div id="res" aria-live="polite"></div></div>
-<canvas id="mine" class="win" role="img" aria-label="You, standing in the water."></canvas></div>
+<div class="fr"><canvas id="mine" role="img" aria-label="You, standing in the water."></canvas></div></div></div>
 <div class="in acts"><div class="ask"><h3>Take it to your boss</h3><p>A short message with your numbers and where they come from. Change anything you like.</p>
 <div class="row"><div class="seg" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="bn" aria-pressed="false" lang="bn">বাংলা</button></div><button id="copyl">Copy message</button></div>
 <textarea id="letter" rows="11" aria-label="Message to your employer"></textarea></div>
@@ -147,7 +184,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div class="moves"><div><h3 id="mh"></h3><ul id="ml"></ul></div><div><h3 id="yh"></h3><ul id="yl"></ul></div></div>
 
 <div class="shop"><div><h3>What will your list cost?</h3><p>Add what you buy. Your list stays on this device for next month.</p>
-<label for="town">Prices from</label><select id="town"></select><div id="items"></div></div>
+<label for="town">Prices from</label><select id="town"></select><div id="items"></div><p class="mini" aria-hidden="true"><span>Total</span><b id="tot2"></b></p></div>
 <aside class="board" aria-live="polite"><h3><span lang="bn">মূল্য তালিকা</span>Your list</h3><ul id="bill"></ul><p class="tot"><span>Total</span><b id="tot"></b></p><p id="diff"></p><div class="row"><button id="copyb">Copy list</button><button id="clear" class="q">Start again</button></div><textarea id="btxt" rows="6" aria-label="Your list as text" hidden></textarea></aside></div>
 
 <div class="fair"><div><h3>Was that a fair price?</h3><p>Type what you paid, or what the seller is asking.</p><form id="ff"><div><label for="fi">Food</label><select id="fi"></select></div><div><label for="fp" id="fpl"></label><input id="fp" type="number" min="0" step="any" inputmode="decimal"></div></form>
@@ -159,7 +196,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <p><b>Every drop is one price record</b> from a market that month: white for rice, orange for lentils, yellow for oil. A drop above the surface rose faster than the three together. More markets are visited since 2020, so more drops means more records, not higher prices.</p>
 <h3>What to be careful with</h3>
 <p><b>The story covers three foods.</b> Rent, school and medicine are not in it. Prices of everything together rose {{CPI}}% between 2018 and {{CPI_YEAR}}, against {{BAG}}% for this bag, both as yearly averages. The pay is the legal minimum in garment factories; many earn more with overtime.</p>
-<p><b>The bricks are the minimum, not one person's payslip.</b> The rules since at least 2018 also give a <a href="https://thefinancialexpress.com.bd/trade/gazette-on-draft-minimum-wage-1539321047">5% yearly increment on basic pay</a>, <a href="https://www.dhakatribune.com/business/367620/rmg-workers-to-get-9%25-annual-wage-increment">9% from December 2024</a>. The scenes leave it out. The {{INC_LO}} to {{INC_HI}} months above count 5% on the Tk 4,100 basic every December, with and without house rent rising alongside.</p>
+<p><b>The bricks are the minimum, not one person's payslip.</b> The rules since at least 2018 also give a <a href="https://thefinancialexpress.com.bd/trade/gazette-on-draft-minimum-wage-1539321047">5% yearly increment on basic pay</a>, <a href="https://www.dhakatribune.com/business/367620/rmg-workers-to-get-9%25-annual-wage-increment">9% from December 2024</a>. The scenes leave it out. Counting 5% on the Tk 4,100 basic every December, the missing bricks still come to about {{INC_LO}} to {{INC_HI}} months of the minimum pay, with and without house rent rising alongside.</p>
 <p><b>Other mixes give other numbers.</b> For November 2023 it took Tk {{NEED_LO}} to Tk {{NEED_HI}} depending on the mix, so "roughly back" is as exact as this can be. The missing bricks, counting only months when it fell short, come to Tk {{LOST_LO}} to Tk {{LOST_HI}}, or {{ML_LO}} to {{ML_HI}} months of pay.</p>
 <p><b>A raise "held"</b> if the bag cost less than 10% more by the time the next raise came.</p>
 <p><b>The towns</b> are the {{NTOWNS}} with all three prices in at least three of the last six months, each set against the national price of December 2018.</p>
@@ -191,59 +228,35 @@ function Scene(cv,o){
   U=()=>(Y(0)-Y(P0()))/100,wave=(x,a)=>Math.sin(x*.012+clock*1.1)*a+Math.sin(x*.031-clock*1.7)*a*.45,high=()=>calm?0:small()?2:3.5;
  const poly=(c,f,...p)=>{c.fillStyle=f;c.beginPath();p.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](x,y));c.closePath();c.fill()},line=(c,col,w,...p)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();p.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](x,y));c.stroke()};
 
-/* Sky, far bank, houses and trees. Drawn once for fair weather and once for a storm, then mixed as the water rises. */
+/* The setting: flat, hazy shapes in one colour family, so she, the bricks and the water stand out.
+   Drawn once for fair weather and once for a storm, then mixed as the water rises. */
 function view(storm){
  const k=g.getTransform().a,id=[W,H,k,storm,Math.round(U()*10)].join();if(views[storm]?.id===id)return views[storm].cv;
  const e=document.createElement('canvas');e.width=W*k;e.height=H*k;const c=e.getContext('2d');c.scale(k,k);views[storm]={id,cv:e};
- const u=U(),base=Y(P0()*.92),far=base-u*16,mix=(a,b)=>storm?b:a;
- let s=c.createLinearGradient(0,0,0,base);[mix('#8fc3cd','#93a5a8'),mix('#cfe2d3','#a8b5ad'),mix('#fbe7b9','#d0c8a4')].forEach((x,i)=>s.addColorStop(i/2,x));c.fillStyle=s;c.fillRect(0,0,W,H);
- if(!storm){const x=W*.8,y=H*.2,r=c.createRadialGradient(x,y,0,x,y,H*.42);r.addColorStop(0,'rgba(255,250,220,.95)');r.addColorStop(.09,'rgba(255,246,205,.85)');r.addColorStop(.11,'rgba(255,240,190,.4)');r.addColorStop(1,'rgba(255,236,180,0)');c.fillStyle=r;c.fillRect(0,0,W,H)}
- const puff=(x,y,r,col,al)=>{const q=c.createRadialGradient(x,y,r*.1,x,y,r);q.addColorStop(0,`rgba(${col},${al})`);q.addColorStop(.55,`rgba(${col},${al*.7})`);q.addColorStop(1,`rgba(${col},0)`);c.fillStyle=q;c.fillRect(x-r,y-r,r*2,r*2)};
- const cloud=(x,y,w,q,al)=>{for(let i=0;i<16;i++){const a=rnd(q+i)*2-1,r=w*(.12+.13*rnd(q+i+40))*(1.15-Math.abs(a)*.6),px=x+a*w*.5,py=y-rnd(q+i+80)*w*.13*(1-Math.abs(a));puff(px,py+r*.35,r,storm?'104,122,128':'214,224,214',al*.5);puff(px,py,r,storm?'146,161,163':'255,255,250',al)}};
- const cs=Math.min(W,H*1.7);if(storm){for(let i=0;i<9;i++)cloud(W*(i/8)+rnd(i)*50,H*(.03+rnd(i+20)*.3),cs*(.42+rnd(i+5)*.25),i*17,.34)}else{cloud(W*.52,H*.15,cs*.24,3,.8);cloud(W*.96,H*.3,cs*.26,57,.7);cloud(W*.12,H*.5,cs*.2,29,.55)}
- /* far bank: factories behind a line of trees */
- const haze=mix('#a9c3b8','#768781'),haze2=mix('#8fb09f','#64766d');
- for(let i=0;i<Math.ceil(W/(u*150))+1;i++){const x=i*u*150+u*(20+rnd(i+70)*40),w=u*(44+rnd(i+71)*22),h=u*(34+rnd(i+72)*20),y=far-h;c.fillStyle=haze;c.fillRect(x,y,w,h+u*10);c.fillRect(x+w*.12,y-u*5,w*.16,u*5);c.fillRect(x+w*.7,y-u*8,w*.05,u*8);
-  c.fillStyle=mix('#dfe9d2','#f0d79a');const nx=Math.floor(w/(u*7)),ny=Math.floor(h/(u*9));for(let a=0;a<nx;a++)for(let b=0;b<ny;b++){c.globalAlpha=storm?(rnd(i*31+a*7+b)>.45?.75:.12):.55;c.fillRect(x+u*3+a*(w-u*4)/nx,y+u*4+b*u*9,u*4,u*4)}c.globalAlpha=1}
- c.fillStyle=haze2;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+u*8;x+=u*7){const r=u*(5+rnd(x*.37)*7);c.lineTo(x,far);c.arc(x+u*3.5,far-r*.2,r,Math.PI,0)}c.lineTo(W,H);c.fill();
- /* the land */
- s=c.createLinearGradient(0,far,0,H);s.addColorStop(0,mix('#86a77c','#5c725f'));s.addColorStop(.25,mix('#7c8f59','#59664a'));s.addColorStop(1,'#5a4526');c.fillStyle=s;c.fillRect(0,far+u*6,W,H);
- const wood=mix('#6d4a2f','#4c3a2b'),leaf=mix('#4f8a5b','#3b6148'),leaf2=mix('#6ea567','#4c7554');
- const palm=(x,q)=>{const h=u*(92+q*34),lean=u*(q-.5)*26,tx=x+lean,ty=base-h;c.lineCap='round';c.strokeStyle=mix('#80664a','#57493a');for(let i=0;i<9;i++){const a=i/9,b=(i+1)/9;c.lineWidth=u*(5-a*2.2);c.beginPath();c.moveTo(x+lean*a*a,base-h*a);c.lineTo(x+lean*b*b,base-h*b);c.stroke()}
-  for(let f=0;f<9;f++){const t0=Math.PI*(1.02+f*.12),L=u*(30+rnd(f+q*50)*9),ex=tx+Math.cos(t0)*L,ey=ty+Math.sin(t0)*L*.55+L*.42,mx=tx+Math.cos(t0)*L*.55,my=ty+Math.sin(t0)*L*.75;c.strokeStyle=f%2?leaf:leaf2;c.lineWidth=u*1.1;c.beginPath();c.moveTo(tx,ty);c.quadraticCurveTo(mx,my,ex,ey);c.stroke();
-   for(let i=1;i<10;i++){const a=i/10,b=1-a,px=b*b*tx+2*a*b*mx+a*a*ex,py=b*b*ty+2*a*b*my+a*a*ey,l=u*(8.5-a*5);c.lineWidth=u*1.5;c.beginPath();c.moveTo(px,py);c.lineTo(px+Math.cos(t0)*l*.35,py+l);c.stroke()}}
-  c.fillStyle='#7a5a2c';for(const d of[-3,1,4]){c.beginPath();c.arc(tx+u*d,ty+u*4,u*2.6,0,7);c.fill()}};
- const banana=(x,q)=>{for(let f=0;f<7;f++){const a=-Math.PI/2+(f-3)*.36,L=u*(34+rnd(q*9+f)*14),ex=x+Math.cos(a)*L,ey=base-u*20+Math.sin(a)*L+Math.abs(f-3)*u*6,nx=-Math.sin(a)*u*5,ny=Math.cos(a)*u*5;c.fillStyle=f%2?leaf:leaf2;c.beginPath();c.moveTo(x,base-u*16);c.quadraticCurveTo((x+ex)/2+nx,(base-u*24+ey)/2+ny,ex,ey);c.quadraticCurveTo((x+ex)/2-nx,(base-u*24+ey)/2-ny,x,base-u*16);c.fill();line(c,mix('#a9cf8c','#6f9a70'),u*.5,[x,base-u*16],[(x*.4+ex*.6),(base-u*18)*.4+ey*.6])}line(c,mix('#8da35a','#62744a'),u*5,[x,base],[x,base-u*20])};
- const house=(x,q)=>{const w=u*(76+q*22),h=u*42,y=base-h,r=u*24,wall=[mix('#c78a5a','#7e6250'),mix('#7fa9a6','#55706f'),mix('#d2b57c','#857757')][Math.floor(q*2.99)],roof=q>.5?mix('#a4553a','#694437'):mix('#8a979a','#5a676b');
-  c.fillStyle=mix('#9a7b58','#6a5844');c.fillRect(x-u*3,base-u*4,w+u*6,u*30);c.fillStyle=wall;c.fillRect(x,y,w,h-u*4);
-  c.globalAlpha=.16;c.fillStyle='#2a1a0c';for(let a=u*3;a<w;a+=u*4)c.fillRect(x+a,y,u*1.2,h-u*4);c.fillRect(x,y,w,u*7);c.globalAlpha=1;
-  const dx=x+w*.56;c.fillStyle=mix('#4b3222','#352a22');c.fillRect(dx,y+u*10,u*14,h-u*14);c.fillStyle=mix('#2f6d70','#2c4b4d');c.fillRect(dx+u*1.5,y+u*11.5,u*5,h-u*15.5);
-  c.fillStyle=storm?'#f3cf7a':'#3c2a1f';c.fillRect(x+w*.16,y+u*13,u*15,u*12);line(c,wood,u*1.2,[x+w*.16,y+u*13],[x+w*.16+u*15,y+u*13],[x+w*.16+u*15,y+u*25],[x+w*.16,y+u*25],[x+w*.16,y+u*13]);line(c,wood,u*.8,[x+w*.16+u*5,y+u*13],[x+w*.16+u*5,y+u*25]);line(c,wood,u*.8,[x+w*.16+u*10,y+u*13],[x+w*.16+u*10,y+u*25]);
-  poly(c,roof,[x-u*7,y+u*3],[x+w*.13,y-r],[x+w*.87,y-r],[x+w+u*7,y+u*3]);for(let a=0;a<=1.001;a+=u*4/w)line(c,'rgba(255,255,255,.16)',u*.7,[x-u*7+(w+u*14)*a,y+u*3],[x+w*.13+w*.74*a,y-r]);line(c,'rgba(0,0,0,.28)',u*1.4,[x-u*7,y+u*3],[x+w+u*7,y+u*3]);line(c,'rgba(255,255,255,.35)',u*1.2,[x+w*.13,y-r],[x+w*.87,y-r])};
- const clear=o.clear?.(W)||-1e3,gap=u*128,first=X0()%gap-gap,poles=[];
- for(let x=first,i=0;x<W+gap;x+=gap,i++){const q=rnd(i*5+Math.round(W/97)),near=Math.abs(x-X0())<gap*.6;if(!near){if(rnd(i+3)>.3&&x-u*20>clear)palm(x-u*32,q);house(x-u*36,q);if(rnd(i+9)>.35)banana(x+u*56,q)}else palm(x+u*46*(q>.5?1:-1.5),q);if(i%2&&x+gap*.5>clear)poles.push(x+gap*.5)}
- c.lineCap='butt';poles.forEach((x,i)=>{const y=base-u*118;line(c,wood,u*3,[x,base],[x,y]);line(c,wood,u*2,[x-u*11,y+u*7],[x+u*11,y+u*7]);const nx=poles[i+1]??x+gap*2,p0=i||clear>0?null:x-gap*2;for(const d of[-10,10])for(const [a,b] of[[x,nx],...(p0==null?[]:[[p0,x]])]){c.strokeStyle=mix('#5b5a4c','#3c4442');c.lineWidth=Math.max(.6,u*.45);c.beginPath();c.moveTo(a+u*d,y+u*6);c.quadraticCurveTo((a+b)/2+u*d,y+u*24,b+u*d,y+u*6);c.stroke()}});
+ const u=U(),base=Y(P0()*.92),far=base-u*14,mix=(a,b)=>storm?b:a;
+ let s=c.createLinearGradient(0,0,0,base);[mix('#a4cfd3','#8fa3a6'),mix('#d9e7d6','#a9b6ae'),mix('#f9e8c0','#cfc9aa')].forEach((x,i)=>s.addColorStop(i/2,x));c.fillStyle=s;c.fillRect(0,0,W,H);
+ if(!storm){const x=W*.82,y=H*.2,q=Math.min(W,H)*.055;c.fillStyle='rgba(255,247,214,.35)';c.beginPath();c.arc(x,y,q*1.7,0,7);c.fill();c.fillStyle='#fff6d2';c.beginPath();c.arc(x,y,q,0,7);c.fill()}
+ /* factories on the far bank */
+ c.fillStyle=mix('#bcd3c6','#8b9d98');for(let i=0,x=-u*30;x<W;i++){const w=u*(38+rnd(i+71)*34),h=u*(24+rnd(i+72)*34);c.fillRect(x,far-h,w,h+u*10);if(i%3===1)c.fillRect(x+w*.7,far-h-u*16,u*4,u*18);x+=w+u*(18+rnd(i+70)*60)}
+ s=c.createLinearGradient(0,far,0,H);s.addColorStop(0,mix('#9dbfa6','#73877f'));s.addColorStop(.3,mix('#7d9a7c','#5f7065'));s.addColorStop(1,'#574327');c.fillStyle=s;c.fillRect(0,far,W,H);
+ const wall=mix('#86aa95','#62766d'),roof=mix('#6b9180','#51645c'),dark=mix('#557a69','#43544d');
+ const palm=(x,q)=>{const h=u*(88+q*30),lean=u*(q-.5)*24,tx=x+lean,ty=base-h;c.strokeStyle=roof;c.lineCap='round';c.lineWidth=u*3;c.beginPath();c.moveTo(x,base);c.quadraticCurveTo(x+lean*.2,base-h*.6,tx,ty);c.stroke();c.fillStyle=roof;
+  for(let f=0;f<7;f++){const a=Math.PI*(1.04+f*.153),L=u*31,ex=tx+Math.cos(a)*L,ey=ty+Math.sin(a)*L*.5+u*13,mx=tx+Math.cos(a)*L*.55,my=ty+Math.sin(a)*L*.85-u*2;c.beginPath();c.moveTo(tx,ty);c.quadraticCurveTo(mx,my-u*2,ex,ey);c.quadraticCurveTo(mx,my+u*6,tx,ty+u*2);c.fill()}};
+ const house=(x,q)=>{const w=u*(72+q*26),h=u*38,y=base-h;c.fillStyle=wall;c.fillRect(x,y,w,h+u*20);poly(c,roof,[x-u*6,y+u*2],[x+w*.14,y-u*20],[x+w*.86,y-u*20],[x+w+u*6,y+u*2]);c.fillStyle=dark;c.fillRect(x+w*.58,y+u*12,u*12,h-u*12);c.fillStyle=storm?'#f2d58e':dark;c.fillRect(x+w*.2,y+u*13,u*13,u*10)};
+ const gap=u*168,first=X0()%gap-gap;for(let x=first,i=0;x<W+gap;x+=gap,i++){const q=rnd(i*5+3);if(Math.abs(x-X0())<gap*.5)continue;if(!(o.edge&&W>=760&&x<W*.45))palm(x+u*52,q);house(x-u*42,q)}
  return e}
-
-function boat(n){if(W<760||!o.edge)return;const u=U()*.7,x=W*.455+(calm?0:Math.sin(clock*.12)*14),y=Y(n)+wave(x,high())-1;g.save();g.translate(x,y);g.rotate(calm?0:Math.sin(clock*.9)*.012);g.scale(u,u);
- g.fillStyle='#3a2417';g.beginPath();g.moveTo(-58,-13);g.quadraticCurveTo(-30,8,0,8);g.quadraticCurveTo(32,8,60,-15);g.quadraticCurveTo(30,0,0,0);g.quadraticCurveTo(-28,0,-58,-13);g.fill();line(g,'#8c5a33',1.6,[-55,-11],[-28,-1.5],[0,.5],[30,-1.5],[57,-12.5]);
- g.fillStyle='#b98d4f';g.beginPath();g.moveTo(-22,0);g.quadraticCurveTo(-20,-25,0,-25);g.quadraticCurveTo(20,-25,22,0);g.fill();g.strokeStyle='#8a6432';g.lineWidth=1.2;for(let i=-3;i<4;i++){g.beginPath();g.moveTo(i*6.4,0);g.quadraticCurveTo(i*6,-22,i*4,-25);g.stroke()}for(const y of[-8,-16])line(g,'#8a6432',1,[-20,y],[20,y]);g.restore()}
 
 /* Bricks first, then the bed on top of them. */
 function bed(p){
- const u=U(),x=X0(),bw=Math.min(u*158,W*(o.wide?.86:.6)),unit=P0()/16,h=Y(0)-Y(unit),pw=bw*.22,n=Math.ceil(p/unit),y=Y(p),wide=bw>u*112;
+ const u=U(),x=X0(),bw=Math.min(u*158,W*(o.wide?.86:.6)),unit=P0()/16,h=Y(0)-Y(unit),pw=bw*.22,n=Math.ceil(p/unit),y=Y(p);
  for(const side of[-1,1]){const l0=x+side*bw*.35-pw/2;g.fillStyle='#c9ab8b';g.fillRect(l0,y,pw,H-10-y+(Y(0)-H+10));
   for(let r=0;r<n;r++){const f=cl(p/unit-r),top=Y(r*unit)-h*f,off=r%2?pw*.5:pw*.3,old=r<16;[[0,off],[off,pw-off]].forEach(([a,w],i)=>{const q=rnd(r*2+i+side*40);g.fillStyle=old?(q>.66?'#b84a30':q>.33?'#a83c26':'#97341f'):(q>.5?'#ea6d45':'#de5b35');g.fillRect(l0+a+.8,top+1.2,w-1.6,Math.max(0,h*f-2));if(h*f>4){g.fillStyle='rgba(255,226,196,.28)';g.fillRect(l0+a+.8,top+1.2,w-1.6,1.2);g.fillStyle='rgba(50,12,4,.22)';g.fillRect(l0+a+.8,top+h*f-2,w-1.6,1.2)}})}
   const s=g.createLinearGradient(l0,0,l0+pw,0);s.addColorStop(0,'rgba(255,235,205,.16)');s.addColorStop(.4,'rgba(0,0,0,0)');s.addColorStop(1,'rgba(30,8,0,.34)');g.fillStyle=s;g.fillRect(l0,y,pw,Y(0)-y)}
  const L=x-bw/2,R=x+bw/2,post=u*4,dark='#4a2a17',mid='#6b3f22',lit='#8f5a32';
  /* headboard and footboard */
- for(const [a,t] of[[L,u*17],[R-post,u*36]]){g.fillStyle=mid;g.fillRect(a,y-t,post,t+u*9);g.fillStyle=lit;g.fillRect(a,y-t,post*.35,t+u*9);g.beginPath();g.arc(a+post/2,y-t-u*1.6,u*2.8,0,7);g.fillStyle=mid;g.fill()}
- if(wide){/* what she saved: a trunk, a pot, folded quilts */
-  const tx=L+u*8;g.fillStyle='#2f6f78';g.fillRect(tx,y-u*15,u*27,u*14);g.fillStyle='#25575f';g.fillRect(tx,y-u*6,u*27,u*5);g.fillStyle='#4f929a';g.fillRect(tx,y-u*15,u*27,u*2.4);g.fillStyle='#e3b23c';g.fillRect(tx+u*12,y-u*11,u*3.4,u*4);for(const d of[2.5,22.5]){g.fillRect(tx+u*d,y-u*15,u*1.6,u*14)}
-  const px=tx+u*10,py=y-u*15;g.fillStyle='#b9bfc0';g.beginPath();g.ellipse(px+u*3,py-u*5.4,u*7.4,u*5.6,0,0,7);g.fill();g.fillStyle='#8e9698';g.beginPath();g.ellipse(px+u*5,py-u*4.6,u*5,u*4.4,0,0,7);g.fill();g.fillStyle='#d9dddd';g.fillRect(px-u*3.4,py-u*11.6,u*12.8,u*1.7);
-  ['#d9a441','#c84f3a','#f0e2c0','#3e7d62'].forEach((c,i)=>{const w=u*(27-i*1.6),a=R-post-u*3-w,b=y-u*(1+(i+1)*4.4);g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(a,b,w,u*4.6,u*2):g.rect(a,b,w,u*4.6);g.fill();g.setLineDash([u*1.4,u*1.2]);line(g,'rgba(255,255,255,.55)',u*.5,[a+u*2,b+u*2.4],[a+w-u*2,b+u*2.4]);g.setLineDash([])})}
- /* mattress with a stitched quilt, then the rail */
- g.fillStyle='#f0dcae';g.fillRect(L+post*.6,y-u*1.2,bw-post*1.2,u*5);g.fillStyle='#c23f4e';g.fillRect(L+post*.6,y+u*1.8,bw-post*1.2,u*3.4);for(let a=L+post*.6+u*2;a<R-post-u*2;a+=u*7)poly(g,'#f0c04a',[a,y+u*3.5],[a+u*2,y+u*2.2],[a+u*4,y+u*3.5],[a+u*2,y+u*4.8]);
+ for(const [a,t] of[[L,u*13],[R-post,u*24]]){g.fillStyle=mid;g.fillRect(a,y-t,post,t+u*9);g.fillStyle=lit;g.fillRect(a,y-t,post*.35,t+u*9);}
+ /* mattress, then the rail */
+ g.fillStyle='#f0dcae';g.fillRect(L+post*.6,y-u*1.2,bw-post*1.2,u*5);g.fillStyle='#c23f4e';g.fillRect(L+post*.6,y+u*1.8,bw-post*1.2,u*3.4);
  g.fillStyle=dark;g.fillRect(L,y+u*5,bw,u*6);g.fillStyle=lit;g.fillRect(L,y+u*5,bw,u*1.1);line(g,'rgba(240,200,140,.4)',u*.6,[L+u*6,y+u*8.4],[R-u*6,y+u*8.4]);
  return y}
 
@@ -261,9 +274,9 @@ function woman(y,depth){
  P(shade,'M-8-2.2q-3.6.4-5 2.2h9.6v-2.6z');P(skin,'M2.4-2.4v2.4h10q-2-2-5.8-2.8z');Q('#5b2b1a',1,'M-13-.1h9.6M2.4-.1h10');
  /* skirt, pleats and border */
  const sk='M-8.4-59C-11-48-13.6-40-14.6-28C-15.6-16-16.4-8-16.4-2.6Q0 .6 15.4-2.6C15.6-14 13.4-26 12.6-36C12-46 10.4-53 8-59Z',gr=g.createLinearGradient(-16,0,16,0);gr.addColorStop(0,tone(-.16));gr.addColorStop(.32,tone(.14));gr.addColorStop(.62,sari);gr.addColorStop(1,tone(-.3));P(gr,sk);
- g.save();g.clip(new Path2D(sk));g.fillStyle=tone(.55);for(let r=0;r<6;r++)for(let a=0;a<7;a++){g.beginPath();g.arc(-15+a*5+(r%2)*2.5,-51+r*7.6,.62,0,7);g.fill()}
- Q(tone(-.42),.8,'M1-56C2-40 2.4-22 1.6-6M4-56C6-40 7-24 6.6-6M-2-55C-3-38-4-22-5-6M7-52C9.6-38 11-24 11-7');Q(tone(.32),.7,'M2.4-54C4-38 4.8-22 4.2-6M-4.6-50C-7-34-8.6-20-9.6-6');
- Q(tone(-.5),6.4,'M-17-5Q0-1.8 16-5');Q('#ffcf33',1.1,'M-17-8.3Q0-5.1 16-8.3M-17-2.6Q0 .6 16-2.6');g.setLineDash([1.4,2.2]);Q('#ffcf33',1.5,'M-17-5.3Q0-2.1 16-5.3');g.setLineDash([]);g.restore();
+ g.save();g.clip(new Path2D(sk));
+ Q(tone(-.42),.8,'M1-56C2-40 2.4-22 1.6-6M4-56C6-40 7-24 6.6-6M-2-55C-3-38-4-22-5-6M7-52C9.6-38 11-24 11-7');
+ Q(tone(-.5),6.4,'M-17-5Q0-1.8 16-5');Q('#ffcf33',1.3,'M-17-8.3Q0-5.1 16-8.3');g.restore();
  /* body: blouse, then the sari across it and over her shoulder */
  P(tone(-.45),'M-9.6-79.4Q-4-83.4 0-83.2Q5-83.4 9.6-79.4C10.4-73 8.4-67 8.6-58H-8.8C-8.4-66-10.6-72-9.6-79.4Z');P(skin,'M-4.4-83.2Q0-77.4 4.4-83.2L3-86H-3Z');P(shade,'M-2.8-86.4H2.8L3-83.4Q.4-81.4-2.4-83.6Z');
  P(tone(.05),'M-10-79.6L-3.6-83.2C.6-73 7.4-66 9.4-55L6-52C-1-52.6-6-53-9.4-55C-8.6-64-10.8-71-10-79.6Z');Q(tone(-.3),.7,'M-7.6-80C-5-70 1-62 5-54M-9-74C-7.6-66-4-59-1-54');Q('#ffcf33',1.5,'M-3.6-83.2C.6-73 7.4-66 9.4-55');Q(tone(-.5),1,'M-5-82.6C-1-72.4 5.6-65.4 7.6-54.4');
@@ -287,22 +300,19 @@ function woman(y,depth){
  /* the shopping: greens, oil and rice in a jute bag */
  g.translate(lerp(18,0,lift)+arc,lerp(-44,-124.4,lift));
  Q('#4f8f4a',1.6,'M-4 8Q-7 0-8.4-1.6M-2.6 8Q-3.6-1-3-4.6M-1.4 8Q.2 1 .8-2');P('#6db35b','M-8.4-1.6q-4.4-1-3.4-4.6q4-.2 3.4 4.6zM-3-4.6q-3.2-3 .2-6q3.2 2.4-.2 6zM.8-2q.4-4 3.8-3.8q.2 3.6-3.8 3.8z');P('#f3b62d','M3.4.6h3.8v8H3.4z');P('#d8452f','M4-1.6h2.6v2.4H4z');
- P('#c79a5b','M-8.4 7H8.4L9.6 24.4H-9.6Z');P('rgba(70,36,8,.24)','M4 7h4.4l1.2 17.4H5z');g.strokeStyle='rgba(90,55,20,.32)';g.lineWidth=.45;for(let i=0;i<7;i++)line(g,g.strokeStyle,.45,[-8.6-i*.15,9.4+i*2.3],[8.6+i*.15,9.4+i*2.3]);P('#b3202c','M-9 13.6H9l.4 4.4H-9.4z');P('#fff3cf','M-1.8 14.4h3.6v2.8h-3.6z');Q('#7a5426',1.3,'M-5.4 7.4Q-4.6-.8 0-.8Q4.6-.8 5.4 7.4');
+ P('#c79a5b','M-8.4 7H8.4L9.6 24.4H-9.6Z');P('rgba(70,36,8,.24)','M4 7h4.4l1.2 17.4H5z');P('#b3202c','M-9 13.6H9l.4 4.4H-9.4z');Q('#7a5426',1.3,'M-5.4 7.4Q-4.6-.8 0-.8Q4.6-.8 5.4 7.4');
  P(skin,lift<.5?'M-2.3-.4a2.3 2 0 1 0 4.6 0a2.3 2 0 1 0-4.6 0z':'M8 19a2 2.6 0 1 0 4 0a2 2.6 0 1 0-4 0z');
  g.restore()}
 
 /* The far edge of the water sits behind her, the near one in front. Its bright line is the reading. */
 function behind(n){const y=Y(n),a=high();g.fillStyle='rgba(186,146,88,.85)';g.beginPath();g.moveTo(0,y+8);for(let x=0;x<=W+10;x+=10)g.lineTo(x,y-U()*3.4+wave(x+180,a*.6));g.lineTo(W,y+8);g.fill()}
-function water(n,storm){
+function water(n){
  const y=Y(n),a=high(),u=U();g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+8;x+=8)g.lineTo(x,y+wave(x,a));g.lineTo(W,H);g.closePath();
  const k=g.createLinearGradient(0,y,0,H);k.addColorStop(0,'rgba(163,117,62,.66)');k.addColorStop(.3,'rgba(122,82,38,.76)');k.addColorStop(1,'rgba(66,41,17,.86)');g.fillStyle=k;g.fill();
- g.lineCap='round';for(let i=0;i<Math.min(46,W/22);i++){const d=rnd(i+300),yy=y+u*(5+d*d*62),w=u*(6+rnd(i+350)*16)*(1-d*.5),x=(rnd(i+320)*(W+80)+clock*(5+d*5))%(W+80)-40;if(yy>H-4)continue;g.strokeStyle=`rgba(255,232,186,${.24*(1-d*.8)})`;g.lineWidth=Math.max(1,u*.7*(1-d*.5));g.beginPath();g.moveTo(x-w/2,yy);g.quadraticCurveTo(x,yy+u*.9,x+w/2,yy);g.stroke()}
+ g.lineCap='round';for(let i=0;i<Math.min(16,W/60);i++){const d=rnd(i+300),yy=y+u*(5+d*d*62),w=u*(6+rnd(i+350)*16)*(1-d*.5),x=(rnd(i+320)*(W+80)+clock*(5+d*5))%(W+80)-40;if(yy>H-4)continue;g.strokeStyle=`rgba(255,232,186,${.24*(1-d*.8)})`;g.lineWidth=Math.max(1,u*.7*(1-d*.5));g.beginPath();g.moveTo(x-w/2,yy);g.quadraticCurveTo(x,yy+u*.9,x+w/2,yy);g.stroke()}
  g.lineCap='butt';g.strokeStyle='#fff3cf';g.lineWidth=small()?2:2.6;g.beginPath();for(let x=0;x<=W+8;x+=8)g.lineTo(x,y+wave(x,a));g.stroke();
- /* the sun on the water, gone when the storm is up */
- if(storm<1){g.lineCap='round';for(let i=0;i<9;i++){const w=u*(20-i*1.7)*(calm?1:.8+.2*Math.sin(clock*1.5+i*2)),x=W*.8+(calm?0:Math.sin(clock*.9+i*1.7)*u*2);g.strokeStyle=`rgba(255,244,200,${(1-storm)*(.55-i*.05)})`;g.lineWidth=u*1.3;g.beginPath();g.moveTo(x-w/2,y+u*(4+i*4.4));g.lineTo(x+w/2,y+u*(4+i*4.4));g.stroke()}g.lineCap='butt'}
  const p=o.pay();if(n>p*1.02){const cx=X0();g.strokeStyle='rgba(255,243,207,.55)';g.lineWidth=1.2;for(let i=0;i<2;i++){const f=calm?.4+i*.3:(clock*.45+i*.5)%1;g.globalAlpha=1-f;g.beginPath();g.ellipse(cx,y+u*2+wave(cx,a),u*(16+f*16),u*(1.6+f*2),0,0,7);g.stroke()}g.globalAlpha=1}
- /* water hyacinth, the plant every flood carries */
- const spot=o.edge?[.05,.37,.99]:W<260?[.12]:[.09,.9];spot.forEach((f,i)=>{const x=W*f+(calm?0:Math.sin(clock*.17+i*2)*u*9),yy=y+wave(x,a)+1;g.save();g.translate(x,yy);g.scale(u*.85,u*.85);for(const [d,s,c] of[[-9,.8,'#3f7f45'],[9,.85,'#3f7f45'],[-4,1,'#58a04f'],[5,1.05,'#4b9148'],[0,1.15,'#69b25a']]){g.fillStyle=c;g.beginPath();g.ellipse(d,-4.4*s,4.2*s,3.4*s,d*.06,0,7);g.fill();line(g,'rgba(230,255,200,.45)',.5,[d-2*s,-4*s],[d+2.4*s,-5.4*s])}if(i%2===0){for(const [dx,dy] of[[0,-15],[-2.4,-12.4],[2.4,-12.6],[0,-10.4]]){g.fillStyle='#a98be0';g.beginPath();g.ellipse(dx,dy,2.5,2,0,0,7);g.fill()}g.fillStyle='#ffe14a';g.beginPath();g.arc(0,-14.6,.8,0,7);g.fill()}g.restore()})}
+}
 function rain(n){const k=o.rain?.()||0;if(k<=.05)return;const y=Y(n);g.strokeStyle='rgba(235,245,240,.42)';g.lineWidth=1.3;g.beginPath();for(let q=0;q<k*190;q++){const x=rnd(q)*W*1.1,yy=(rnd(q+400)*H+clock*(820+rnd(q+90)*260))%H;if(yy>y)continue;g.moveTo(x,yy);g.lineTo(x-5,yy+20)}g.stroke();g.strokeStyle='rgba(255,243,207,.6)';g.lineWidth=1;for(let q=0;q<k*40;q++){const f=(clock*1.6+rnd(q))%1,x=rnd(q+Math.floor(clock*1.6+rnd(q))*7)*W;g.globalAlpha=1-f;g.beginPath();g.ellipse(x,y+4+rnd(q+3)*16,3+f*9,1+f*2,0,0,7);g.stroke()}g.globalAlpha=1}
 
 /* A flood gauge, like the ones on river posts, so the water can be read in taka. */
@@ -315,33 +325,39 @@ function gauge(n){
  g.textAlign=l?'left':'right';g.strokeStyle='rgba(244,245,226,.7)';g.lineWidth=3;g.strokeText('Tk a month',l?x:W-8,Y(top)-f*.9);g.fillStyle='#16302e';g.fillText('Tk a month',l?x:W-8,Y(top)-f*.9);g.textAlign='left'}
 const step=()=>{const m=P0()*(o.max||3.12)/6;return[250,500,1000,2000,2500,4000,5000,10000,20000,25000,50000,1e5,2e5,5e5].find(s=>s>=m)||m};
 function words(n,p){
- const f=small()?14:17,hot=o.hot?.(),put=(s,x,y,al,col)=>{const q=hot?f*1.25:f;g.textAlign=al;g.font=F(800,q);const w=g.measureText(s).width+18,h=q*1.7,l=al==='center'?x-w/2:x;g.fillStyle=col;g.fillRect(l,y-h*.68,w,h);if(hot){g.strokeStyle='#ffcf33';g.lineWidth=4;g.strokeRect(l,y-h*.68,w,h)}g.fillStyle='#fff';g.fillText(s,al==='center'?x:x+9,y)};
- put(o.you?'Bricks = your pay':'Bricks = pay',X0(),Math.min(Y(Math.min(p,n)*.5),o.edge&&small()?H-68:H),'center','#a93420');
- put('Water = prices',o.edge?.(W)||(small()?66:20),Y(n)+(small()?26:34),'left','#6f4a1e');g.textAlign='left'}
+ const f=small()?14:17,hs=o.hot?.(),put=(s,x,y,al,col,hot)=>{const q=hot?f*1.35:f;g.textAlign=al;g.font=F(800,q);const w=g.measureText(s).width+18,h=q*1.7,l=al==='center'?x-w/2:x;g.fillStyle=col;g.fillRect(l,y-h*.68,w,h);if(hot){g.strokeStyle='#ffcf33';g.lineWidth=4;g.strokeRect(l,y-h*.68,w,h)}g.fillStyle='#fff';g.fillText(s,al==='center'?x:x+9,y)};
+ put(o.you?'Bricks = your pay':'Bricks = pay',X0(),Math.min(Y(Math.min(p,n>P0()*.6?n:p)*.5),o.edge&&small()?H-(innerHeight<700?42:68):H),'center','#a93420',hs==='b');
+ if(n>P0()*.6)put('Water = prices',o.edge?.(W)||(small()?66:20),Y(n)+(small()?26:34),'left','#6f4a1e',hs==='w');g.textAlign='left'}
 function tag(y,real,big,sm,col,right){const f=small()?15:20,x=right,pad=10;g.font=F(800,f*1.3);const a=g.measureText(big).width;g.font=F(600,f*.82);const b=g.measureText(sm).width,w=Math.max(a,b)+pad*2,h=f*2.9;g.fillStyle=col;g.fillRect(x-w,y-h/2,w,h);
  if(!small()){g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(x-1,y);g.lineTo(x+14,real);g.stroke()}
  g.fillStyle='#fff';g.textAlign='left';g.fillText(sm,x-w+pad,y-h/2+f*1.05);g.font=F(800,f*1.3);g.fillText(big,x-w+pad,y+h/2-f*.5)}
  return Paint(cv,(c,w,h)=>{g=c;W=w;H=h;const n=o.need(),p=o.pay();const d=(n-p)/P0(),storm=ease(cl(d/.55));
   g.drawImage(view(0),0,0,W,H);if(storm>.01){g.globalAlpha=storm;g.drawImage(view(1),0,0,W,H);g.globalAlpha=1}
-  boat(n);behind(n);const fy=bed(p);woman(fy,d);water(n,storm);rain(n);
+  if(n>0)behind(n);const fy=bed(p);woman(fy,d);if(n>0){water(n);rain(n)}
   const r=small()?W-8:W-88;
   o.over?.(g,Y,W,{x:X0(),half:(Y(0)-Y(P0()))*.3,left:small()?62:18,right:r-(small()?96:124)});
   if(o.tags===false)return;
   if(W<260){tag(H-68,0,tk(n),o.you?'You need':'Needed to keep up','#6f4a1e',W-6);tag(H-24,0,tk(p),o.you?'You earn':'Minimum pay','#a93420',W-6);return}
   gauge(n);if(H>=300)words(n,p);const th=(small()?15:20)*2.9,you=o.you;let yn=Y(n),yp=Y(p);const mid=(yn+yp)/2,gap=th+6;if(Math.abs(yn-yp)<gap){const up=n>=p?-1:1;yn=mid+up*gap/2;yp=mid-up*gap/2}
-  yn=cl(yn,th/2+4,H-th/2);yp=cl(yp,th/2+4,H-th/2);tag(yn,Y(n),tk(n),you?'You need':'Needed to keep up','#6f4a1e',r);tag(yp,Y(p),tk(p),you?'You earn':'Minimum pay','#a93420',r)},o)}
+  yn=cl(yn,th/2+4,H-th/2);yp=cl(yp,th/2+4,H-th/2);if(n>P0()*.9)tag(yn,Y(n),tk(n),you?'You need':'Needed to keep up','#6f4a1e',r);tag(yp,Y(p),tk(p),you?'You earn':'Minimum pay','#a93420',r)},o)}
 
+/* A small buzz under the finger, on phones that allow it (Android; iPhone browsers do not). */
+const buzz=p=>{if(!calm&&navigator.vibrate&&navigator.userActivation?.hasBeenActive!==false)navigator.vibrate(p)};
+document.addEventListener('click',e=>{if(e.target.closest('button,nav a,.lang'))buzz(10)},true);
+const nextScene=el=>{const l=[...document.querySelectorAll('.scene')],h=el.closest('.scene'),n=l[h?l.indexOf(h)+1:0];n?.scrollIntoView({behavior:calm?'auto':'smooth'})};
+document.querySelectorAll('.down').forEach(b=>b.onclick=()=>nextScene(b));
 /* Controls. Every scene that moves has the same ones: Back, Play, Next and a time bar. */
-const SAY={back:'Back',next:'Next',play:'Play',pause:'Pause',again:'Replay'};
+const SAY={back:'Back',next:'Next',play:'Play',pause:'Pause',again:'Replay',scene:'Next scene'};
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 function Panel(id,o){
  const el=$(id);
- el.innerHTML=`<div class="btns"><button class="q" data-b="-1">${icon('M15 5l-7 7 7 7')}<span>${SAY.back}</span></button><button class="go"><span></span></button><button class="q" data-b="1"><span>${SAY.next}</span>${icon('M9 5l7 7-7 7')}</button></div><div class="time"><p><b></b><span></span></p><input type="range" step="0.01" aria-label="${o.name}"><div class="scale" aria-hidden="true"></div></div>`;
+ el.innerHTML=`<div class="btns"><button class="q" data-b="-1">${icon('M15 5l-7 7 7 7')}<span>${SAY.back}</span></button><button class="go"><span></span></button><button class="q nx" data-b="1"><span>${SAY.next}</span>${icon('M9 5l7 7-7 7')}</button></div><div class="time"><p><b></b><span></span></p><input type="range" step="0.01" aria-label="${o.name}"><div class="scale" aria-hidden="true"></div></div>`;
  const q=x=>el.querySelector(x),bar=q('input'),go=q('.go'),word=go.firstChild,when=q('.time b'),note=q('.time p span'),[back,next]=el.querySelectorAll('[data-b]');
- back.onclick=()=>o.move(-1);next.onclick=()=>o.move(1);go.onclick=o.toggle;bar.oninput=()=>o.seek(+bar.value);
- const put=(e,s)=>{if(e.textContent!==s)e.textContent=s};
- return{range(a,b,ticks){bar.min=a;bar.max=b;q('.scale').innerHTML=ticks.map(([v,l,minor])=>`<i${minor?' class="minor"':''} ${v===b?' data-end':''} style="--f:${(v-a)/(b-a)}">${l}</i>`).join('')},
-  show(s){bar.value=s.v;bar.style.setProperty('--f',(s.v-bar.min)/(bar.max-bar.min));bar.setAttribute('aria-valuetext',s.say||s.when);put(when,s.when);put(note,s.note||'');put(word,s.on?SAY.pause:s.end?SAY.again:SAY.play);go.dataset.on=s.on?1:s.end?2:0;back.disabled=!!s.first;next.disabled=!!s.last}}}
+ back.onclick=()=>o.move(-1);next.onclick=()=>over?nextScene(el):o.move(1);go.onclick=o.toggle;bar.oninput=()=>{const v=Math.floor(+bar.value);if(v!==lv){lv=v;buzz(ticks0.has(v)?18:5)}o.seek(+bar.value)};let ticks0=new Set();
+ const put=(e,s)=>{if(e.textContent!==s)e.textContent=s};let over=false,lv=null;
+ return{range(a,b,ticks){ticks0=new Set(ticks.map(x=>x[0]).concat(a,b));bar.min=a;bar.max=b;q('.scale').innerHTML=ticks.map(([v,l,minor])=>`<i${minor?' class="minor"':''} ${v===b?' data-end':''} style="--f:${(v-a)/(b-a)}">${l}</i>`).join('')},
+  show(s){bar.value=s.v;bar.style.setProperty('--f',(s.v-bar.min)/(bar.max-bar.min));bar.setAttribute('aria-valuetext',s.say||s.when);put(when,s.when);put(note,s.note||'');put(word,s.on?SAY.pause:s.end?SAY.again:SAY.play);go.dataset.on=s.on?1:s.end?2:0;back.disabled=!!s.first;if(over!==!!s.last){over=!!s.last;next.classList.toggle('on',over);next.classList.toggle('q',!over);go.classList.toggle('off',over);put(next.querySelector('span'),over?SAY.scene:SAY.next);next.querySelector('path').setAttribute('d',over?'M5 9l7 7 7-7':'M9 5l7 7-7 7')}},
+  fill(c){next.style.setProperty('--c',c.toFixed(3))}}}
 
 const movers=[];
 /* A scene that simply runs from a to b. Back and Next move one step along the time bar. */
@@ -351,7 +367,7 @@ function Player(id,o){
   start(){if(!calm){me.on=true;me.show()}},
   reset(run){me.v=calm?o.b:o.a;me.to=null;me.on=run&&!calm;me.show()},
   step(dt){if(me.to!=null){const d=me.to-me.v;me.v+=d*Math.min(1,dt*9);if(Math.abs(me.to-me.v)<.03){me.v=me.to;me.to=null}me.show()}
-   else if(me.on&&o.seen()){me.v+=dt*o.speed;if(me.v>=o.b){me.v=o.b;me.on=false}me.show()}}};
+   else if(me.on&&o.seen()){me.v+=dt*o.speed;if(me.v>=o.b){me.v=o.b;me.on=false;buzz(20)}me.show()}}};
  const panel=Panel(id,{name:o.name,seek(v){me.on=false;me.to=null;me.v=v;me.show()},
   toggle(){if(calm){me.v=me.v>=o.b?o.a:o.b}else{if(me.v>=o.b)me.v=o.a;me.to=null;me.on=!me.on}me.show()},
   move(d){me.on=false;const from=me.to??me.v,k=(from-o.a)/o.jump,n=cl(o.a+(d>0?Math.floor(k+.02)+1:Math.ceil(k-.02)-1)*o.jump,o.a,o.b);if(calm)me.v=n;else me.to=n;me.show()}});
@@ -363,32 +379,37 @@ const S={now:{a:146,b:NX?N:N-1,pay:NX?[...FROM,[N,PW]]:FROM},was:{a:86,b:146,pay
 let key='now',s=S.now,t=s.a;
 const need=()=>s.pay[0][1]*bag(t)/B[s.a],pay=()=>s.pay.slice(1).reduce((p,[m,v])=>lerp(p,v,ease(cl(t-m+1))),s.pay[0][1]);
 /* The stops. at: the month. go: seconds to get there. on: what to say on the way. say: what to say once there. */
-const more=`<a href="#wall-s">See what the last five years cost</a>`,up=(a,b)=>dg(Math.round((B[b]/B[a]-1)*100))+'%';
+const up=(a,b)=>dg(Math.round((B[b]/B[a]-1)*100))+'%';
 const STOPS={now:[
- {at:146,say:()=>`<b>December 2018.</b> A garment worker gets the new minimum pay, ${tk(8000)}. The water is at her feet.`},
- {at:146,hot:true,say:()=>`<b>The bricks are her pay. The water is the price of food:</b> rice, lentils and oil. When they cost more, the water rises.`},
+{at:146,hot:'b',say:()=>`<b>December 2018.</b> A garment worker gets the new minimum pay, ${tk(8000)}. The bricks are her pay.`},
+ {at:146,hot:'w',say:()=>`<b>The water is the price of food:</b> rice, lentils and oil. Today it is at her feet.`},
  {at:188,go:7.5,on:()=>`<b>Nobody cuts the minimum pay.</b> The water comes up.`,say:()=>`<b>June 2022: the highest water.</b> The same food now takes ${up(146,188)} more money.`},
- {at:205,go:3.5,say:()=>`<b>Chest-deep.</b> The minimum is still ${tk(8000)}. Buying what it bought in 2018 takes about ${near(8000*B[205]/B[146])}.`},
- {at:206,go:2.2,say:()=>`<b>December 2023: a raise at last.</b> Nine more bricks. The minimum is roughly back where it began, five years later.`},
+ {at:205,go:4,say:()=>`<b>Chest-deep.</b> The minimum is still ${tk(8000)}. Buying what it bought in 2018 takes about ${near(8000*B[205]/B[146])}.`},
+ {at:206,go:2.5,say:()=>`<b>December 2023: a raise at last.</b> Nine more bricks. The minimum is roughly back where it began, five years later.`},
  ...X.wages.filter(w=>w[0]>206&&w[0]<N-1).map(([at,p])=>({at,go:4,say:()=>`<b>${name(at)}: another raise,</b> to ${tk(p)}.`})),
- {at:N-1,go:5,on:()=>`And the water keeps moving.`,say:()=>{const n=8000*B[N-1]/B[146];return`<b>${name(N-1)}.</b> The minimum is ${tk(CW)}. Buying what it bought in 2018 takes about ${near(n)}. ${NX?'':more}`}},
- ...(NX?[{at:N,go:2.6,say:()=>`<b>${tk(PW)} is on its way.</b> At today's prices it ${8000*B[N-1]/B[146]<PW?'lifts her clear':'does not lift her clear'}. <b>For how long?</b> ${more}`}]:[])],
+ {at:N-1,go:5,say:()=>{const n=8000*B[N-1]/B[146];return`<b>${name(N-1)}.</b> The minimum is ${tk(CW)}. Buying what it bought in 2018 takes about ${near(n)}.`}},
+ ...(NX?[{at:N,go:2.6,say:()=>`<b>${tk(PW)} is on its way.</b> At today's prices it ${8000*B[N-1]/B[146]<PW?'lifts her clear':'does not lift her clear'}. <b>For how long?</b>`}]:[])],
 was:[
  {at:86,say:()=>`<b>December 2013.</b> The minimum pay goes up to Tk 5,300.`},
  {at:145,go:8,on:()=>`<b>It does not always flood.</b> In these years rice, lentils and oil cost about the same or less, most of the time.`},
  {at:146,go:2,say:()=>`<b>December 2018.</b> Another raise, onto dry ground. Then the next five years happened.`}]};
 STOPS.was[1].say=()=>`<b>${name(145)}.</b> Nearly five years on, the same food costs ${dg(Math.round((1-B[145]/B[86])*100))}% less.`;
 /* Long enough to read the sentence and still look at the picture. */
-const dwell=h=>1.2+h().replace(/<a.*?<\/a>|<[^>]+>/g,'').trim().split(/\s+/).length/2.7;
-let at=0,going=null,wait=0,playing=false,loose=false;
+const dwell=h=>1+h().replace(/<[^>]+>/g,'').trim().split(/\s+/).length/3.2;
+/* The picture is built in front of the reader: first the bricks stack up, then the water comes in to her feet. */
+let ib=calm?1:0,iw=ib;
+let at=0,going=null,wait=0,hold0=1,playing=false,loose=false;
 const stops=()=>STOPS[key];
 function caption(){
- const l=stops(),n=need(),p=pay(),i=Math.floor(t+1e-6),w=t>N-1+.5?`If ${tk(PW)} starts`:name(Math.min(i,N-1)),h=going!=null?(l[going].on||l[at].say)():loose?`<b>${name(Math.min(i,N-1))}.</b> The minimum pay is ${tk(s.pay.filter(x=>x[0]<=i).pop()[1])}. Buying what it bought in ${name(s.a)} takes about ${near(n)}.`:l[at].say();
+ const l=stops(),n=need(),p=pay(),i=Math.floor(t+1e-6),w=t>N-1+.5?`If ${tk(PW)} starts`:name(Math.min(i,N-1)),h=going!=null?(l[going].on||l[going].say)():loose?`<b>${name(Math.min(i,N-1))}.</b> The minimum pay is ${tk(s.pay.filter(x=>x[0]<=i).pop()[1])}. Buying what it bought in ${name(s.a)} takes about ${near(n)}.`:l[at].say();
  if($('cap').dataset.said!==h){$('cap').dataset.said=h;$('cap').innerHTML=h;$('cap').setAttribute('aria-live',playing?'off':'polite')}
  heroPanel.show({v:t,when:w,note:`${dg(at+1)} of ${dg(l.length)}`,say:w+', minimum pay '+tk(p)+', needed '+tk(n),on:playing,end:at===l.length-1&&going==null&&!loose,first:t<=s.a&&!at,last:at===l.length-1&&going==null&&!loose})}
-function arrive(k){at=k;t=stops()[k].at;going=null;loose=false;wait=dwell(stops()[k].say)}
+/* The sentence is already up while the picture moves, so only the rest of the reading time is spent standing still. */
+function arrive(k){const q=stops()[k],moved=going!=null&&!q.on&&q.at!==from?q.go||0:0;at=k;t=q.at;going=null;loose=false;hold0=wait=Math.max(1.8,dwell(q.say)-moved);if(k)buzz(q.at===206?[16,50,16,50,30]:q.on?35:12)}
 function flow(dt){
  if(!hero.seen)return;
+ if(!calm){const q=key==='now'&&at===0&&going==null&&!loose?0:1;ib=Math.min(1,ib+dt/2);iw=cl(iw+cl(q-iw,-dt/.8,dt/1.8))}
+ heroPanel.fill(playing&&going==null?1-wait/hold0:0);
  if(going!=null){const a=stops()[at].at,b=stops()[going];if(calm||b.at===t)arrive(going);else{const d=(b.at-from)/(b.at<from?.9:b.go||.01)*dt;t+=d;if((b.at-t)*Math.sign(b.at-from)<=0)arrive(going)}caption()}
  else if(playing&&(wait-=dt)<=0){if(at<stops().length-1)travel(at+1);else playing=false;caption()}}
 let from=t;function travel(k){from=t;going=k;loose=false}
@@ -400,11 +421,12 @@ const heroPanel=Panel('p-hero',{name:'Month',
   else if(going!=null)travel(at);else if(loose)travel(at);else if(at>0)travel(at-1);
   if(calm&&going!=null)arrive(going);caption();hero.draw()}});
 function use(k,go){key=k;s=S[k];const T=[];for(let i=s.a;i<=s.b;i++)if((i+9)%12===0)T.push([i,dg(2006+Math.floor((i+9)/12)),T.length%2]);heroPanel.range(s.a,s.b,T);
- document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));arrive(0);playing=!!go&&!calm;caption();hero.draw()}
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));arrive(0);if(go&&!calm){ib=0;iw=k==='now'?0:1}playing=!!go&&!calm;caption();hero.draw()}
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>use(b.dataset.s,true));
 
 /* Each dot is one price record. They keep clear of her, the words and the scale. */
 function drops(g,Y,W,o){
+ if(iw<.7)return;
  const i=Math.min(N-1,Math.floor(t+1e-6)),k=t>=N-1?0:t-i,z=W<760?2.6:3.6,q=$('say'),end=q.offsetTop+q.offsetHeight+10,edge=q.offsetLeft+q.offsetWidth;
  for(const [m,al] of[[i,1-k],[i+1,k]]){if(m>=N||al<.03)continue;g.globalAlpha=al;
   E.forEach((e,j)=>R[j][m].forEach((v,q)=>{const yy=Y(s.pay[0][1]*v/D[e][s.a]);if(yy<end&&W<760)return;
@@ -412,8 +434,8 @@ function drops(g,Y,W,o){
    g.fillStyle=C[j];g.strokeStyle='#16302e';g.lineWidth=.9;g.beginPath();g.arc(xx,yy,z,0,7);g.fill();g.stroke()}))}
  g.globalAlpha=1}
 const rising=()=>calm||going==null||t>=N-1?0:cl((B[Math.floor(t)+1]/B[Math.floor(t)]-1)/.06);
-const hero=Scene($('c'),{P0:()=>s.pay[0][1],need,pay,rain:rising,hot:()=>going==null&&!loose&&!!stops()[at].hot,
- top:(W,H)=>W<760?$('say').offsetTop+$('say').offsetHeight+8:H*.07,x:W=>W<760?W*.47:W*.62,edge:W=>W<760?0:$('say').offsetLeft,clear:W=>W<760?0:$('say').offsetLeft+$('say').offsetWidth*.92,over:drops});
+const hero=Scene($('c'),{P0:()=>s.pay[0][1],need:()=>need()*ease(iw),pay:()=>pay()*ease(ib),rain:rising,hot:()=>going==null&&!loose&&stops()[at].hot,
+ top:(W,H)=>W<760?$('say').offsetTop+$('say').offsetHeight+8:H*.07,x:W=>W<760?W*.47:W*.62,edge:W=>W<760?0:$('say').offsetLeft,over:drops});
 
 /* 2. missing bricks */
 const gaps=Array.from({length:60},(_,k)=>Math.max(0,8000*B[146+k]/B[146]-8000)),worst=gaps.indexOf(Math.max(...gaps));let wh=-1;
@@ -433,9 +455,9 @@ var wp=Player('p-wall',{a:0,b:60,jump:12,speed:7,name:'Months counted',ticks:[],
 $('wall').onpointermove=e=>{const L=wallBox(wall.W)[0];wh=cl(Math.floor((e.offsetX-L)/(wall.W-L)*60),0,59);wtext();wall.draw()};$('wall').onpointerleave=()=>{wh=-1;wtext();wall.draw()};
 
 /* 3. what pushed the water */
-const held=new Set(),LAB={rice:'Rice',dal:'Lentils',oil:'Oil'};let hv=8000*B[205]/B[146];const goal=()=>8000*bagAt(205,held)/B[146];
+const held=new Set(),LAB={rice:'Rice',dal:'Lentils',oil:'Oil'},KG={rice:'5 kg',dal:'1 kg',oil:'1 litre'};let hv=8000*B[205]/B[146];const goal=()=>8000*bagAt(205,held)/B[146];
 const hold=Scene($('hold'),{P0:()=>8000,need:()=>hv,pay:()=>8000,max:2.25});
-function htext(){document.querySelectorAll('[data-h]').forEach(b=>{const e=b.dataset.h;b.setAttribute('aria-pressed',held.has(e));b.innerHTML=`<b>${LAB[e]}</b><small>${held.has(e)?'held at 2018 price':'up '+up2(e)+' since 2018'}</small>`});const n=goal(),l=E.filter(e=>held.has(e)).map(e=>LAB[e].toLowerCase());$('holdt').textContent=!l.length?`All three up: it takes about ${near(n)}.`:l.length===3?'Hold all three and her feet are dry.':`Hold ${l.join(' and ')}, and it takes about ${near(n)} instead of ${near(8000*B[205]/B[146])}.`}
+function htext(){document.querySelectorAll('[data-h]').forEach(b=>{const e=b.dataset.h;b.setAttribute('aria-pressed',held.has(e));b.innerHTML=`<b>${LAB[e]}, ${KG[e]}</b><small>${held.has(e)?'held at 2018 price':'up '+up2(e)+' since 2018'}</small>`});const n=goal(),l=E.filter(e=>held.has(e)).map(e=>LAB[e].toLowerCase());$('holdt').textContent=!l.length?`All three up: it takes about ${near(n)}.`:l.length===3?'Hold all three and her feet are dry.':`Hold ${l.join(' and ')}, and it takes about ${near(n)} instead of ${near(8000*B[205]/B[146])}.`}
 const up2=e=>dg(Math.round((D[e][205]/D[e][146]-1)*100))+'%';
 document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const e=b.dataset.h;held.has(e)?held.delete(e):held.add(e);if(calm)hv=goal();htext();hold.draw()});htext();
 
@@ -443,10 +465,10 @@ document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const e=b.datase
 const RA=X.wages.map(([a,p],q)=>[a,q<X.wages.length-1?X.wages[q+1][0]-1:N-1,p]),heldUp=([a,b])=>B[b]/B[a]<1.1;
 {const W='No One Two Three Four Five Six Seven Eight Nine Ten'.split(' '),h=RA.slice(0,-1).filter(heldUp).length;$('fiveh').textContent=`${W[RA.length]||RA.length} raises. ${W[h]||h} held.`}
 $('five').style.setProperty('--n',RA.length);const SARI=['#1f6f78','#7a3b8f','#c2571a','#d3155f','#2f6b34'];
-RA.forEach((r,q)=>{const [a,b,p]=r,d=document.createElement('div');d.innerHTML=`<canvas role="img" aria-label="Raise of ${name(a)}"></canvas><b>${name(a).replace(/^(\w{3})\w*/,'$1')}</b><span>${tk(p)}</span><span class="r"></span><span class="v"></span>`;$('five').append(d);
+RA.forEach((r,q)=>{const [a,b,p]=r,d=document.createElement('div');d.innerHTML=`<div class="fr"><canvas role="img" aria-label="Raise of ${name(a)}"></canvas></div><b>${name(a).replace(/^(\w{3})\w*/,'$1')}</b><span>${tk(p)}</span><span class="r"></span><span class="v"></span>`;$('five').append(d);
  const at=()=>Math.min(b,a+(fp5?.v??0));
  r.tell=()=>{const v=Math.round((bag(at())/B[a]-1)*100),end=a+(fp5?.v??0)>=b;d.querySelector('.r').textContent=v>0?`Water up ${v}%`:v<0?`Water down ${-v}%`:'Level';const e=d.querySelector('.v');e.textContent=!end?'':q===RA.length-1?'So far':heldUp(r)?'Held':'Did not hold';e.dataset.v=end&&q<RA.length-1?+heldUp(r):''};
- r.sc=Scene(d.firstChild,{P0:()=>p,need:()=>p*bag(at())/B[a],pay:()=>p,max:2.25,tags:false,wide:true,sari:SARI[q%5],x:W=>W*.5,meet:q?null:()=>fp5.start()})});
+ r.sc=Scene(d.querySelector('canvas'),{P0:()=>p,need:()=>p*bag(at())/B[a],pay:()=>p,max:2.25,tags:false,wide:true,sari:SARI[q%5],x:W=>W*.5,meet:q?null:()=>fp5.start()})});
 var fp5=Player('p-five',{a:0,b:59,jump:12,speed:4.5,name:'Months since each raise',ticks:[0,1,2,3,4].map(q=>[q*12,q?years(q,innerWidth>760):'Raise']),when:v=>v<1?'The month of the raise':`${Math.floor(v)} month${Math.floor(v)===1?'':'s'} later`,seen:()=>RA[0].sc.seen||RA[2].sc.seen,draw(){if(fp5)RA.forEach(r=>{r.tell();r.sc.draw()})}});fp5.show();
 
 /* 5. towns. The map is drawn in units of (longitude-88)*91.5 and (26.7-latitude)*100. */
@@ -458,7 +480,7 @@ const towns=Scene($('towns'),{P0:()=>8000,need:()=>tv,pay:()=>CW,max:2.75,wide:t
  $('map').innerHTML=`<path class="shore" d="${LAND}"/><path class="ground" d="${LAND}"/><text class="sea" x="205" y="560">Bay of Bengal</text>${dhaka}`+TOWN.map((t,i)=>{const p=spot(t);return p?`<circle class="dot" data-t="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="8" fill="${shade(t[2])}"/>`:''}).join('')+`<g id="here"><circle r="15"/><text></text></g>`;
  $('mapkey').innerHTML=`<b>Price of the bag</b><span>${tk(c0)}</span><i></i><span>${tk(c1)}</span>`}
 $('tt').innerHTML=TOWN.map(([n,d,b],i)=>`<option value="${i}">${n}, ${tk(b)}</option>`).join('');
-function pick(i){ti=cl(i,0,LT);const [n,d,b]=TOWN[ti],p=spot(TOWN[ti]),h=$('here');if(calm)tv=tn(ti);$('tt').value=ti;$('tless').disabled=!ti;$('tmore').disabled=ti===LT;h.style.display=p?'':'none';
+function pick(i){buzz(8);ti=cl(i,0,LT);const [n,d,b]=TOWN[ti],p=spot(TOWN[ti]),h=$('here');if(calm)tv=tn(ti);$('tt').value=ti;$('tless').disabled=!ti;$('tmore').disabled=ti===LT;h.style.display=p?'':'none';
  if(p){h.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);const e=h.lastChild,left=p[0]>250;e.textContent=n;e.setAttribute('x',left?-22:22);e.setAttribute('y',7);e.setAttribute('text-anchor',left?'end':'start')}
  $('tx').textContent=`${n}: the bag costs ${tk(b)}. ${ti===LT?`That is ${tk(b-TOWN[0][2])} more than in ${TOWN[0][0]}, on the same pay.`:ti===0?`The cheapest of the ${LT+1}${tn(0)>CW?', and the water is still over her bricks':''}.`:`${ti} of the ${LT+1} towns are cheaper.`}`;towns.draw()}
 $('tt').onchange=e=>pick(+e.target.value);$('tless').onclick=()=>pick(ti-1);$('tmore').onclick=()=>pick(ti+1);
@@ -496,7 +518,7 @@ let me={a:171,p:30000},mt=171,mgo=false;const mneed=()=>me.p*bag(mt)/B[me.a],wor
 const mine=Scene($('mine'),{P0:()=>me.p,need:mneed,pay:()=>me.p,max:2.9,you:true,meet(){mgo=!calm;if(calm)mt=N-1}});
 const over=()=>{const y0=2006+Math.floor((me.a+9)/12),y1=Math.max(...Object.keys(X.cpi).map(Number)),v=X.cpi[y0]&&y1>y0?Math.round((X.cpi[y1]/X.cpi[y0]-1)*100):0;return v>0?` Prices of everything together rose about ${v}% from ${y0} to ${y1}.`:''};
 function mtext(){const n=me.p*B[N-1]/B[me.a],d=n/me.p-1,cut=Math.round((1-me.p/n)*100);$('res').innerHTML=cut>0?`<p class="big">You are ${word(d)}: your pay buys ${cut}% less rice, lentils and oil.</p><p>To buy what you did in ${name(me.a)}, you need <b>${tk(n-me.p)} more a month</b>. That is a raise of <b>${Math.round(d*100)}%</b>, just to stand where you stood on these three foods.${over()}</p>`:`<p class="big">You are ${cut<0?'on dry ground':'level with the water'}.</p><p>This bag costs ${cut<0?'less than':'about the same as'} in ${name(me.a)}.</p>`}
-$('f').onsubmit=e=>{e.preventDefault();const a=cl((+$('yr').value-2006)*12+ +$('mo').value-9,0,N-2);$('mo').value=(a+9)%12;$('yr').value=2006+Math.floor((a+9)/12);me={a,p:+$('pay').value};mine.you=true;mt=calm?N-1:a;mgo=!calm;$('card').innerHTML='';mtext();letter(true);mine.draw();if(innerWidth<760)$('mine').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};mtext();
+$('f').onsubmit=e=>{e.preventDefault();const a=cl((+$('yr').value-2006)*12+ +$('mo').value-9,0,N-2);$('mo').value=(a+9)%12;$('yr').value=2006+Math.floor((a+9)/12);me={a,p:+$('pay').value};mine.you=true;mt=calm?N-1:a;mgo=!calm;$('card').innerHTML='';mtext();letter(true);mine.draw();document.activeElement?.blur();$('mine').closest('.scene').scrollIntoView({behavior:calm?'auto':'smooth'})};mtext();
 $('share').onclick=()=>{const cv=document.createElement('canvas'),n=B[N-1]/B[me.a],cut=Math.round((1-1/n)*100),sc=Scene(cv,{P0:()=>1,need:()=>n,pay:()=>1,max:3,tags:false,off:true,x:W=>W*.5,top:()=>150});sc.size(540,675,2);const g=sc.g;g.fillStyle='#16302e';g.textAlign='center';g.font=F(800,42);g.fillText(cut>0?`I'm ${word(n-1)}.`:"I'm on dry ground.",270,66);g.font=F(600,22);g.fillText(cut>0?`My pay buys ${cut}% less rice, lentils and oil`:'Rice, lentils and oil cost me no more',270,102);g.fillText(`than at my last raise in ${name(me.a)}.`,270,130);g.fillStyle='#fff';g.font=F(600,17);g.fillText('World Food Programme prices. Chest-deep / বুকপানি',270,655);
  const u=cv.toDataURL('image/png');$('card').innerHTML=`<img alt="A picture of your water level" src="${u}"><p>To save it, press and hold the picture on a phone, or right-click it on a computer.</p>`;$('card').scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})};
 
@@ -515,7 +537,7 @@ const divs=[...new Set(MK.map(m=>m[1]))].sort();$('town').innerHTML='<option val
 const local=i=>{const m=MK.findIndex(m=>m.join('|')===town),h=m<0?null:i.p.find(p=>p[0]===m);return h?h[1]:null},cost=i=>local(i)??i.q[1],num=v=>String(Math.round(v*100)/100);
 $('items').innerHTML=IT.map(i=>`<div class="it" data-i="${i.id}"><div><b>${i.en}</b> <i lang="bn">${i.bn}</i><small></small></div><div class="st"><button type="button" data-d="-1" aria-label="Less ${i.en}">−</button><output></output><button type="button" data-d="1" aria-label="More ${i.en}">+</button></div></div>`).join('');
 function shop(){$('town').value=town;const here=IT.filter(i=>local(i)!=null).length;document.querySelectorAll('.it').forEach(e=>{const i=by[e.dataset.i],q=cart[i.id]||0;e.classList.toggle('on',q>0);e.querySelector('output').textContent=q?`${num(q)} ${i.unit}${i.unit==='egg'&&q>1?'s':''}`:'0';e.querySelector('small').textContent=`${money(cost(i))} ${per(i)}`+(town&&local(i)==null?', middle price':'');e.querySelector('[data-d="-1"]').disabled=!q});
- const on=IT.filter(i=>cart[i.id]),tot=on.reduce((s,i)=>s+cart[i.id]*cost(i),0);$('bill').innerHTML=on.map(i=>`<li><span>${i.en}, ${num(cart[i.id])} ${i.unit}${i.unit==='egg'&&cart[i.id]>1?'s':''}</span><b>${Math.round(cart[i.id]*cost(i)).toLocaleString('en-US')}</b></li>`).join('')||'<li>Nothing yet. Press + on a food.</li>';$('tot').textContent=tk(tot);
+ const on=IT.filter(i=>cart[i.id]),tot=on.reduce((s,i)=>s+cart[i.id]*cost(i),0);$('bill').innerHTML=on.map(i=>`<li><span>${i.en}, ${num(cart[i.id])} ${i.unit}${i.unit==='egg'&&cart[i.id]>1?'s':''}</span><b>${Math.round(cart[i.id]*cost(i)).toLocaleString('en-US')}</b></li>`).join('')||'<li>Nothing yet. Press + on a food.</li>';$('tot').textContent=$('tot2').textContent=tk(tot);
  const line=(f,w)=>{const c=on.filter(i=>i[f]);if(!c.length)return'';const a=c.reduce((s,i)=>s+cart[i.id]*cost(i),0),b=c.reduce((s,i)=>s+cart[i.id]*cost(i)/(1+i[f][0]),0),d=Math.round(a-b),m=name(mi(c[0][f][1]));return`${Math.abs(d)<1?'About the same as':tk(Math.abs(d))+(d>0?' more than':' less than')} in ${m}${c.length<on.length?` (on ${c.length} of ${on.length} foods)`:''}.`};
  $('diff').innerHTML=on.length?[line('month'),line('year')].filter(Boolean).join('<br>')+(town?`<br><small>${on.filter(i=>local(i)!=null).length} of ${on.length} prices are from ${town.split('|')[0]}. The rest are middle prices.</small>`:''):'';store.set({cart,town})}
 $('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=by[b.closest('.it').dataset.i],q=Math.max(0,Math.round(((cart[i.id]||0)+i.step*b.dataset.d)*100)/100);if(q)cart[i.id]=q;else delete cart[i.id];shop()};
@@ -552,13 +574,13 @@ function tick(dt){
  flow(dt);movers.forEach(m=>m.step(dt));
  if(calm)return;
  hv+=(goal()-hv)*Math.min(1,dt*5);tv+=(tn(ti)-tv)*Math.min(1,dt*5);
- if(mgo){mt+=dt*Math.max(3,(N-1-me.a)/7);if(mt>=N-1){mt=N-1;mgo=false}}}
+ if(mgo){mt+=dt*Math.max(3,(N-1-me.a)/7);if(mt>=N-1){mt=N-1;mgo=false;buzz(25)}}}
 function loop(q){const dt=Math.min(.25,(q-last)/1000||0);last=q;tick(dt);if(!calm){all.forEach(o=>o.seen&&o.draw());if(++hk%12===0)hear()}requestAnimationFrame(loop)}
 document.fonts?.ready.then(()=>all.forEach(o=>o.draw()));
 window.cost=()=>all.map(o=>{const a=performance.now();for(let i=0;i<20;i++)o.draw();return o.cv.id+' '+((performance.now()-a)/20).toFixed(1)+'ms'});
 /* For checking by hand in the console. */
 window.checks=()=>({lost:Math.round(gaps.reduce((a,b)=>a+b,0)),hit60:hit.filter(h=>h<=60).length,hit12:hit.filter(h=>h<=12).length,ST,now17:Math.round(now17),peak:worst+146,ends:RA.map(([a,b])=>+(B[b]/B[a]-1).toFixed(3)),noOil:Math.round(8000*bagAt(205,new Set(['oil']))/B[146]),month:X.bazaar.month,PW,CW});
-window.sceneAt=(k,n)=>{use(k);arrive(n);caption();hero.draw();return[need(),pay()].map(Math.round)};
+window.sceneAt=(k,n)=>{use(k);arrive(n);ib=1;iw=k==='now'&&!n?0:1;caption();hero.draw();return[need(),pay()].map(Math.round)};
 window.pace=k=>{use(k);hero.seen=true;playing=true;const log=[];let h='',c=0;for(let q=0;q<4000&&playing;q++){flow(.05);const x=$('cap').textContent;c+=.05;if(x!==h){log.push([+c.toFixed(1),x]);h=x}}return{log,total:+c.toFixed(1)}};
 use('now',true);requestAnimationFrame(loop);
 }

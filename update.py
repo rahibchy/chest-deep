@@ -149,15 +149,28 @@ def town_name(m):
             .replace(' Market', '').replace('`', "'").replace('Kawran Bazar Dhaka', 'Karwan Bazar').replace(' 1 no.', ' 1').strip())
 
 
-def towns(rows, last):
-    """Bag cost in towns with all three prices in at least three of the last six months."""
+def places_on_map(path):
+    """Where each market is, for the map. The page works without it, so a file with no coordinates is fine."""
+    out = {}
+    with open(path, encoding='utf8', newline='') as f:
+        for r in csv.DictReader(f):
+            try:
+                out[r['market'], r['admin1']] = [round(float(r['latitude']), 2), round(float(r['longitude']), 2)]
+            except (KeyError, TypeError, ValueError):
+                continue
+    return out
+
+
+def towns(rows, last, spots=None):
+    """Bag cost, and place on the map, for towns with all three prices in at least three of the last six months."""
     got = defaultdict(lambda: defaultdict(list))
     for m, c, u, mk, ad, p in rows:
         if last - 5 <= idx(m) <= last:
             for k, (name, unit, _q) in BAG.items():
                 if c == name and u == unit:
                     got[mk, ad][k].append(p)
-    out = [[town_name(mk), ad, round(sum(q * median(g[k]) for k, (_, _, q) in BAG.items()), 1)]
+    out = [[town_name(mk), ad, round(sum(q * median(g[k]) for k, (_, _, q) in BAG.items()), 1),
+            *(spots or {}).get((mk, ad), [])]
            for (mk, ad), g in got.items() if len(g) == 3 and min(map(len, g.values())) >= 3]
     return sorted(out, key=lambda t: t[2])
 
@@ -216,10 +229,10 @@ def check(new, old):
     return bad
 
 
-def assemble(rows, wages, cpi, updated):
+def assemble(rows, wages, cpi, updated, spots=None):
     series, raw, dropped, total = monthly(rows)
     last = len(series['rice']) - 1
-    return {'series': series, 'raw': raw, 'dropped': dropped, 'total': total, 'towns': towns(rows, last),
+    return {'series': series, 'raw': raw, 'dropped': dropped, 'total': total, 'towns': towns(rows, last, spots),
             'bazaar': bazaar(rows, last), 'cpi': cpi, 'updated': updated,
             'wages': [[idx(m), v] for m, v in wages['rates'] if idx(m) <= last], 'next': wages.get('next')}
 
@@ -297,6 +310,7 @@ def build(d, lang='en'):
         if '{{' + k + '}}' not in t:
             raise BadData('the template no longer uses ' + k)
         t = t.replace('{{' + k + '}}', str(v))
+    t = t.replace('__OUTLINE__', (ROOT / 'src/outline.txt').read_text().strip())
     t = t.replace('__DATA__', json.dumps(d, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/'))
     if '{{' in t or '__DATA__' in t:
         raise BadData('a number in the template was not filled in')
@@ -322,7 +336,8 @@ def main(args, cache=None, state=None, page=None):
         except (ValueError, LookupError, TypeError):
             print('General prices could not be read, keeping the last ones')
     wages = json.loads((ROOT / 'data/wages.json').read_text(encoding='utf8'))
-    d = assemble(read_rows(cache / 'prices.csv'), wages, cpi, json.loads((cache / 'meta.json').read_text())['updated'])
+    d = assemble(read_rows(cache / 'prices.csv'), wages, cpi, json.loads((cache / 'meta.json').read_text())['updated'],
+                 places_on_map(cache / 'prices.csv'))
     bad = check(d, old)
     if bad and '--force' not in args:
         raise BadData('; '.join(bad))

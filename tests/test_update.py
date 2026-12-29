@@ -50,6 +50,23 @@ class Update(unittest.TestCase):
         self.assertEqual(u.bangla_number('13,039'), '১৩,০৩৯')
         self.assertEqual(u.bangla_number('2,41,17,000'.replace(',', '')), '২৪১১৭০০০')
 
+    def test_towns_are_placed_on_the_map(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / 'prices.csv'
+            f.write_text('market,admin1,latitude,longitude\nKaliganj,Khulna,23.42,89.14\nKaliganj,Rangpur,25.97,89.2\nM2,Dhaka,,\n')
+            spots = u.places_on_map(f)
+        self.assertEqual(spots, {('Kaliganj', 'Khulna'): [23.42, 89.14], ('Kaliganj', 'Rangpur'): [25.97, 89.2]})
+        d = u.assemble(rows(241), WAGES, CPI, '2026-12-13', {('M1', 'Dhaka'): [23.8, 90.4]})
+        self.assertEqual(sorted(len(t) for t in d['towns'])[-2:], [3, 5])
+        self.assertEqual(next(t for t in d['towns'] if t[0] == 'M1')[3:], [23.8, 90.4])
+        for lang in ('en', 'bn'):
+            self.assertIn('[23.8,90.4]'[1:-1], u.build(d, lang))
+
+    def test_new_scene_words_are_in_bangla(self):
+        page = u.build(made(rows(241)), 'bn')
+        for word in ('Needed to keep up', 'Bricks = pay', 'Water = prices', 'Replay', 'Cheaper town', 'Bay of Bengal', 'Did not hold', 'Raise\'', 'short that month'):
+            self.assertNotIn(word, page)
+
     def test_older_file_is_refused(self):
         self.assertTrue(any('backwards' in x for x in u.check(made(rows(240)), made(rows(241)))))
 

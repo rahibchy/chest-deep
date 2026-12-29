@@ -33,7 +33,7 @@ Then open `site/index.html`.
 
 ## Sources
 
-Food prices: [World Food Programme on HDX](https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh), CC BY-IGO. Overall prices: [World Bank](https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD). The limits are explained at the bottom of the page.
+The map outline is from [geoBoundaries](https://www.geoboundaries.org/) (CC0). Food prices: [World Food Programme on HDX](https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh), CC BY-IGO. Overall prices: [World Bank](https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=BD). The limits are explained at the bottom of the page.
 
 ## Licence
 

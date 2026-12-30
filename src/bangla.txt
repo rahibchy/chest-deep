@@ -86,6 +86,8 @@
 > <h2>এবার নিজের পানি মেপে দেখুন</h2><p class="lead">কেউ না জানিয়েই কি আপনার বেতন কমে গেছে?</p>
 = Your monthly pay, Tk</label>
 > আপনার মাসিক বেতন, টাকা</label>
+= A number, 1,000 or more
+> একটি সংখ্যা, ১,০০০ বা তার বেশি
 = Last raise: month</label>
 > শেষ কবে বেড়েছে: মাস</label>
 = <label for="yr">Year</label>
@@ -328,8 +330,8 @@
 > <li><span>${i.bn}, ${num(cart[i.id])} ${UN[i.unit]}</span><b>${dg(Math.round(cart[i.id]*cost(i)).toLocaleString('en-IN'))}</b></li>`).join('')||'<li>এখনো কিছু নেই। কোনো পণ্যের + চাপুন।</li>'
 = return`${Math.abs(d)<1?'About the same as':tk(Math.abs(d))+(d>0?' more than':' less than')} in ${m}${c.length<on.length?` (on ${c.length} of ${on.length} foods)`:''}.`
 > return`${m}-এর ${Math.abs(d)<1?'প্রায় সমান':'চেয়ে '+tk(Math.abs(d))+(d>0?' বেশি':' কম')}${c.length<on.length?` (${dg(on.length)}টির মধ্যে ${dg(c.length)}টি পণ্যে)`:''}।`
-= ${on.filter(i=>local(i)!=null).length} of ${on.length} prices are from ${town.split('|')[0]}. The rest are middle prices.
-> ${dg(on.length)}টির মধ্যে ${dg(on.filter(i=>local(i)!=null).length)}টি দাম ${town.split('|')[0]} থেকে। বাকিগুলো মাঝামাঝি দাম।
+= ${on.filter(i=>local(i)!=null).length} of ${on.length} prices are from ${town.split('|')[0]}. The rest are middle prices. The change from earlier months is across all markets, not only this one.
+> ${dg(on.length)}টির মধ্যে ${dg(on.filter(i=>local(i)!=null).length)}টি দাম ${town.split('|')[0]} থেকে। বাকিগুলো মাঝামাঝি দাম। আগের মাসের তুলনায় বদলটা সব বাজার মিলিয়ে ধরা, শুধু এই বাজারের নয়।
 = ok?'Copied':'Select it and copy'
 > ok?'কপি হয়েছে':'লেখাটি বেছে কপি করুন'
 = `Bazaar list, ${zname} prices${town?', '+town.split('|')[0]:''}`,...on.map(i=>`${i.en} / ${i.bn}: ${num(cart[i.id])} ${i.unit}${i.unit==='egg'&&cart[i.id]>1?'s':''}, Tk ${Math.round(cart[i.id]*cost(i))}`),`Total: ${$('tot').textContent}`

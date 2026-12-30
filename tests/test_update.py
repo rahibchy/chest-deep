@@ -1,5 +1,6 @@
-import csv, json, random, re, sys, tempfile, unittest
+import csv, http.client, io, json, random, re, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -126,6 +127,57 @@ class Update(unittest.TestCase):
             u.main(['--offline'], t, t / 'state.json', t / 'index.html')
             self.assertIn('<html lang="en">', (t / 'index.html').read_text(encoding='utf8'))
             self.assertIn('<html lang="bn">', (t / 'bn/index.html').read_text(encoding='utf8'))
+
+    def test_one_bad_food_is_refused(self):
+        old = made(rows(241))
+        for key, times, month in (('sugar', 10, 241), ('egg', 12, 241), ('oil', 2.0, 241), ('sugar', .1, 241)):
+            bad = made(rows(241, mult=lambda k, i: times if k == key and i == month else 1))
+            self.assertTrue(u.check(bad, old), (key, times))
+
+    def test_a_real_swing_in_chillies_is_accepted(self):
+        self.assertEqual(u.check(made(rows(241, mult=lambda k, i: 3 if k == 'chili' and i == 241 else 1)), made(rows(241))), [])
+
+    def test_changed_december_2018_is_refused(self):
+        bad = made(rows(241, mult=lambda k, i: 1.3 if i == u.idx('2018-12') else 1))
+        self.assertTrue(any('2018' in x for x in u.check(bad, made(rows(241)))))
+
+    def test_a_month_after_the_files_own_date_is_refused(self):
+        self.assertTrue(u.check(u.assemble(rows(242), WAGES, CPI, '2026-11-30'), None))
+
+    def test_bad_general_prices_keep_the_last_ones(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / 'meta.json').write_text('{"updated": "2026-12-13"}')
+            (t / 'state.json').write_text(json.dumps(made(rows(241))))
+            head = ['date', 'commodity', 'unit', 'market', 'admin1', 'price', 'pricetype']
+            with open(t / 'prices.csv', 'w', newline='', encoding='utf8') as f:
+                csv.writer(f).writerows([head] + [[r[0] + '-15', *r[1:], 'Retail'] for r in rows(241)])
+            for reply in ({}, {y: v for y, v in CPI.items() if y != '2018'}, {**CPI, '2025': CPI['2025'] * 10}):
+                (t / 'cpi.json').write_text(json.dumps([{}, [{'date': y, 'value': v} for y, v in reply.items()]]))
+                self.assertEqual(u.main(['--offline'], t, t / 'state.json', t / 'index.html')['cpi'], CPI)
+
+    def test_a_cut_off_download_keeps_the_last_general_prices(self):
+        pack = {'result': {'resources': [{'url': 'https://data.humdata.org/x/wfp_food_prices_bgd.csv',
+                                          'last_modified': '2026-12-13'}]}}
+
+        def get(url, timeout):
+            if 'worldbank' in url.full_url:
+                raise http.client.IncompleteRead(b'[')
+            return io.BytesIO(json.dumps(pack).encode())
+        with tempfile.TemporaryDirectory() as t, mock.patch('urllib.request.urlopen', get):
+            u.fetch(Path(t))
+            self.assertFalse((Path(t) / 'cpi.json').exists())
+
+    def test_the_bangla_page_keeps_the_english_name_of_each_market(self):
+        d = made(rows(241))
+        d['bazaar']['markets'][0] = ['Manirampur', 'Khulna']
+        en, bn = d['bazaar']['markets'][0], u.places(d)['bazaar']['markets'][0]
+        self.assertNotEqual(bn[:2], en)
+        self.assertEqual(bn[2], '|'.join(en))
+
+    def test_a_market_without_a_bangla_name_is_named(self):
+        self.assertEqual(u.untranslated({'towns': [['Nowhere', 'Dhaka', 1]], 'bazaar': {'markets': [['Manirampur', 'Khulna']]}}),
+                         ['Nowhere'])
 
 
 if __name__ == '__main__':

@@ -6,7 +6,7 @@ python update.py --force    accept data that the checks refuse (look at it first
 
 Uses only the Python standard library.
 """
-import csv, json, re, sys, urllib.request
+import csv, http.client, json, re, sys, urllib.request
 from collections import defaultdict
 from pathlib import Path
 from statistics import median, quantiles
@@ -60,7 +60,7 @@ def get(url, tries=3):
             req = urllib.request.Request(url, headers={'User-Agent': 'food-price-page/1.0'})
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
-        except OSError:
+        except (OSError, http.client.HTTPException):       # the second covers a download cut off halfway
             if n == tries - 1:
                 raise
 
@@ -76,7 +76,7 @@ def fetch(cache):
     (cache / 'meta.json').write_text(json.dumps({'updated': res['last_modified'][:10]}))
     try:
         (cache / 'cpi.json').write_bytes(get(CPI))
-    except OSError as e:
+    except (OSError, http.client.HTTPException) as e:
         print('World Bank not reachable, keeping the last general prices:', e)
 
 
@@ -211,14 +211,24 @@ def check(new, old):
     bad = []
     bag = lambda s: [5 * a + b + c for a, b, c in zip(s['rice'], s['dal'], s['oil'])]
     b = bag(new['series'])
-    if any(abs(y / x - 1) > .4 for x, y in zip(b[-4:], b[-3:])):
-        bad.append('the bag moved more than 40% in one recent month')
+    # One food at a time: in the bag's total a doubled palm oil hardly shows.
+    if any(abs(s[i] / s[i - 1] - 1) > .4 for s in new['series'].values() for i in (-3, -2, -1)):
+        bad.append('a food in the bag moved more than 40% in one recent month')
+    # Other foods swing far more (green chillies rose 189% in July 2025), so only four times either way is refused.
+    wild = [i['en'] for i in new['bazaar']['items'] if i['month'] and not .25 <= 1 + i['month'][0] <= 4]
+    if wild:
+        bad.append('price more than four times higher or lower: ' + ', '.join(wild))
+    if new['bazaar']['month'] > new['updated'][:7]:
+        bad.append("the newest price month is after the file's own date")
     if len(new['bazaar']['items']) < 8:
         bad.append('fewer than 8 everyday foods have enough markets')
     if len(new['towns']) < 10:
         bad.append('fewer than 10 towns have all three foods')
     if old:
         o = bag(old['series'])
+        a = idx('2018-12')                  # everything on the page is measured from this month
+        if any(abs(new['series'][k][a] / old['series'][k][a] - 1) > .03 for k in BAG):
+            bad.append('December 2018 prices changed by more than 3%')
         if len(b) < len(o):
             bad.append(f"the newest month went backwards, from {month_at(len(o) - 1)} to {month_at(len(b) - 1)}")
         moved = sum(abs(y / x - 1) > .03 for x, y in zip(o, b))
@@ -295,12 +305,22 @@ def bangla(t):
     return t
 
 
+def place_names():
+    return dict(x.split('=', 1) for x in (ROOT / 'src/places.txt').read_text(encoding='utf8').splitlines() if '=' in x and x[0] != '#')
+
+
+def untranslated(d):
+    """Places that would show in English on the Bangla page."""
+    used = {x for a, b, *_ in d['towns'] + d['bazaar']['markets'] for x in (a, b)}
+    return sorted(used - set(place_names()))
+
+
 def places(d):
-    """The data with place names in Bangla."""
-    names = dict(x.split('=', 1) for x in (ROOT / 'src/places.txt').read_text(encoding='utf8').splitlines() if '=' in x and x[0] != '#')
+    """The data with place names in Bangla. Each market also keeps its English name, so a saved town is the same on both pages."""
+    names = place_names()
     n = lambda x: names.get(x, x)
     return {**d, 'towns': [[n(a), n(b), *c] for a, b, *c in d['towns']],
-            'bazaar': {**d['bazaar'], 'markets': [[n(a), n(b)] for a, b in d['bazaar']['markets']]}}
+            'bazaar': {**d['bazaar'], 'markets': [[n(a), n(b), a + '|' + b] for a, b in d['bazaar']['markets']]}}
 
 
 def build(d, lang='en'):
@@ -336,7 +356,13 @@ def main(args, cache=None, state=None, page=None):
     cpi = old['cpi'] if old else {}
     if (cache / 'cpi.json').exists():
         try:
-            cpi = {x['date']: round(x['value'], 2) for x in json.loads((cache / 'cpi.json').read_text())[1] if x['value'] and x['date'] >= '2006'}
+            got = {x['date']: round(x['value'], 2) for x in json.loads((cache / 'cpi.json').read_text())[1] if x['value'] and x['date'] >= '2006'}
+            years = sorted(got)
+            # Every year already known, and no year more than 25% above or 20% below the one before.
+            if set(cpi) <= set(got) and all(.8 < got[b] / got[a] < 1.25 for a, b in zip(years, years[1:])):
+                cpi = got
+            else:
+                print('General prices look incomplete or wrong, keeping the last ones')
         except (ValueError, LookupError, TypeError):
             print('General prices could not be read, keeping the last ones')
     wages = json.loads((ROOT / 'data/wages.json').read_text(encoding='utf8'))
@@ -346,6 +372,8 @@ def main(args, cache=None, state=None, page=None):
     if bad and '--force' not in args:
         raise BadData('; '.join(bad))
     html, html_bn = build(d), build(d, 'bn')
+    if untranslated(d):
+        print('No Bangla name in src/places.txt for: ' + ', '.join(untranslated(d)))
     save(state, json.dumps(d, separators=(',', ':'), ensure_ascii=False))
     save(page, html)
     (page.parent / 'bn').mkdir(exist_ok=True)

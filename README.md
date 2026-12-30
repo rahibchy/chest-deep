@@ -16,7 +16,7 @@ The story runs in six scenes, each sized to fit one screen on a laptop or a phon
 It also has three things to use:
 
 - **My pay**: see how much your pay has shrunk since your last raise, and get a short message for your employer in English or Bangla.
-- **Bazaar list**: what your shopping costs this month, in your town if it was recorded, against last month and last year.
+- **Bazaar list**: what your shopping costs this month, in your town if it was recorded, against last month and last year. The change since then is measured across all markets.
 - **Fair price check**: type a price and see it against every market that reported.
 
 **Live page:** https://rahibchy.github.io/chest-deep/
@@ -27,7 +27,9 @@ It also has three things to use:
 
 The Bangla page, `site/bn/index.html`, is built from the same template. Its sentences are in `src/bangla.txt` and its place names in `src/places.txt`. If an English sentence changes and its Bangla does not, the build stops.
 
-It keeps the last good page if the new file has missing columns, goes back in time, rewrites past months, loses records, or jumps more than 40% in a month.
+It keeps the last good page if the new file has missing columns, goes back in time, rewrites past months or December 2018, loses records, or has a month later than the file's own date. It also refuses a jump of more than 40% in a month for rice, lentils or palm oil, and a change of more than four times for other foods. If the World Bank figures are incomplete or look wrong, it keeps the old ones and still updates the food prices.
+
+GitHub switches off a scheduled job after 60 days with no activity in a public repository. If prices stop arriving for that long, turn the job back on in the Actions tab.
 
 One thing is done by hand: when a new minimum wage becomes final, edit `data/wages.json`.
 

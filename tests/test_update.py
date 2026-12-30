@@ -95,6 +95,15 @@ class Update(unittest.TestCase):
         self.assertEqual(made(rows(241), w)['wages'][-1], [206, 12500])
         self.assertEqual(made(rows(242), w)['wages'][-1], [242, 17000])
 
+    def test_final_wage_stays_on_the_page_until_prices_reach_it(self):
+        w = {'rates': WAGES['rates'] + [['2026-12', 17000]], 'next': None}
+        waiting, started, draft = made(rows(241), w), made(rows(242), w), made(rows(241))
+        self.assertEqual(waiting['next']['amount'], 17000)
+        self.assertIsNone(started['next'])
+        for lang, word in (('en', 'still a draft'), ('bn', 'খসড়া পর্যায়ে')):
+            self.assertIn(word, u.build(draft, lang))
+            self.assertNotIn(word, u.build(waiting, lang))
+
     def test_missing_column_is_refused_and_page_kept(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)

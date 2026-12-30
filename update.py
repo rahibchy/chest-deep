@@ -232,9 +232,11 @@ def check(new, old):
 def assemble(rows, wages, cpi, updated, spots=None):
     series, raw, dropped, total = monthly(rows)
     last = len(series['rice']) - 1
+    # A final rate that starts after the newest prices is still the coming one until its month has prices.
+    later = [{'amount': v, 'status': 'final, from ' + m} for m, v in wages['rates'] if idx(m) > last]
     return {'series': series, 'raw': raw, 'dropped': dropped, 'total': total, 'towns': towns(rows, last, spots),
             'bazaar': bazaar(rows, last), 'cpi': cpi, 'updated': updated,
-            'wages': [[idx(m), v] for m, v in wages['rates'] if idx(m) <= last], 'next': wages.get('next')}
+            'wages': [[idx(m), v] for m, v in wages['rates'] if idx(m) <= last], 'next': later[0] if later else wages.get('next')}
 
 
 def facts(d):
@@ -306,6 +308,8 @@ def build(d, lang='en'):
     num = facts(d)
     if lang == 'bn':
         t, d, num = bangla(t), places(d), {k: bangla_number(v) for k, v in num.items()}
+    if not (d['next'] or {}).get('status', '').startswith('draft'):
+        t = re.sub(r' <span class="draft">.*?</span>', '', t)
     for k, v in num.items():
         if '{{' + k + '}}' not in t:
             raise BadData('the template no longer uses ' + k)

@@ -148,8 +148,8 @@
 > <b>মজুরি বৃদ্ধি “টিকেছে”</b> মানে, পরের বার বাড়ার আগ পর্যন্ত ব্যাগের দাম ১০%-এর কম বেড়েছে।
 = <b>The towns</b> are the {{NTOWNS}} with all three prices in at least three of the last six months, each set against the national price of December 2018.
 > <b>এলাকার তালিকায়</b> আছে সেই {{NTOWNS}}টি, যেখানে শেষ ছয় মাসের অন্তত তিন মাসে তিনটি পণ্যেরই দাম পাওয়া গেছে। প্রতিটির তুলনা ডিসেম্বর ২০১৮-এর জাতীয় দামের সঙ্গে।
-= <b>The replays are not a forecast.</b> There are {{NSTRETCH}}, they overlap, and the past need not repeat. They start from today's prices. The Tk 17,000 rate was still a draft on 12 December 2026.
-> <b>অতীত আবার চালানো মানে ভবিষ্যদ্বাণী নয়।</b> এমন পাঁচ বছর আছে {{NSTRETCH}}টি, একটির সঙ্গে আরেকটির সময় মিলে যায়, আর অতীত হুবহু ফিরে আসে না। শুরু ধরা হয়েছে আজকের দাম থেকে। ১২ ডিসেম্বর ২০২৬ পর্যন্ত ১৭,০০০ টাকার মজুরি খসড়া পর্যায়ে ছিল।
+= <b>The replays are not a forecast.</b> There are {{NSTRETCH}}, they overlap, and the past need not repeat. They start from today's prices. <span class="draft">The Tk 17,000 rate was still a draft on 12 December 2026.</span>
+> <b>অতীত আবার চালানো মানে ভবিষ্যদ্বাণী নয়।</b> এমন পাঁচ বছর আছে {{NSTRETCH}}টি, একটির সঙ্গে আরেকটির সময় মিলে যায়, আর অতীত হুবহু ফিরে আসে না। শুরু ধরা হয়েছে আজকের দাম থেকে। <span class="draft">১২ ডিসেম্বর ২০২৬ পর্যন্ত ১৭,০০০ টাকার মজুরি খসড়া পর্যায়ে ছিল।</span>
 = <b>The bazaar prices</b> are the middle price of all markets that month, recorded around the middle of it. Changes compare only markets present in both months. A food appears when at least 20 markets reported it; potatoes are missing because only a few did.
 > <b>বাজারদর</b> বলতে ওই মাসে সব বাজারের মাঝামাঝি দাম, মাসের মাঝামাঝি সময়ে নেওয়া। দাম বাড়া-কমার হিসাবে শুধু সেই বাজারগুলো আছে, যাদের দাম দুই মাসেই পাওয়া গেছে। অন্তত ২০টি বাজারের দাম থাকলে পণ্যটি দেখানো হয়। আলুর দাম অল্প কয়েকটি বাজার থেকে এসেছে, তাই আলু নেই।
 = Between 2020 and early 2024 most prices are recorded as averages. Months with fewer than three markets are filled from the months around them. {{DROP}} of {{ALL}} records look like typing errors. They are left in, because a few odd prices hardly move the middle one.
